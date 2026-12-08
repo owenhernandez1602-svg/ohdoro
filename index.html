@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OH D'ORO Catálogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday shop, a little luxe
+   IDEA a perfume counter: gold-trimmed black box, products laid out like a tray, an order slip that fills as you choose
+   PICTURE the live order slip (combo progress ring + chosen bottles) and the product grid itself
+   COLOUR ink-black #111, gold #c9a24a, paper #faf7f0, WhatsApp green for the final action
+   TYPE Cormorant Garamond for the brand mark, Manrope for everything else
+   LAYOUT laptop: combos row, then grid with sticky slip at right; phone: combos scroll, grid 2-up, slim sticky bar at bottom */
+:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#121110);--card:light-dark(#fff,#1c1a17);--ink:light-dark(#141210,#f3eee4);--mut:light-dark(#6b6459,#a59c8d);--line:light-dark(#e6dfd1,#2e2a24);--gold:#c9a24a;--goldd:light-dark(#8a6a1f,#e0c07a);--blk:#111;--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+.g{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--blk);color:#f3eee4;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:18px;border-bottom:3px solid var(--gold)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.brand{font:700 clamp(30px,5vw,44px)/1 "Cormorant Garamond",serif;letter-spacing:.01em;color:var(--gold)}
+.brand small{display:block;font:500 13px/1.3 Manrope,sans-serif;color:#cfc6b6;margin-top:4px}
+.tabs{display:flex;gap:6px;background:#222;border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;color:#ddd;font:700 14px Manrope,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#111}
+main{max-width:1240px;margin:0 auto;padding-top:22px}
+h2{font:800 clamp(22px,3vw,30px)/1.1 Manrope,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.combos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.combo{scroll-snap-align:start;flex:0 0 auto;min-width:128px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.combo b{display:block;font-size:22px;letter-spacing:-.02em}
+.combo span{color:var(--mut);font-size:13px}
+.combo em{display:block;font-style:normal;font-weight:800;color:var(--goldd);font-size:17px;margin-top:2px}
+.combo[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:light-dark(#fffaf0,#25211a)}
+.lay{display:grid;gap:22px;margin-top:18px}
+@media(min-width:900px){.lay{grid-template-columns:minmax(0,1fr) 320px}.slip{position:sticky;top:12px;align-self:start}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select{font:16px Manrope,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.tools input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.p img{width:100%;aspect-ratio:1;object-fit:cover;background:#eee;display:block}
+.p .t{padding:8px 10px 4px;flex:1}
+.p .c{font-size:12px;font-weight:800;color:var(--goldd)}
+.p .n{font-size:13px;font-weight:700;line-height:1.25;margin:2px 0}
+.p .m{font-size:12px;color:var(--mut)}
+.st{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 10px;gap:6px}
+.st button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:800 20px Manrope;cursor:pointer}
+.st button.add{background:var(--blk);color:var(--gold);border-color:var(--blk)}
+.st output{font-weight:800;font-size:16px;min-width:22px;text-align:center}
+.p.on{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold)}
+.slip{background:var(--card);border:1.5px solid var(--gold);border-radius:16px;padding:16px}
+.slip h3{margin:0 0 2px;font-size:17px}
+.ring{display:flex;align-items:center;gap:14px;margin:10px 0}
+.ring svg{flex:0 0 78px}
+.ring .big{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.list{max-height:240px;overflow:auto;margin:8px 0;padding:0;list-style:none;font-size:13px}
+.list li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px 14px;font:800 15px Manrope,sans-serif;cursor:pointer;min-height:48px;text-align:center;text-decoration:none}
+.btn.gold{background:var(--gold);color:#111}
+.btn.gold:disabled{opacity:.45;cursor:not-allowed}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink);margin-top:8px}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.hero{display:grid;gap:12px;margin-bottom:18px}
+@media(min-width:760px){.hero{grid-template-columns:1.2fr 1fr 1fr}}
+.hero img{width:100%;height:100%;max-height:330px;object-fit:cover;border-radius:14px;display:block}
+.hero .sm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:760px){.hero .sm{grid-column:span 2;grid-template-columns:repeat(4,1fr)}.hero .sm img{max-height:330px}}
+.mx{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+.mx th,.mx td{border:1px solid var(--line);padding:6px;text-align:center}
+.mx th{font-size:12px}
+.mx th.k{background:#000;color:#fff}.mx th.w{background:#fff;color:#000}.mx th.gy{background:#404040;color:#fff}
+.mx td .st{padding:0;justify-content:center}
+.mx td .st button{width:34px;height:34px;font-size:17px}
+.scroll{overflow-x:auto}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--blk);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;border-top:2px solid var(--gold)}
+.bar b{color:var(--gold)}
+.bar .btn{width:auto;padding:11px 18px;min-height:44px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dlg{padding:18px}
+.ci{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.ci .r{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.ci ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--mut)}
+.x{background:none;border:0;color:#c0392b;font:700 13px Manrope;cursor:pointer;padding:6px 0;min-height:32px}
+label.f{display:block;font-weight:700;font-size:13px;margin-top:10px}
+label.f input{display:block;width:100%;font:16px Manrope;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px}
+.left{font-size:11px;font-weight:700;color:var(--goldd)}.left.out{color:#c0392b}.st button:disabled{opacity:.35;cursor:not-allowed}.err{background:#fde8e6;color:#8a1c12;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+.empty{color:var(--mut);padding:18px 0;text-align:center}
+@media(max-width:759px){.hero>img{max-height:260px}.hero .sm{grid-template-columns:repeat(4,1fr)}.hero .sm img{height:120px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mx th,.mx td{padding:4px 2px}}
+</style>
+</head>
+<body>
+<header class="g">
+  <div class="hd">
+    <div class="brand">OH D'ORO<small>Perfumes y hoodies al mayor y al detal · Owen Hernandez</small></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-p" aria-selected="true">Perfumes</button>
+      <button role="tab" id="tab-h" aria-selected="false">Hoodies</button>
+    </div>
+  </div>
+</header>
+
+<main class="g">
+  <section id="vp">
+    <h2>Arma tu combo de perfumes</h2>
+    <p class="sub">1. Elige el combo. 2. Escoge tus perfumes hasta completarlo (puedes repetir). 3. Añádelo al carrito y pide por WhatsApp.</p>
+    <div class="combos" id="combos"></div>
+    <div class="lay">
+      <div>
+        <div class="tools">
+          <input id="q" type="search" placeholder="Buscar por nombre o código (ej. Sauvage, C24)">
+          <select id="brand"><option value="">Todas las marcas</option></select>
+        </div>
+        <div class="grid" id="grid"><p class="empty">Cargando perfumes…</p></div>
+      </div>
+      <aside class="slip" id="slip"></aside>
+    </div>
+  </section>
+
+  <section id="vh" hidden>
+    <h2>Hoodies Essentials</h2>
+    <p class="sub">Negro, blanco y gris oscuro, tallas XS a XL. Elige el paquete y reparte las piezas por color y talla.</p>
+    <div class="hero">
+      <img src="hoodie1.jpg" alt="Hoodies Essentials en gris, negro y blanco">
+      <div class="sm"><img src="hoodie2.jpg" alt="Hoodie gris, espalda"><img src="hoodie3.jpg" alt="Hoodie negro, espalda"><img src="hoodie4.jpg" alt="Hoodie gris claro, frente"><img src="hoodie5.jpg" alt="Hoodie gris, detalle del logo"></div>
+    </div>
+    <div class="combos" id="hpacks"></div>
+    <div class="lay">
+      <div class="scroll"><table class="mx" id="mx"></table></div>
+      <aside class="slip" id="hslip"></aside>
+    </div>
+  </section>
+</main>
+
+<div class="bar g"><div>Carrito: <b id="bc">0 artículos</b> · <b id="bt">$0</b></div><button class="btn gold" id="open">Ver carrito</button></div>
+
+<dialog id="cart"><div class="dlg">
+  <h2>Tu pedido</h2>
+  <div id="items"></div>
+  <p style="font-weight:800;font-size:18px;margin:12px 0 0">Total: <span id="tot">$0</span></p>
+  <p class="note" id="consult" hidden>Los hoodies sueltos se confirman por WhatsApp: el precio puede variar.</p>
+  <label class="f">Tu nombre <input id="nm" autocomplete="name" placeholder="Ej. María López"></label>
+  <label class="f">Ciudad y estado <input id="ct" placeholder="Ej. Houston, TX"></label>
+  <div class="err" id="err" hidden></div>
+  <button class="btn wa" id="wa" style="margin-top:14px">Pedir por WhatsApp</button>
+  <p class="note">Se abre tu WhatsApp con el pedido escrito para Owen: +1 (848) 342-8813. Solo tienes que darle enviar.</p>
+  <button class="btn ghost" id="close">Seguir comprando</button>
+</div></dialog>
+
+<script>
+{
+const WA="18483428813";
+// Pega aquí el link de tu Apps Script (termina en /exec). Si lo dejas vacío, la página funciona sin inventario.
+const API="https://script.google.com/macros/s/AKfycbyR64bKfs1eAkrbmVgMhKnirJ_xZ-hqIKS9_tYyDU6CQ6a1Nu5ByWl9_Sxi5OBj1baKsw/exec";
+const HAS_API=/^https:\/\/script\.google\.com\//.test(API);
+let STOCK={perfumes:{},hoodies:{}};
+const COMBOS=[{n:5,p:300,t:"Envío gratis"},{n:10,p:500},{n:25,p:1000},{n:50,p:1750},{n:100,p:3000},{n:1,p:50,t:"Detal, por pieza",detal:true}];
+const PACKS=[{n:10,p:400},{n:20,p:720},{n:40,p:1360},{n:0,p:0,suelto:true}];
+const COLORS=[["Negro","k"],["Blanco","w"],["Gris oscuro","gy"]], TALLAS=["XS","S","M","L","XL"];
+const BRANDS=["VALENTINO","MAISON FRANCIS KURKDJIAN","JEAN PAUL GAULTIER","CREED","DIOR","CHANEL","YSL","TOM FORD","GIORGIO ARMANI","EMPORIO ARMANI","VERSACE","GUCCI","PARFUMS DE MARLY","PRADA","LANCOME","PACO RABANNE","INITIO","BYREDO","LE LABO","HERMES","JO MALONE","BVLGARI","XERJOFF","BOND NO.9","CAROLINA HERRERA","GIVENCHY","KILIAN","LOUIS VUITTON","AZZARO","ARMAF","DOLCE&GABBANA","MAISON MARGIELA","VIKTOR&ROLF","BURBERRY","MARC JACOBS","AMOUAGE","KAYALI"];
+const $=s=>document.querySelector(s), money=v=>"$"+v.toLocaleString("en-US");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const title=s=>s.toLowerCase().replace(/(^|[\s(&|.-])([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bMl\b/g,"ml").replace(/\bYsl\b/g,"YSL").replace(/\bEdp\b/g,"EDP");
+let P=[], combo=COMBOS[1], pick={}, pack=PACKS[0], hp={}, cart=[];
+try{cart=JSON.parse(localStorage.getItem("ohdoro-cart")||"[]")}catch(e){cart=[]}
+const brandOf=n=>BRANDS.find(b=>n.startsWith(b))||"Otras";
+const inCart=(field,id)=>cart.reduce((a,i)=>a+i.lines.filter(l=>l[field]===id).reduce((b,l)=>b+l.q,0),0);
+const leftP=c=>{const s=STOCK.perfumes[c];return s==null?Infinity:s-inCart("code",c)-(pick[c]||0);};
+const leftH=k=>{const s=STOCK.hoodies[k];return s==null?Infinity:s-inCart("key",k)-(hp[k]||0);};
+const tag=n=>n===Infinity?"":(n<=0?'<span class="left out">Agotado</span>':`<span class="left">Quedan ${n}</span>`);
+const loadStock=()=>{if(!HAS_API)return Promise.resolve();return fetch(API).then(r=>r.json()).then(d=>{STOCK=d;drawGrid();drawMx();}).catch(()=>{});};
+
+/* tabs */
+const tab=w=>{$("#tab-p").setAttribute("aria-selected",w==="p");$("#tab-h").setAttribute("aria-selected",w==="h");$("#vp").hidden=w!=="p";$("#vh").hidden=w!=="h";};
+$("#tab-p").onclick=()=>{tab("p");history.replaceState(null,"","#perfumes")};
+$("#tab-h").onclick=()=>{tab("h");history.replaceState(null,"","#hoodies")};
+if(location.hash==="#hoodies")tab("h");
+
+/* perfume combos */
+const drawCombos=()=>{$("#combos").innerHTML=COMBOS.map((c,i)=>`<button class="combo" data-i="${i}" aria-pressed="${c===combo}"><b>${c.detal?"Detal":c.n+" perfumes"}</b><em>${money(c.p)}</em><span>${c.t||money(Math.round(c.p/c.n))+" c/u"}</span></button>`).join("");
+  $("#combos").querySelectorAll("button").forEach(b=>b.onclick=()=>{combo=COMBOS[+b.dataset.i];if(!combo.detal&&count()>combo.n)pick={};drawCombos();drawGrid();drawSlip();});};
+const count=()=>Object.values(pick).reduce((a,b)=>a+b,0);
+const filtered=()=>{const q=$("#q").value.trim().toUpperCase(),b=$("#brand").value;return P.filter(p=>(!b||p.brand===b)&&(!q||p.name.includes(q)||p.code===q||p.code===("C"+q)));};
+const drawGrid=()=>{const L=filtered();
+  $("#grid").innerHTML=L.length?L.map(p=>{const n=pick[p.code]||0;return `<div class="p${n?" on":""}"><img loading="lazy" src="data:image/jpeg;base64,${p.img}" alt="${esc(title(p.name))}"><div class="t"><div class="c">${p.code}</div><div class="n">${esc(title(p.name))}</div><div class="m">${esc(p.ml||"")}</div><div class="lf">${tag(leftP(p.code))}</div></div><div class="st"><button aria-label="Quitar" data-c="${p.code}" data-d="-1">−</button><output>${n}</output><button class="add" aria-label="Añadir" data-c="${p.code}" data-d="1" ${leftP(p.code)<=0?"disabled":""}>+</button></div></div>`}).join(""):`<p class="empty">No encontramos ese perfume. Prueba con otro nombre o código.</p>`;};
+$("#grid").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;const c=b.dataset.c,d=+b.dataset.d,n=pick[c]||0;
+  if(d>0&&!combo.detal&&count()>=combo.n)return flash();
+  if(d>0&&leftP(c)<=0)return;
+  const v=Math.max(0,n+d);if(v)pick[c]=v;else delete pick[c];
+  const card=b.closest(".p");card.querySelector("output").textContent=v;card.classList.toggle("on",v>0);
+  card.querySelector(".lf").innerHTML=tag(leftP(c));card.querySelector("button.add").disabled=leftP(c)<=0;drawSlip();});
+let ft;const flash=()=>{const s=$("#slip");s.style.boxShadow="0 0 0 4px var(--gold)";clearTimeout(ft);ft=setTimeout(()=>s.style.boxShadow="",500);};
+const ring=(a,b)=>{const r=32,C=2*Math.PI*r,f=b?Math.min(1,a/b):0;return `<svg viewBox="0 0 78 78" width="78" height="78" aria-hidden="true"><circle cx="39" cy="39" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="39" cy="39" r="${r}" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 39 39)"/></svg>`;};
+const drawSlip=()=>{const n=count(),full=combo.detal?n>0:n===combo.n,price=combo.detal?n*combo.p:combo.p;
+  const rows=Object.entries(pick).map(([c,q])=>{const p=P.find(x=>x.code===c);return `<li><span>${c} · ${esc(title(p.name))}</span><b>×${q}</b></li>`}).join("");
+  $("#slip").innerHTML=`<h3>${combo.detal?"Perfumes al detal":"Combo de "+combo.n+" perfumes"}</h3><div class="ring">${ring(n,combo.detal?Math.max(n,1):combo.n)}<div><div class="big">${combo.detal?n:n+" / "+combo.n}</div><div class="note" style="margin:0">${combo.detal?"perfumes elegidos":full?"¡Combo completo!":"te faltan "+(combo.n-n)}</div></div></div><ul class="list">${rows||'<li class="empty" style="border:0">Toca + en los perfumes que quieras.</li>'}</ul><button class="btn gold" id="addc" ${full?"":"disabled"}>Añadir al carrito · ${money(price)}</button>${n?'<button class="btn ghost" id="clr">Empezar de nuevo</button>':""}`;
+  $("#addc").onclick=()=>{const lines=Object.entries(pick).map(([c,q])=>{const p=P.find(x=>x.code===c);return {t:`${c} ${title(p.name)} ${p.ml||""}`.trim(),q,code:c}});
+    cart.push({k:"p",label:combo.detal?`Perfumes al detal (${n})`:`Combo de ${combo.n} perfumes`,price,lines});pick={};save();drawGrid();drawSlip();openCart();};
+  const c=$("#clr");if(c)c.onclick=()=>{pick={};drawGrid();drawSlip();};};
+$("#q").oninput=drawGrid;$("#brand").onchange=drawGrid;
+
+/* hoodies */
+const hcount=()=>Object.values(hp).reduce((a,b)=>a+b,0);
+const drawPacks=()=>{$("#hpacks").innerHTML=PACKS.map((p,i)=>`<button class="combo" data-i="${i}" aria-pressed="${p===pack}"><b>${p.suelto?"Sueltos":"Paquete de "+p.n}</b><em>${p.suelto?"Precio a consultar":money(p.p)}</em><span>${p.suelto?"1, 2 o los que quieras":money(p.p/p.n)+" c/u · mayoreo"}</span></button>`).join("");
+  $("#hpacks").querySelectorAll("button").forEach(b=>b.onclick=()=>{pack=PACKS[+b.dataset.i];if(!pack.suelto&&hcount()>pack.n)hp={};drawPacks();drawMx();drawHslip();});};
+const drawMx=()=>{$("#mx").innerHTML=`<thead><tr><th>Talla</th>${COLORS.map(([n,c])=>`<th class="${c}">${n}</th>`).join("")}</tr></thead><tbody>${TALLAS.map(t=>`<tr><th>${t}</th>${COLORS.map(([n])=>{const k=n+"|"+t,v=hp[k]||0;const L=leftH(k);return `<td><div class="st"><button aria-label="Quitar ${n} ${t}" data-k="${k}" data-d="-1">−</button><output>${v}</output><button class="add" aria-label="Añadir ${n} ${t}" data-k="${k}" data-d="1" ${L<=0?"disabled":""}>+</button></div><div class="lf">${tag(L)}</div></td>`}).join("")}</tr>`).join("")}</tbody>`;};
+$("#mx").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const k=b.dataset.k,d=+b.dataset.d;
+  if(d>0&&!pack.suelto&&hcount()>=pack.n){const s=$("#hslip");s.style.boxShadow="0 0 0 4px var(--gold)";setTimeout(()=>s.style.boxShadow="",500);return;}
+  if(d>0&&leftH(k)<=0)return;
+  const v=Math.max(0,(hp[k]||0)+d);if(v)hp[k]=v;else delete hp[k];const td=b.closest("td");td.querySelector("output").textContent=v;td.querySelector(".lf").innerHTML=tag(leftH(k));td.querySelector("button.add").disabled=leftH(k)<=0;drawHslip();});
+const drawHslip=()=>{const n=hcount(),full=pack.suelto?n>0:n===pack.n;
+  const rows=Object.entries(hp).map(([k,q])=>{const [c,t]=k.split("|");return `<li><span>${c} · ${t}</span><b>×${q}</b></li>`}).join("");
+  $("#hslip").innerHTML=`<h3>${pack.suelto?"Hoodies sueltos":"Paquete de "+pack.n+" hoodies"}</h3><div class="ring">${ring(n,pack.suelto?Math.max(n,1):pack.n)}<div><div class="big">${pack.suelto?n:n+" / "+pack.n}</div><div class="note" style="margin:0">${pack.suelto?"piezas elegidas":full?"¡Paquete completo!":"te faltan "+(pack.n-n)}</div></div></div><ul class="list">${rows||'<li class="empty" style="border:0">Usa + en la tabla para elegir color y talla.</li>'}</ul><button class="btn gold" id="addh" ${full?"":"disabled"}>Añadir al carrito${pack.suelto?"":" · "+money(pack.p)}</button>`;
+  $("#addh").onclick=()=>{const lines=Object.entries(hp).map(([k,q])=>({t:"Hoodie Essentials "+k.replace("|"," talla "),q,key:k}));
+    cart.push({k:"h",label:pack.suelto?`Hoodies sueltos (${n})`:`Paquete de ${pack.n} hoodies (mayoreo)`,price:pack.suelto?null:pack.p,lines});hp={};save();drawMx();drawHslip();openCart();};};
+
+/* cart */
+const save=()=>{try{localStorage.setItem("ohdoro-cart",JSON.stringify(cart))}catch(e){}drawBar();};
+const total=()=>cart.reduce((a,i)=>a+(i.price||0),0);
+const drawBar=()=>{const n=cart.length;$("#bc").textContent=n+(n===1?" artículo":" artículos");$("#bt").textContent=money(total());};
+const msg=()=>{let s="Hola Owen! Quiero hacer este pedido:\n";cart.forEach((i,x)=>{s+=`\n${x+1}) ${i.label} - ${i.price==null?"precio a consultar":money(i.price)}\n`;i.lines.forEach(l=>s+=`   • ${l.t} x${l.q}\n`);});
+  s+=`\nTotal: ${money(total())}${cart.some(i=>i.price==null)?" + hoodies sueltos a consultar":""}`;const nm=$("#nm").value.trim(),ct=$("#ct").value.trim();if(nm)s+=`\nNombre: ${nm}`;if(ct)s+=`\nCiudad: ${ct}`;return s;};
+const drawCart=()=>{$("#items").innerHTML=cart.length?cart.map((i,x)=>`<div class="ci"><div class="r"><span>${esc(i.label)}</span><span>${i.price==null?"A consultar":money(i.price)}</span></div><ul>${i.lines.map(l=>`<li>${esc(l.t)} ×${l.q}</li>`).join("")}</ul><button class="x" data-x="${x}">Quitar</button></div>`).join(""):'<p class="empty">Tu carrito está vacío.</p>';
+  $("#tot").textContent=money(total());$("#consult").hidden=!cart.some(i=>i.price==null);
+  $("#wa").disabled=!cart.length;$("#wa").style.opacity=cart.length?1:.45;};
+$("#items").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;cart.splice(+b.dataset.x,1);save();drawCart();});
+["#nm","#ct"].forEach(s=>$(s).oninput=drawCart);
+const openCart=()=>{drawCart();try{$("#cart").showModal()}catch(e){$("#cart").setAttribute("open","")}};
+$("#open").onclick=openCart;
+$("#wa").onclick=async()=>{if(!cart.length)return;const btn=$("#wa"),err=$("#err");err.hidden=true;const url="https://wa.me/"+WA+"?text="+encodeURIComponent(msg());
+  if(!HAS_API){location.href=url;return;}
+  btn.disabled=true;btn.textContent="Revisando inventario…";
+  const per={},hoo={};cart.forEach(i=>i.lines.forEach(l=>{if(l.code)per[l.code]=(per[l.code]||0)+l.q;if(l.key)hoo[l.key]=(hoo[l.key]||0)+l.q;}));
+  const body={perfumes:Object.entries(per).map(([code,q])=>({code,q})),hoodies:Object.entries(hoo).map(([key,q])=>({key,q})),nombre:$("#nm").value.trim(),ciudad:$("#ct").value.trim(),texto:msg(),total:total()};
+  try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});const d=await r.json();
+    if(d.stock)STOCK=d.stock;
+    if(d.ok){cart=[];save();drawGrid();drawMx();location.href=url;return;}
+    err.textContent="Ya no queda suficiente de: "+(d.faltan||[]).join(", ")+". Quita esos productos del carrito o cámbialos por otros.";err.hidden=false;drawGrid();drawMx();}
+  catch(e){err.textContent="No se pudo revisar el inventario. Revisa tu internet e intenta otra vez.";err.hidden=false;}
+  btn.disabled=false;btn.textContent="Pedir por WhatsApp";};$("#close").onclick=()=>$("#cart").close();
+
+drawCombos();drawSlip();drawPacks();drawMx();drawHslip();drawBar();
+fetch("perfumes.json").then(r=>r.json()).then(d=>{P=d.map(p=>({...p,brand:brandOf(p.name)}));
+  const bs=[...new Set(P.map(p=>p.brand))].sort();$("#brand").insertAdjacentHTML("beforeend",bs.map(b=>`<option value="${esc(b)}">${esc(title(b))}</option>`).join(""));drawGrid();loadStock();})
+ .catch(()=>{$("#grid").innerHTML='<p class="empty">No se pudieron cargar los perfumes. Recarga la página.</p>'});
+}
+</script>
+</body>
+</html>
