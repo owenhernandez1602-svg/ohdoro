@@ -223,7 +223,7 @@ const drawHslip=()=>{const n=hcount(),full=pack.suelto?n>0:n===pack.n;
 const save=()=>{try{localStorage.setItem("ohdoro-cart",JSON.stringify(cart))}catch(e){}drawBar();};
 const total=()=>cart.reduce((a,i)=>a+(i.price||0),0);
 const drawBar=()=>{const n=cart.length;$("#bc").textContent=n+(n===1?" artículo":" artículos");$("#bt").textContent=money(total());};
-const msg=()=>{let s="Hola Owen! Quiero hacer este pedido:\n";cart.forEach((i,x)=>{s+=`\n${x+1}) ${i.label} - ${i.price==null?"precio a consultar":money(i.price)}\n`;i.lines.forEach(l=>s+=`   • ${l.t} x${l.q}\n`);});
+const msg=()=>{let s="PEDIDO\nHola Owen! Quiero hacer este pedido:\n";cart.forEach((i,x)=>{s+=`\n${x+1}) ${i.label} - ${i.price==null?"precio a consultar":money(i.price)}\n`;i.lines.forEach(l=>s+=`   • ${l.t} x${l.q}\n`);});
   s+=`\nTotal: ${money(total())}${cart.some(i=>i.price==null)?" + hoodies sueltos a consultar":""}`;const nm=$("#nm").value.trim(),ct=$("#ct").value.trim();if(nm)s+=`\nNombre: ${nm}`;if(ct)s+=`\nCiudad: ${ct}`;return s;};
 const drawCart=()=>{$("#items").innerHTML=cart.length?cart.map((i,x)=>`<div class="ci"><div class="r"><span>${esc(i.label)}</span><span>${i.price==null?"A consultar":money(i.price)}</span></div><ul>${i.lines.map(l=>`<li>${esc(l.t)} ×${l.q}</li>`).join("")}</ul><button class="x" data-x="${x}">Quitar</button></div>`).join(""):'<p class="empty">Tu carrito está vacío.</p>';
   $("#tot").textContent=money(total());$("#consult").hidden=!cart.some(i=>i.price==null);
