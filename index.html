@@ -246,7 +246,7 @@ $("#wa").onclick=async()=>{if(!cart.length)return;const btn=$("#wa"),err=$("#err
 
 drawCombos();drawSlip();drawPacks();drawMx();drawHslip();drawBar();
 fetch("perfumes.json").then(r=>r.json()).then(d=>{P=d.map(p=>({...p,brand:brandOf(p.name)}));
-  const bs=[...new Set(P.map(p=>p.brand))].sort();$("#brand").insertAdjacentHTML("beforeend",bs.map(b=>`<option value="${esc(b)}">${esc(title(b))}</option>`).join(""));drawGrid();loadStock();})
+  const bs=[...new Set(P.map(p=>p.brand))].sort();$("#brand").insertAdjacentHTML("beforeend",bs.map(b=>`<option value="${esc(b)}">${esc(title(b))}</option>`).join(""));drawGrid();loadStock();setInterval(loadStock,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadStock();});})
  .catch(()=>{$("#grid").innerHTML='<p class="empty">No se pudieron cargar los perfumes. Recarga la página.</p>'});
 }
 </script>
