@@ -475,6 +475,12 @@ const loadInv=()=>{if(!LOG_URL||!window.fetch)return;fetch(LOG_URL+"?inv=1&t="+D
   Object.keys(inv).forEach(k=>{const v=Number(inv[k]);if(!isFinite(v))return;if(k in STOCK_H){STOCK_H[k]=v;n++;}else if(/^C\d+$/.test(k)){STOCK_P[k]=v;n++;}});
   if(n){try{if(P.length)drawGrid();drawH();}catch(e){}}}).catch(()=>{});};
 loadInv();document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadInv();});
+const track=ev=>{if(!LOG_URL)return;try{let v=localStorage.getItem("ohdoro-vid");if(!v){v=Math.random().toString(36).slice(2,10);localStorage.setItem("ohdoro-vid",v);}
+  const u=LOG_URL+"?ev="+ev+"&v="+v+"&dev="+(matchMedia("(max-width:700px)").matches?"telefono":"computadora")+"&tab="+curView();
+  fetch(u,{mode:"no-cors",keepalive:true}).catch(()=>{});}catch(e){}};
+try{if(!sessionStorage.getItem("ohdoro-visto")){sessionStorage.setItem("ohdoro-visto","1");track("visita");}}catch(e){track("visita");}
+["#addP","#addH","#addG"].forEach(id=>{const b=$(id);if(b)b.addEventListener("click",()=>track("carrito"));});
+$("#wa").addEventListener("click",()=>{if($("#nm").value.trim().length>=2)track("whatsapp");});
 const waLink=()=>{const m=msg(),direct="https://wa.me/"+WA+"?text="+encodeURIComponent(m);if(!LOG_URL)return direct;
   const pm=document.querySelector('input[name="pay"]:checked');
   const catOf=i=>{const l=i.lines.find(x=>x.im);return l?CAT[l.im.k]||"":""};
