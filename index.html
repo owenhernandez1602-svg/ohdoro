@@ -479,7 +479,7 @@ const track=ev=>{if(!LOG_URL)return;try{let v=localStorage.getItem("ohdoro-vid")
   const u=LOG_URL+"?ev="+ev+"&v="+v+"&dev="+(matchMedia("(max-width:700px)").matches?"telefono":"computadora")+"&tab="+curView();
   fetch(u,{mode:"no-cors",keepalive:true}).catch(()=>{});}catch(e){}};
 try{if(!sessionStorage.getItem("ohdoro-visto")){sessionStorage.setItem("ohdoro-visto","1");track("visita");}}catch(e){track("visita");}
-["#addP","#addH","#addG"].forEach(id=>{const b=$(id);if(b)b.addEventListener("click",()=>track("carrito"));});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#addP,#addH,#addG,#selBtn.go");if(b&&!b.disabled)track("carrito");},true);
 $("#wa").addEventListener("click",()=>{if($("#nm").value.trim().length>=2)track("whatsapp");});
 const waLink=()=>{const m=msg(),direct="https://wa.me/"+WA+"?text="+encodeURIComponent(m);if(!LOG_URL)return direct;
   const pm=document.querySelector('input[name="pay"]:checked');
