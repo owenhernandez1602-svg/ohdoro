@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OH D'ORO Catálogo</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta property="og:title" content="OH D'ORO Catálogo"><meta property="og:description" content="Perfumes, hoodies y gorras al mayor y al detal. Envío a todo Estados Unidos."><meta property="og:image" content="https://owenhernandez1602-svg.github.io/ohdoro/thumb.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://owenhernandez1602-svg.github.io/ohdoro/"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="description" content="Perfumes, hoodies y gorras al mayor y al detal. Envío a todo Estados Unidos."><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="OH D'ORO Catálogo"><meta property="og:description" content="Perfumes, hoodies y gorras al mayor y al detal. Envío a todo Estados Unidos."><meta property="og:image" content="https://owenhernandez1602-svg.github.io/ohdoro/thumb.jpg"><meta property="og:type" content="website">
+<meta property="og:url" content="https://owenhernandez1602-svg.github.io/ohdoro/index.html">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="description" content="Catálogo OH D'ORO: perfumes, hoodies y gorras. Mira la disponibilidad en tiempo real y haz tu pedido por WhatsApp."><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Tienda en línea de OH D'ORO con perfumes, hoodies Essentials y gorras. El cliente elige productos por categoría, arma combos de perfumes, reparte hoodies por color y talla, arma paquetes de gorras, y manda el pedido por WhatsApp. Estilo de tienda streetwear en blanco y negro con acento azul y 67 gorras. Catálogo, tienda web, carrito de compras.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -345,8 +349,9 @@ const TALLAS=["XS","S","M","L"];
 const BRANDS=["VALENTINO","MAISON FRANCIS KURKDJIAN","JEAN PAUL GAULTIER","CREED","DIOR","CHANEL","YSL","TOM FORD","GIORGIO ARMANI","EMPORIO ARMANI","VERSACE","GUCCI","PARFUMS DE MARLY","PRADA","LANCOME","PACO RABANNE","INITIO","BYREDO","LE LABO","HERMES","JO MALONE","BVLGARI","XERJOFF","BOND NO.9","CAROLINA HERRERA","GIVENCHY","KILIAN","LOUIS VUITTON","AZZARO","ARMAF","DOLCE&GABBANA","MAISON MARGIELA","VIKTOR&ROLF","BURBERRY","MARC JACOBS","AMOUAGE","KAYALI"];
 const $=s=>document.querySelector(s),money=v=>"$"+v.toLocaleString("en-US");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const title=s=>s.toLowerCase().replace(/(^|[\s(&|.-])([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bMl\b/g,"ml").replace(/\bYsl\b/g,"YSL").replace(/\bEdp\b/g,"EDP");
-const brandOf=n=>BRANDS.find(b=>n.startsWith(b))||"OTRAS";
+const title=s=>/[a-z]/.test(s)?s:s.toLowerCase().replace(/(^|[\s(&|.-])([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bMl\b/g,"ml").replace(/\bYsl\b/g,"YSL").replace(/\bEdp\b/g,"EDP");
+const brandOf=n=>BRANDS.find(b=>String(n).toUpperCase().startsWith(b))||"OTRAS";
+let NAMES={};const applyNames=()=>{P.forEach(p=>{const n=NAMES[p.code];if(n&&typeof n==="string")p.name=n;});};
 let P=[],combo=COMBOS[0],pick={},hp={},cart=[],shown=40,fromTop=0;
 try{cart=JSON.parse(localStorage.getItem("ohdoro-tienda-cart")||"[]")}catch(e){cart=[]}
 
@@ -362,7 +367,7 @@ addEventListener("hashchange",()=>{route();scrollTo({top:0})});route();
 const count=()=>Object.values(pick).reduce((a,b)=>a+b,0);
 const drawCombos=()=>{$("#combos").innerHTML=COMBOS.map((c,i)=>`<button class="chip" data-i="${i}" aria-pressed="${c===combo}"><b>${c.detal?"Detal":"Combo "+c.n}</b><em>${money(c.p)}</em><span>${c.t||money(Math.round(c.p/c.n))+" c/u"}</span>${c.detal?"":`<small class="sv">Ahorras ${money(75*c.n-c.p)}</small>`}${c.e?`<i class="ship">${c.e}</i>`:""}${c.pop?'<span class="badge">Más popular</span>':""}</button>`).join("");
   $("#combos").querySelectorAll("button").forEach(b=>b.onclick=()=>{fromTop=0;combo=COMBOS[+b.dataset.i];if(!combo.detal&&count()>combo.n)pick={};drawCombos();drawGrid();drawRcP();});};
-const filtered=()=>{const q=$("#q").value.trim().toUpperCase(),b=$("#br").value;return P.filter(p=>(!b||p.brand===b)&&(!q||p.name.includes(q)||p.code===q||p.code==="C"+q));};
+const filtered=()=>{const q=$("#q").value.trim().toUpperCase(),b=$("#br").value;return P.filter(p=>(!b||p.brand===b)&&(!q||p.name.toUpperCase().includes(q)||p.code===q||p.code==="C"+q));};
 const drawGrid=()=>{const L=filtered(),S=L.slice(0,shown);
   $("#grid").innerHTML=S.length?S.map(p=>{const n=pick[p.code]||0;const out=AGOT_P.has(p.code);return `<div class="p${n?" on":""}${out?" out":""}">${out?'<span class="agot">Agotado</span>':""}<img loading="lazy" src="perfumes/${esc(p.code)}.jpg" alt="${esc(title(p.name))}"><div class="t"><div class="c">${esc(p.code)}</div><div class="n">${esc(title(p.name))}</div><div class="m">${esc(p.ml||"")}</div>${STOCK_P[p.code]!=null?`<div class="qd${leftP(p.code)<=0?" z":""}">${qTxt(STOCK_P[p.code],leftP(p.code))}</div>`:""}</div><div class="st"><button aria-label="Quitar" data-c="${esc(p.code)}" data-d="-1">−</button><output>${n}</output><button class="add" aria-label="Añadir" data-c="${esc(p.code)}" data-d="1"${out?" disabled":""}>+</button></div></div>`}).join(""):'<p class="empty">No encontramos ese perfume. Prueba otro nombre o pregúntanos por WhatsApp.</p>';
   $("#more").hidden=L.length<=shown;};
@@ -473,7 +478,8 @@ let orderId=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const CAT={p:"Perfumes",h:"Hoodies",g:"Gorras"};
 const loadInv=()=>{if(!LOG_URL||!window.fetch)return;fetch(LOG_URL+"?inv=1&t="+Date.now()).then(r=>r.json()).then(inv=>{if(!inv||typeof inv!=="object")return;let n=0;
   Object.keys(inv).forEach(k=>{const v=Number(inv[k]);if(!isFinite(v))return;if(k in STOCK_H){STOCK_H[k]=v;n++;}else if(/^C\d+$/.test(k)){STOCK_P[k]=v;n++;}});
-  if(n){try{if(P.length)drawGrid();drawH();}catch(e){}}}).catch(()=>{});};
+  if(inv._names&&typeof inv._names==="object"){NAMES=inv._names;applyNames();n++;}
+  if(n){try{if(P.length){drawGrid();drawTops();}drawH();}catch(e){}}}).catch(()=>{});};
 loadInv();document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadInv();});
 const track=ev=>{if(!LOG_URL)return;try{let v=localStorage.getItem("ohdoro-vid");if(!v){v=Math.random().toString(36).slice(2,10);localStorage.setItem("ohdoro-vid",v);}
   const u=LOG_URL+"?ev="+ev+"&v="+v+"&dev="+(matchMedia("(max-width:700px)").matches?"telefono":"computadora")+"&tab="+curView();
@@ -503,7 +509,7 @@ addEventListener("hashchange",()=>drawBar());$("#close").onclick=()=>$("#cart").
 $("#wa").addEventListener("click",e=>{if($("#nm").value.trim().length<2){e.preventDefault();const m=$("#nmMsg");m.hidden=false;m.style.color="#c62828";m.style.fontWeight="700";$("#nm").focus();return;}setTimeout(()=>{orderId=Date.now().toString(36)+Math.random().toString(36).slice(2,7);drawCart();},1500);});
 
 drawCombos();drawRcP();drawGP();drawHP();drawG();drawRcG();drawH();drawRcH();drawBar();
-fetch("perfumes.json").then(r=>r.json()).then(d=>{P=d.map(p=>({...p,brand:brandOf(p.name)}));$("#nP").textContent=P.length;
+fetch("perfumes.json").then(r=>r.json()).then(d=>{P=d.map(p=>({...p,brand:brandOf(p.name)}));applyNames();$("#nP").textContent=P.length;
   const bs=[...new Set(P.map(p=>p.brand))].sort();$("#br").insertAdjacentHTML("beforeend",bs.map(b=>`<option value="${esc(b)}">${esc(title(b))}</option>`).join(""));drawGrid();drawTops();})
  .catch(()=>{$("#grid").innerHTML='<p class="empty">No se pudieron cargar los perfumes. Recarga la página.</p>'});
 }
