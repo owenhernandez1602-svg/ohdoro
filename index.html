@@ -334,7 +334,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <script>
 {
 const WA="18483428813";
-const COMBOS=[{n:1,p:75,detal:true,t:"Por pieza"},{n:5,p:300,e:"Envío gratis"},{n:10,p:500,e:"Envío $15",pop:true},{n:25,p:1000,e:"Envío $20 a $22"},{n:50,p:1750,e:"Envío $25 a $35"},{n:100,p:3000,e:"Envío $40 a $60"}];
+const COMBOS=[{n:1,p:75,detal:true,t:"Por pieza"},{n:5,p:300,ship:13,e:"Envío $13"},{n:10,p:500,e:"Envío $15",pop:true},{n:25,p:1000,e:"Envío $20 a $22"},{n:50,p:1750,e:"Envío $25 a $35"},{n:100,p:3000,e:"Envío $40 a $60"}];
 /* INVENTARIO: códigos agotados (actualizar con el Excel) */
 const STOCK_P={"C1":4,"C2":0,"C3":12,"C4":9,"C5":8,"C6":5,"C7":2,"C8":7,"C9":5,"C10":2,"C11":7,"C12":5,"C13":17,"C14":0,"C15":2,"C16":18,"C17":15,"C18":10,"C19":9,"C20":4,"C21":4,"C22":10,"C23":9,"C24":9,"C25":2,"C26":1,"C27":4,"C28":10,"C29":3,"C30":7,"C31":0,"C32":1,"C33":2,"C34":1,"C35":5,"C36":0,"C37":2,"C38":6,"C39":3,"C40":0,"C41":1,"C42":1,"C43":5,"C44":3,"C45":0,"C46":5,"C47":1,"C48":7,"C49":3,"C50":6,"C51":1,"C52":2,"C53":1,"C54":2,"C55":4,"C56":3,"C57":2,"C58":0,"C59":0,"C60":2,"C61":3,"C62":0,"C63":2,"C64":2,"C65":4,"C66":2,"C67":0,"C68":8,"C69":2,"C70":2,"C71":0,"C72":1,"C73":7,"C74":1,"C75":0,"C76":2,"C77":4,"C78":0,"C79":11,"C80":4,"C81":1,"C82":3,"C83":4,"C84":2,"C85":13,"C86":2,"C87":4,"C88":2,"C89":20,"C90":4,"C91":1,"C92":2,"C93":7,"C94":11,"C95":0,"C96":10,"C97":3,"C98":2,"C99":2,"C100":0,"C101":3,"C102":3,"C103":3,"C104":1,"C105":3,"C106":3,"C107":1,"C108":2,"C109":2,"C110":17,"C111":13,"C112":16,"C113":1,"C114":1,"C115":4,"C116":10,"C117":5,"C118":5,"C119":5,"C120":3,"C121":16,"C122":6,"C123":2,"C124":2,"C125":2,"C126":0,"C127":0,"C128":0,"C129":2,"C130":3,"C131":4,"C132":2,"C133":1,"C134":2,"C135":2,"C136":2,"C137":2,"C138":1,"C139":1,"C140":0,"C141":0,"C142":0,"C143":5,"C144":4,"C145":1,"C146":4,"C147":1,"C148":0,"C149":0,"C150":1,"C151":1,"C152":2,"C153":4,"C154":5,"C155":1,"C156":2,"C157":2,"C158":3,"C159":6,"C160":0,"C161":0,"C162":0,"C163":0,"C164":0,"C165":3,"C166":3,"C167":1,"C168":4,"C169":4,"C170":8,"C171":1,"C172":0,"C173":1,"C174":0,"C175":0,"C176":0,"C177":0,"C178":2,"C179":2,"C180":4,"C181":1,"C182":2,"C183":2,"C184":1,"C185":0};
 const STOCK_H={"Negro|XS":0,"Negro|S":8,"Negro|M":50,"Negro|L":51,"Blanco|XS":45,"Blanco|S":55,"Blanco|M":43,"Blanco|L":47,"Gris oscuro|XS":0,"Gris oscuro|S":13,"Gris oscuro|M":0,"Gris oscuro|L":47};
@@ -393,7 +393,7 @@ const drawRcP=()=>{const n=count(),full=combo.detal?n>0:n===combo.n,price=combo.
   const tr=tray(Object.entries(pick).map(([c,q])=>["perfumes/"+c+".jpg",q,c]),combo.detal?0:combo.n-n,"p");
   const sv=combo.detal?(n>=5?`<p class="save">Con el combo de 5 pagas ${money(300)} en vez de ${money(375)}</p>`:""):`<p class="save">Al detal pagarías ${money(75*combo.n)} · <b>Ahorras ${money(75*combo.n-combo.p)}</b></p>`;
   $("#rcP").innerHTML=`<h3>${combo.detal?"Perfumes al detal":"Combo de "+combo.n}</h3><div class="big">${combo.detal?n:n+" / "+combo.n}</div><div class="meter"><i style="width:${Math.min(100,n/goal*100)}%"></i></div><p class="note" style="margin:0">${combo.detal?(n?"perfumes elegidos":"Toca + en los que quieras"):full?"Combo completo":"Te faltan "+(combo.n-n)}</p>${fromTop&&n?`<div class="edit"><b>¿Quieres cambiar alguno?</b> Toca × para quitarlo y elige otro del catálogo.${n<combo.n?'<button class="btn gh" type="button" id="pickMore">Elegir otro perfume</button>':""}</div>`:""}${tr}${sv}<ul class="rows">${rows}</ul><button class="btn dk" id="addP" ${full?"":"disabled"}>Añadir al carrito · ${money(price)}</button>${n?'<button class="btn gh" id="clrP">Empezar de nuevo</button>':""}`;
-  $("#addP").onclick=()=>{cart.push({label:combo.detal?`Perfumes al detal (${n})`:`Combo de ${combo.n} perfumes`+(combo.e?` · ${combo.e.toLowerCase()}`:""),price,lines:Object.entries(pick).map(([c,q])=>{const p=P.find(x=>x.code===c);return{t:`${c} ${title(p.name)} ${p.ml||""}`.trim(),q,im:{k:"p",c}}})});pick={};fromTop=0;save();drawGrid();drawRcP();openCart();};
+  $("#addP").onclick=()=>{cart.push({label:combo.detal?`Perfumes al detal (${n})`:`Combo de ${combo.n} perfumes`+(combo.e&&!combo.ship?` · ${combo.e.toLowerCase()}`:""),price,ship:combo.detal?0:(combo.ship||0),lines:Object.entries(pick).map(([c,q])=>{const p=P.find(x=>x.code===c);return{t:`${c} ${title(p.name)} ${p.ml||""}`.trim(),q,im:{k:"p",c}}})});pick={};fromTop=0;save();drawGrid();drawRcP();openCart();};
   const c=$("#clrP");if(c)c.onclick=()=>{pick={};fromTop=0;drawGrid();drawRcP();};drawBar();};
 
 /* hoodies */
@@ -459,7 +459,8 @@ $("#rgrid").addEventListener("click",e=>{const z=e.target.closest("img");if(!z)r
 $("#zClose").onclick=()=>$("#zoom").close();$("#zoom").addEventListener("click",e=>{if(e.target.id==="zoom")$("#zoom").close();});
 /* cart */
 const save=()=>{try{localStorage.setItem("ohdoro-tienda-cart",JSON.stringify(cart))}catch(e){}drawBar();try{if(typeof P!=="undefined"&&P.length)drawGrid();drawH();}catch(e){}};
-const total=()=>cart.reduce((a,i)=>a+(i.price||0),0);
+const total=()=>cart.reduce((a,i)=>a+(i.price||0)+(i.ship||0),0);
+const prTxt=i=>i.price==null?"precio a confirmar":money(i.price)+(i.ship?` + envío ${money(i.ship)}`:"");
 const curView=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"perfumes";
 const selState=()=>{const v=curView();
   if(v==="perfumes"){const n=count();if(!n)return null;const full=combo.detal?n>0:n===combo.n;return{n,full,rc:"#rcP",add:"#addP",txt:combo.detal?`Al detal: ${n} ${n===1?"perfume":"perfumes"}`:`Combo de ${combo.n}: ${n} de ${combo.n}`+(full?"":` · faltan ${combo.n-n}`)};}
@@ -470,7 +471,7 @@ const drawBar=()=>{const n=cart.length,st=selState(),sb=$("#selBtn");
   if(st){$("#barTxt").textContent=st.txt;sb.hidden=false;sb.textContent=st.full?"Añadir al carrito":"Ver mi selección";sb.classList.toggle("go",st.full);}
   else{$("#barTxt").innerHTML='Carrito: <b id="bc"></b> · <b id="bt"></b>';$("#bc").textContent=n+(n===1?" artículo":" artículos");$("#bt").textContent=money(total());sb.hidden=true;}
   $("#open").textContent=st&&n?`Carrito (${n})`:"Ver carrito";};
-const msg=()=>{let s="PEDIDO\nHola Owen, quiero hacer este pedido:\n";cart.forEach((i,x)=>{s+=`\n${x+1}) ${i.label} - ${i.price==null?"precio a confirmar":money(i.price)}\n`;i.lines.forEach(l=>s+=`   - ${l.t} x${l.q}\n`);});
+const msg=()=>{let s="PEDIDO\nHola Owen, quiero hacer este pedido:\n";cart.forEach((i,x)=>{s+=`\n${x+1}) ${i.label} - ${prTxt(i)}\n`;i.lines.forEach(l=>s+=`   - ${l.t} x${l.q}\n`);});
   s+=`\nTotal: ${money(total())}${cart.some(i=>i.price==null)?" + productos a confirmar":""}`;const nm=$("#nm").value.trim(),ct=$("#ct").value.trim();if(nm)s+=`\nNombre: ${nm}`;if(ct)s+=`\nCiudad: ${ct}`;const pm=document.querySelector('input[name="pay"]:checked');if(pm)s+=`\nPago: ${pm.value}`;if(rating)s+=`\nOpinión de la página: ${rating}/5`;const cmv=$("#cm").value.trim();if(cmv)s+=`\nComentario: ${cmv}`;return s;};
 const imgFor=m=>{if(!m)return"";if(m.k==="p"){const p=P.find(x=>x.code===m.c);return p?"perfumes/"+p.code+".jpg":"";}if(m.k==="g"){const g=G.find(x=>x.id===m.c);return g?g.img:"";}if(m.k==="h"){const h=HCOL.find(x=>x.n===m.c);return h?h.f:"";}return"";};
 const LOG_URL="https://script.google.com/macros/s/AKfycbxochpKkBa7oWbGr19Q8JLw7OyoHyn041yW4FBHEM8lLhdeqaQzNmrDRaVq3okobZg-/exec";
@@ -491,11 +492,11 @@ const waLink=()=>{const m=msg(),direct="https://wa.me/"+WA+"?text="+encodeURICom
   const pm=document.querySelector('input[name="pay"]:checked');
   const catOf=i=>{const l=i.lines.find(x=>x.im);return l?CAT[l.im.k]||"":""};
   const d={id:orderId,nm:$("#nm").value.trim(),ct:$("#ct").value.trim(),pay:pm?pm.value:"",r:rating||"",cm:$("#cm").value.trim(),msg:m,
-    items:cart.map(i=>({l:i.label,pr:i.price,cat:catOf(i)})),lines:[].concat(...cart.map(i=>i.lines.map(l=>({cat:l.im?CAT[l.im.k]||"":"",t:l.t,q:l.q,c:l.hk||(l.im&&l.im.k==="p"?l.im.c:"")}))))};
+    items:cart.map(i=>({l:i.label+(i.ship?` + envío ${money(i.ship)}`:""),pr:i.price==null?null:i.price+(i.ship||0),cat:catOf(i)})),lines:[].concat(...cart.map(i=>i.lines.map(l=>({cat:l.im?CAT[l.im.k]||"":"",t:l.t,q:l.q,c:l.hk||(l.im&&l.im.k==="p"?l.im.c:"")}))))};
   let u=LOG_URL+"?d="+encodeURIComponent(JSON.stringify(d));
   if(u.length>7500){d.lines=[];u=LOG_URL+"?d="+encodeURIComponent(JSON.stringify(d));}
   return u.length>7500?direct:u;};
-const drawCart=()=>{$("#items").innerHTML=cart.length?cart.map((i,x)=>`<div class="ci"><div class="r"><span>${esc(i.label)}</span><span>${i.price==null?"A confirmar":money(i.price)}</span></div><ul class="cl">${i.lines.map(l=>{const u=imgFor(l.im);return `<li>${u?`<img src="${u}" alt="">`:'<span class="ph"></span>'}<span>${esc(l.t)}</span><b>×${l.q}</b></li>`}).join("")}</ul><button class="x" data-x="${x}">Quitar</button></div>`).join(""):'<p class="empty">Tu carrito está vacío.</p>';
+const drawCart=()=>{$("#items").innerHTML=cart.length?cart.map((i,x)=>`<div class="ci"><div class="r"><span>${esc(i.label)}</span><span>${i.price==null?"A confirmar":money(i.price)+(i.ship?`<small style="display:block;font-weight:600;opacity:.75">+ envío ${money(i.ship)}</small>`:"")}</span></div><ul class="cl">${i.lines.map(l=>{const u=imgFor(l.im);return `<li>${u?`<img src="${u}" alt="">`:'<span class="ph"></span>'}<span>${esc(l.t)}</span><b>×${l.q}</b></li>`}).join("")}</ul><button class="x" data-x="${x}">Quitar</button></div>`).join(""):'<p class="empty">Tu carrito está vacío.</p>';
   $("#tot").textContent=money(total());$("#cons").hidden=!cart.some(i=>i.price==null);
   const wa=$("#wa"),hasN=$("#nm").value.trim().length>=2,ok=cart.length&&hasN;wa.href=ok?waLink():"#";wa.style.opacity=ok?1:.4;wa.style.pointerEvents=cart.length?"auto":"none";
   const nmMsg=$("#nmMsg");if(hasN||!cart.length){nmMsg.hidden=true;nmMsg.style.color="";nmMsg.style.fontWeight="";}};
