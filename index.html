@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="nobar">
 
 <style>
 header{background:#0e0e0e;color:#fff;padding-top:26px;padding-bottom:26px;border-bottom:4px solid var(--red)}
@@ -295,6 +295,7 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 .bar .w{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .bar b{white-space:nowrap}
 .barBtns{display:flex;gap:8px;flex:none}#barTxt{font-weight:700;font-size:15px;line-height:1.25}#selBtn{background:#fff;color:#0e0e0e}#selBtn.go{background:var(--wa);color:#fff}
+/* prueba sin barra */body.nobar{padding-bottom:0}body.nobar .bar{display:none}#fab{display:none}body.nobar #fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:7;width:58px;height:58px;border-radius:50%;border:0;background:#0e0e0e;color:#fff;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}#fabN{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font-size:12px;line-height:22px;text-align:center;padding:0 5px}#fabN.z{display:none}
 @media(max-width:600px){.bar .btn{padding:10px 12px!important;font-size:14px}#barTxt{font-size:13px}}
 .bar .btn{width:auto;background:var(--red);color:#fff;min-height:44px;padding:10px 18px}
 dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--bg);color:var(--ink)}
@@ -314,6 +315,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .fl input{font:16px Archivo;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .tot{font:400 24px "Archivo Black",sans-serif;margin:12px 0 0}
 </style>
+<button id="fab" type="button" aria-label="Ver carrito"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/></svg><b id="fabN">0</b></button>
 <div class="bar g"><div class="w"><div id="barTxt">Carrito: <b id="bc">0 artículos</b> · <b id="bt">$0</b></div><div class="barBtns"><button class="btn" id="selBtn" hidden></button><button class="btn" id="open">Ver carrito</button></div></div></div>
 
 <dialog id="cart"><div class="dl">
@@ -467,7 +469,7 @@ const selState=()=>{const v=curView();
   if(v==="hoodies"){const n=hcount();if(!n)return null;const full=hpack.detal?n>0:n===hpack.n;return{n,full,rc:"#rcH",add:"#addH",txt:hpack.detal?`Sueltos: ${n} ${n===1?"hoodie":"hoodies"}`:`Paquete de ${hpack.n}: ${n} de ${hpack.n}`+(full?"":` · faltan ${hpack.n-n}`)};}
   if(v==="gorras"){const n=gcount();if(!n)return null;const full=gpack.detal?n>0:n===gpack.n;return{n,full,rc:"#rcG",add:"#addG",txt:gpack.detal?`Al detal: ${n} ${n===1?"gorra":"gorras"}`:`Paquete de ${gpack.n}: ${n} de ${gpack.n}`+(full?"":` · faltan ${gpack.n-n}`)};}
   return null;};
-const drawBar=()=>{const n=cart.length,st=selState(),sb=$("#selBtn");
+const drawBar=()=>{const n=cart.length,st=selState(),sb=$("#selBtn");const fn=$("#fabN");if(fn){fn.textContent=n;fn.classList.toggle("z",!n);}
   if(st){$("#barTxt").textContent=st.txt;sb.hidden=false;sb.textContent=st.full?"Añadir al carrito":"Ver mi selección";sb.classList.toggle("go",st.full);}
   else{$("#barTxt").innerHTML='Carrito: <b id="bc"></b> · <b id="bt"></b>';$("#bc").textContent=n+(n===1?" artículo":" artículos");$("#bt").textContent=money(total());sb.hidden=true;}
   $("#open").textContent=st&&n?`Carrito (${n})`:"Ver carrito";};
@@ -504,6 +506,7 @@ $("#items").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if
 ["#nm","#ct"].forEach(s=>$(s).oninput=drawCart);document.querySelectorAll('input[name="pay"]').forEach(r=>r.onchange=drawCart);
 let rating=0;$("#rate").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;rating=+b.dataset.r===rating?0:+b.dataset.r;$("#rate").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.r===rating));drawCart();});$("#cm").oninput=drawCart;
 const openCart=()=>{drawCart();try{$("#cart").showModal()}catch(e){$("#cart").setAttribute("open","")}};
+$("#fab").onclick=openCart;
 $("#open").onclick=openCart;
 $("#selBtn").onclick=()=>{const st=selState();if(!st)return;if(st.full){const b=$(st.add);if(b)b.click();}else{const r=$(st.rc);r.scrollIntoView({behavior:"smooth",block:"center"});flash(r);}};
 addEventListener("hashchange",()=>drawBar());$("#close").onclick=()=>$("#cart").close();
