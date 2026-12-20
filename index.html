@@ -74,7 +74,7 @@ nav{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid
 .hero .us{display:inline-block;vertical-align:-2px;margin-left:4px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .hero .by{font-size:clamp(18px,2.2vw,24px);margin-top:10px;color:#c9d5f3}.hero .by b{color:#fff;font-weight:800}
 .hero p{font-size:clamp(17px,2vw,21px);max-width:30ch;margin:12px 0 20px;color:#dfe6f7}
-.hero .cta{display:flex;gap:8px;flex-wrap:wrap}
+.hero .cta{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;max-width:390px;padding:12px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .cb{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 15px 8px 8px;border-radius:999px;border:0;font:800 14px Archivo,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;overflow:hidden;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .2s;-webkit-tap-highlight-color:transparent}
 .cb .ic{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.22);font-size:10px;flex:none}
 .cb:hover{transform:translateY(-2px) scale(1.03)}
@@ -91,7 +91,9 @@ nav{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid
 .cWa{background:linear-gradient(135deg,#34d399,#16a34a);color:#fff;box-shadow:0 6px 16px rgba(22,163,74,.4)}
 .cIg{background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af);color:#fff;box-shadow:0 6px 16px rgba(221,42,123,.35)}
 .cta .cb{display:inline-flex;height:40px;min-height:0;padding:0 15px 0 7px;margin:0;line-height:1}
-.cta .cb.soc{width:44px;height:44px;padding:0;justify-content:center;border-radius:13px}
+.cta .cTut{grid-column:1/-1;justify-content:center;height:46px;font-size:15px;padding:0 18px}
+.cta .cCat{justify-content:center;height:46px;padding:0 16px 0 8px}
+.cta .cb.soc{width:46px;height:46px;padding:0;justify-content:center;border-radius:13px}
 .cta .cb.cWa{background:linear-gradient(180deg,#5ff777,#25d366 45%,#12b04c);box-shadow:0 6px 16px rgba(37,211,102,.45)}
 .cta .cb.cIg{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 6px 16px rgba(214,36,159,.4)}
 @media (prefers-reduced-motion:reduce){.cTut,.cTut::after{animation:none}}
