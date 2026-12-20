@@ -323,9 +323,21 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <div id="items"></div>
   <p class="tot">Total: <span id="tot">$0</span></p>
   <p class="note" id="cons" hidden>Hay productos con precio a confirmar por WhatsApp.</p>
+  <label class="fl">Tu teléfono <span style="font-weight:500;color:var(--mut)">(obligatorio)</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. (848) 342-8813" required></label>
+  <p class="note" id="telMsg" hidden style="margin:4px 0 0"></p>
   <label class="fl">Tu nombre <span style="font-weight:500;color:var(--mut)">(obligatorio)</span><input id="nm" autocomplete="name" placeholder="Ej. María López" required></label>
   <p class="note" id="nmMsg" hidden style="margin:4px 0 0">Escribe tu nombre para poder enviar tu pedido. Así sabemos que es tuyo y te lo preparamos sin confusiones. ¡Gracias!</p>
-  <label class="fl">Ciudad y estado <input id="ct" placeholder="Ej. Houston, TX"></label>
+  <label class="fl" id="ctBox">Ciudad y estado <input id="ct" placeholder="Ej. Houston, TX"></label>
+  <div id="envBox" hidden style="margin-top:12px;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px 12px">
+    <p style="margin:8px 0 0;font-weight:800">Datos de envío</p>
+    <p class="note" style="margin:2px 0 0">Como es tu primera compra, llena esto una sola vez. La próxima vez solo pones tu teléfono y tu nombre.</p>
+    <label class="fl">Email <input id="eEm" type="email" autocomplete="email" placeholder="Ej. maria@gmail.com"></label>
+    <label class="fl">Dirección <input id="eAd" autocomplete="street-address" placeholder="Ej. 123 Main St Apt 4"></label>
+    <label class="fl">Ciudad <input id="eCi" autocomplete="address-level2" placeholder="Ej. Houston"></label>
+    <label class="fl">Estado <input id="eSt" autocomplete="address-level1" placeholder="Ej. TX"></label>
+    <label class="fl">Zip code <input id="eZp" inputmode="numeric" autocomplete="postal-code" placeholder="Ej. 77001"></label>
+    <label class="fl">País <input id="eCo" autocomplete="country-name" value="United States"></label>
+  </div>
   <div class="fl">¿Cómo vas a pagar?<div class="pay2"><label><input type="radio" name="pay" value="Zelle" checked>Zelle</label><label><input type="radio" name="pay" value="Cash App">Cash App</label></div><span class="note" style="margin:0;font-weight:500">Owen te manda los datos de pago por WhatsApp.</span></div>
   <div class="fl">¿Qué tal te pareció comprar aquí? <span style="font-weight:500;color:var(--mut)">(opcional)</span><div class="rate" id="rate"><button type="button" data-r="1" aria-label="1 de 5, muy mal">😞</button><button type="button" data-r="2" aria-label="2 de 5, mal">🙁</button><button type="button" data-r="3" aria-label="3 de 5, normal">😐</button><button type="button" data-r="4" aria-label="4 de 5, bien">🙂</button><button type="button" data-r="5" aria-label="5 de 5, excelente">😍</button></div><input id="cm" maxlength="200" placeholder="Cuéntanos qué mejorarías (opcional)"></div>
   <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener" style="margin-top:14px">Enviar pedido por WhatsApp</a>
@@ -480,7 +492,7 @@ const drawBar=()=>{const n=cart.length,st=selState(),sb=$("#selBtn");const fn=$(
   else{$("#barTxt").innerHTML='Carrito: <b id="bc"></b> · <b id="bt"></b>';$("#bc").textContent=n+(n===1?" artículo":" artículos");$("#bt").textContent=money(total());sb.hidden=true;}
   $("#open").textContent=st&&n?`Carrito (${n})`:"Ver carrito";};
 const msg=()=>{let s="PEDIDO\nHola Owen, quiero hacer este pedido:\n";cart.forEach((i,x)=>{s+=`\n${x+1}) ${i.label} - ${prTxt(i)}\n`;i.lines.forEach(l=>s+=`   - ${l.t} x${l.q}\n`);});
-  s+=`\nTotal: ${money(total())}${cart.some(i=>i.price==null)?" + productos a confirmar":""}`;const nm=$("#nm").value.trim(),ct=$("#ct").value.trim();if(nm)s+=`\nNombre: ${nm}`;const LI=[].concat(...cart.map(i=>i.lines.map(l=>l.hk?`h~${l.hk}~${l.q}`:l.im?`${l.im.k}~${l.im.c}~${l.q}`:""))).filter(Boolean);if(LI.length)s+=`\nLista con fotos: https://owenhernandez1602-svg.github.io/ohdoro/lista.html?i=${encodeURIComponent(LI.join(","))}${nm?"&n="+encodeURIComponent(nm):""}`;if(ct)s+=`\nCiudad: ${ct}`;const pm=document.querySelector('input[name="pay"]:checked');if(pm)s+=`\nPago: ${pm.value}`;if(rating)s+=`\nOpinión de la página: ${rating}/5`;const cmv=$("#cm").value.trim();if(cmv)s+=`\nComentario: ${cmv}`;return s;};
+  s+=`\nTotal: ${money(total())}${cart.some(i=>i.price==null)?" + productos a confirmar":""}`;const nm=$("#nm").value.trim(),ct=$("#ct").value.trim();if(nm)s+=`\nNombre: ${nm}`;const tv=$("#tel").value.trim();if(tv)s+=`\nTeléfono: ${tv}`;if(cli==="new"){const E=env();s+=`\n\nDatos de envío:\nName: ${nm}\nTelephone: ${tv}\nemail: ${E.em}\nAddress: ${E.ad}\nCity: ${E.ci}\nState: ${E.st}\nCountry: ${E.co}\nZipcode: ${E.zp}\n`;}else if(cli==="known")s+=`\nYa compró antes (mismos datos de envío)`;const LI=[].concat(...cart.map(i=>i.lines.map(l=>l.hk?`h~${l.hk}~${l.q}`:l.im?`${l.im.k}~${l.im.c}~${l.q}`:""))).filter(Boolean);if(LI.length)s+=`\nLista con fotos: https://owenhernandez1602-svg.github.io/ohdoro/lista.html?i=${encodeURIComponent(LI.join(","))}${nm?"&n="+encodeURIComponent(nm):""}`;if(ct&&cli!=="new")s+=`\nCiudad: ${ct}`;const pm=document.querySelector('input[name="pay"]:checked');if(pm)s+=`\nPago: ${pm.value}`;if(rating)s+=`\nOpinión de la página: ${rating}/5`;const cmv=$("#cm").value.trim();if(cmv)s+=`\nComentario: ${cmv}`;return s;};
 const imgFor=m=>{if(!m)return"";if(m.k==="p"){const p=P.find(x=>x.code===m.c);return p?"perfumes/"+p.code+".jpg":"";}if(m.k==="g"){const g=G.find(x=>x.id===m.c);return g?g.img:"";}if(m.k==="h"){const h=HCOL.find(x=>x.n===m.c);return h?h.f:"";}return"";};
 const LOG_URL="https://script.google.com/macros/s/AKfycbxochpKkBa7oWbGr19Q8JLw7OyoHyn041yW4FBHEM8lLhdeqaQzNmrDRaVq3okobZg-/exec";
 let orderId=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -499,24 +511,33 @@ $("#wa").addEventListener("click",()=>{if($("#nm").value.trim().length>=2)track(
 const waLink=()=>{const m=msg(),direct="https://wa.me/"+WA+"?text="+encodeURIComponent(m);if(!LOG_URL)return direct;
   const pm=document.querySelector('input[name="pay"]:checked');
   const catOf=i=>{const l=i.lines.find(x=>x.im);return l?CAT[l.im.k]||"":""};
-  const d={id:orderId,nm:$("#nm").value.trim(),ct:$("#ct").value.trim(),pay:pm?pm.value:"",r:rating||"",cm:$("#cm").value.trim(),msg:m,
+  const d={id:orderId,nm:$("#nm").value.trim(),tel:$("#tel").value.trim(),env:cli==="new"?{...env(),nm:$("#nm").value.trim()}:null,ct:cli==="new"?`${env().ci}, ${env().st}`:$("#ct").value.trim(),pay:pm?pm.value:"",r:rating||"",cm:$("#cm").value.trim(),msg:m,
     items:cart.map(i=>({l:i.label+(i.ship?` + envío ${money(i.ship)}`:""),pr:i.price==null?null:i.price+(i.ship||0),cat:catOf(i)})),lines:[].concat(...cart.map(i=>i.lines.map(l=>({cat:l.im?CAT[l.im.k]||"":"",t:l.t,q:l.q,c:l.hk||(l.im&&l.im.k==="p"?l.im.c:"")}))))};
   let u=LOG_URL+"?d="+encodeURIComponent(JSON.stringify(d));
   if(u.length>7500){d.lines=[];u=LOG_URL+"?d="+encodeURIComponent(JSON.stringify(d));}
   return u.length>7500?direct:u;};
 const drawCart=()=>{$("#items").innerHTML=cart.length?cart.map((i,x)=>`<div class="ci"><div class="r"><span>${esc(i.label)}</span><span>${i.price==null?"A confirmar":money(i.price)+(i.ship?`<small style="display:block;font-weight:600;opacity:.75">+ envío ${money(i.ship)}</small>`:"")}</span></div><ul class="cl">${i.lines.map(l=>{const u=imgFor(l.im);return `<li>${u?`<img src="${u}" alt="">`:'<span class="ph"></span>'}<span>${esc(l.t)}</span><b>×${l.q}</b></li>`}).join("")}</ul><button class="x" data-x="${x}">Quitar</button></div>`).join(""):'<p class="empty">Tu carrito está vacío.</p>';
   $("#tot").textContent=money(total());$("#cons").hidden=!cart.some(i=>i.price==null);
-  const wa=$("#wa"),hasN=$("#nm").value.trim().length>=2,ok=cart.length&&hasN;wa.href=ok?waLink():"#";wa.style.opacity=ok?1:.4;wa.style.pointerEvents=cart.length?"auto":"none";
+  const wa=$("#wa"),hasN=$("#nm").value.trim().length>=2,ok=cart.length&&hasN&&!falta();wa.href=ok?waLink():"#";wa.style.opacity=ok?1:.4;wa.style.pointerEvents=cart.length?"auto":"none";
   const nmMsg=$("#nmMsg");if(hasN||!cart.length){nmMsg.hidden=true;nmMsg.style.color="";nmMsg.style.fontWeight="";}};
 $("#items").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;cart.splice(+b.dataset.x,1);save();drawCart();});
-["#nm","#ct"].forEach(s=>$(s).oninput=drawCart);document.querySelectorAll('input[name="pay"]').forEach(r=>r.onchange=drawCart);
+["#nm","#ct","#eEm","#eAd","#eCi","#eSt","#eZp","#eCo"].forEach(s=>$(s).oninput=drawCart);document.querySelectorAll('input[name="pay"]').forEach(r=>r.onchange=drawCart);
 let rating=0;$("#rate").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;rating=+b.dataset.r===rating?0:+b.dataset.r;$("#rate").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.r===rating));drawCart();});$("#cm").oninput=drawCart;
+let cli="",cliTel="",cliT=0;
+const env=()=>({em:$("#eEm").value.trim(),ad:$("#eAd").value.trim(),ci:$("#eCi").value.trim(),st:$("#eSt").value.trim(),co:$("#eCo").value.trim(),zp:$("#eZp").value.trim()});
+const telD=()=>$("#tel").value.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");
+const falta=()=>{if(telD().length<10)return"Escribe tu teléfono completo (10 números).";if(cli==="checking")return"Un momento, estamos revisando tu teléfono.";if(cli==="new"){const E=env();if(!E.ad||!E.ci||!E.st||!E.zp)return"Llena tus datos de envío: dirección, ciudad, estado y zip code.";}return"";};
+const setCli=v=>{cli=v;const nw=v==="new";$("#envBox").hidden=!nw;$("#ctBox").hidden=nw;const t=$("#telMsg");t.style.color="";t.style.fontWeight="";
+  if(v==="known"){t.hidden=false;t.textContent="¡Qué bueno verte otra vez! Ya tenemos tus datos de envío.";}else if(v==="new"){t.hidden=false;t.textContent="Bienvenido. Llena tus datos de envío abajo.";}else t.hidden=true;drawCart();};
+$("#tel").oninput=()=>{const d=telD();clearTimeout(cliT);if(d.length<10){cliTel="";setCli("");return;}if(d===cliTel)return;cliTel=d;
+  if(!LOG_URL||!window.fetch){setCli("new");return;}setCli("checking");
+  cliT=setTimeout(()=>{fetch(LOG_URL+"?cli="+d+"&t="+Date.now()).then(r=>r.json()).then(j=>{if(cliTel===d)setCli(j&&j.known?"known":"new");}).catch(()=>{if(cliTel===d)setCli("new");});},400);};
 const openCart=()=>{drawCart();try{$("#cart").showModal()}catch(e){$("#cart").setAttribute("open","")}};
 $("#fab").onclick=openCart;
 $("#open").onclick=openCart;
 $("#selBtn").onclick=()=>{const st=selState();if(!st)return;if(st.full){const b=$(st.add);if(b)b.click();}else{const r=$(st.rc);r.scrollIntoView({behavior:"smooth",block:"center"});flash(r);}};
 addEventListener("hashchange",()=>drawBar());$("#close").onclick=()=>$("#cart").close();
-$("#wa").addEventListener("click",e=>{if($("#nm").value.trim().length<2){e.preventDefault();const m=$("#nmMsg");m.hidden=false;m.style.color="#c62828";m.style.fontWeight="700";$("#nm").focus();return;}setTimeout(()=>{orderId=Date.now().toString(36)+Math.random().toString(36).slice(2,7);drawCart();},1500);});
+$("#wa").addEventListener("click",e=>{const fl=falta();if(fl&&$("#nm").value.trim().length>=2){e.preventDefault();const t=$("#telMsg");t.hidden=false;t.style.color="#c62828";t.style.fontWeight="700";t.textContent=fl;(fl.includes("teléfono")?$("#tel"):$("#envBox")).scrollIntoView({behavior:"smooth",block:"center"});return;}if($("#nm").value.trim().length<2){e.preventDefault();const m=$("#nmMsg");m.hidden=false;m.style.color="#c62828";m.style.fontWeight="700";$("#nm").focus();return;}setTimeout(()=>{orderId=Date.now().toString(36)+Math.random().toString(36).slice(2,7);drawCart();},1500);});
 
 drawCombos();drawRcP();drawGP();drawHP();drawG();drawRcG();drawH();drawRcH();drawBar();
 fetch("perfumes.json").then(r=>r.json()).then(d=>{P=d.map(p=>({...p,brand:brandOf(p.name)}));applyNames();$("#nP").textContent=P.length;
