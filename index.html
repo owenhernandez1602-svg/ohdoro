@@ -516,7 +516,8 @@ const waLink=()=>{const m=msg(),direct="https://wa.me/"+WA+"?text="+encodeURICom
     items:cart.map(i=>({l:i.label+(i.ship?` + envío ${money(i.ship)}`:""),pr:i.price==null?null:i.price+(i.ship||0),cat:catOf(i)})),lines:[].concat(...cart.map(i=>i.lines.map(l=>({cat:l.im?CAT[l.im.k]||"":"",t:l.t,q:l.q,c:l.hk||(l.im&&l.im.k==="p"?l.im.c:"")}))))};
   let u=LOG_URL+"?d="+encodeURIComponent(JSON.stringify(d));
   if(u.length>7500){d.lines=[];u=LOG_URL+"?d="+encodeURIComponent(JSON.stringify(d));}
-  return u.length>7500?direct:u;};
+  logU=u.length>7500?"":u;return direct;};
+let logU="";
 const drawCart=()=>{$("#items").innerHTML=cart.length?cart.map((i,x)=>`<div class="ci"><div class="r"><span>${esc(i.label)}</span><span>${i.price==null?"A confirmar":money(i.price)+(i.ship?`<small style="display:block;font-weight:600;opacity:.75">+ envío ${money(i.ship)}</small>`:"")}</span></div><ul class="cl">${i.lines.map(l=>{const u=imgFor(l.im);return `<li>${u?`<img src="${u}" alt="">`:'<span class="ph"></span>'}<span>${esc(l.t)}</span><b>×${l.q}</b></li>`}).join("")}</ul><button class="x" data-x="${x}">Quitar</button></div>`).join(""):'<p class="empty">Tu carrito está vacío.</p>';
   $("#tot").textContent=money(total());$("#cons").hidden=!cart.some(i=>i.price==null);
   const wa=$("#wa"),hasN=$("#nm").value.trim().length>=2,ok=cart.length&&hasN&&!falta();wa.href=ok?waLink():"#";wa.style.opacity=ok?1:.4;wa.style.pointerEvents=cart.length?"auto":"none";
@@ -538,7 +539,7 @@ $("#fab").onclick=openCart;
 $("#open").onclick=openCart;
 $("#selBtn").onclick=()=>{const st=selState();if(!st)return;if(st.full){const b=$(st.add);if(b)b.click();}else{const r=$(st.rc);r.scrollIntoView({behavior:"smooth",block:"center"});flash(r);}};
 addEventListener("hashchange",()=>drawBar());$("#close").onclick=()=>$("#cart").close();
-$("#wa").addEventListener("click",e=>{const fl=falta();if(fl&&$("#nm").value.trim().length>=2){e.preventDefault();const t=$("#telMsg");t.hidden=false;t.style.color="#c62828";t.style.fontWeight="700";t.textContent=fl;(fl.includes("teléfono")?$("#tel"):$("#envBox")).scrollIntoView({behavior:"smooth",block:"center"});return;}if($("#nm").value.trim().length<2){e.preventDefault();const m=$("#nmMsg");m.hidden=false;m.style.color="#c62828";m.style.fontWeight="700";$("#nm").focus();return;}setTimeout(()=>{orderId=Date.now().toString(36)+Math.random().toString(36).slice(2,7);drawCart();},1500);});
+$("#wa").addEventListener("click",e=>{if(!falta()&&$("#nm").value.trim().length>=2&&logU){try{fetch(logU,{mode:"no-cors",keepalive:true,cache:"no-store"}).catch(()=>{});}catch(err){}}const fl=falta();if(fl&&$("#nm").value.trim().length>=2){e.preventDefault();const t=$("#telMsg");t.hidden=false;t.style.color="#c62828";t.style.fontWeight="700";t.textContent=fl;(fl.includes("teléfono")?$("#tel"):$("#envBox")).scrollIntoView({behavior:"smooth",block:"center"});return;}if($("#nm").value.trim().length<2){e.preventDefault();const m=$("#nmMsg");m.hidden=false;m.style.color="#c62828";m.style.fontWeight="700";$("#nm").focus();return;}setTimeout(()=>{orderId=Date.now().toString(36)+Math.random().toString(36).slice(2,7);drawCart();},1500);});
 
 drawCombos();drawRcP();drawGP();drawHP();drawG();drawRcG();drawH();drawRcH();drawBar();
 fetch("perfumes.json").then(r=>r.json()).then(d=>{P=d.map(p=>({...p,brand:brandOf(p.name)}));applyNames();$("#nP").textContent=P.length;
