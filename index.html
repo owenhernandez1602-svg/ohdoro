@@ -117,6 +117,7 @@ main{padding-top:24px}
 .lay{display:grid;gap:22px}
 @media(min-width:900px){.lay{grid-template-columns:minmax(0,1fr) 320px}.rc{position:sticky;top:76px;align-self:start}}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tut{border:1.5px solid #1d4ed8;background:#eef3ff;border-radius:14px;padding:12px 14px;margin:0 0 16px;color:#0e1a3a}.tut summary{font-weight:800;font-size:16px;cursor:pointer;color:#1d4ed8}.tut ol{margin:10px 0 4px;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.4}.tut .tn{margin:6px 0 0;font-size:13px;color:#33415c}
 .gen{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;margin-bottom:10px}.gen button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 16px;font:800 15px Archivo,sans-serif;cursor:pointer;min-height:46px}.gen button[data-g="M"][aria-pressed="true"]{background:#c2185b;border-color:#c2185b;color:#fff}.gen button[data-g="H"][aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.gen button[data-g=""][aria-pressed="true"]{background:#0e0e0e;border-color:#0e0e0e;color:#fff}
 .gt{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-top:3px;color:#fff}.gt.M{background:#c2185b}.gt.H{background:#1d4ed8}.gt.U{background:#6b7280}
 .tools input,.tools select,.fm input,.fm select,.fm textarea{font:16px Archivo,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:46px;width:100%}
@@ -177,6 +178,15 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 
 <section id="v-perfumes">
   <div class="vh"><div><h2>Perfumes</h2><p>Elige cómo quieres comprar, toca + en tus perfumes (puedes repetir) y añádelo al carrito.</p></div></div>
+  <details class="tut" id="tut" open><summary>¿Cómo hago mi pedido? Mira los 4 pasos</summary>
+    <ol>
+      <li><b>Elige cómo compras.</b> Detal (por pieza) o un combo de 5, 10, 25, 50 o 100. Si no sabes qué escoger, toca "Elegir este combo" en Los más vendidos.</li>
+      <li><b>Escoge tus perfumes.</b> Toca + en cada uno. Usa los botones Mujer u Hombre, o busca por nombre o código.</li>
+      <li><b>Toca "Añadir al carrito"</b> en la barra de abajo cuando completes tu combo.</li>
+      <li><b>Abre el carrito y envía.</b> Pon tu teléfono y tu nombre. Si es tu primera compra, llena tus datos de envío. Toca "Enviar pedido por WhatsApp" y Owen te pasa los datos de pago.</li>
+    </ol>
+    <p class="tn">Hoodies y gorras funcionan igual: arriba cambias de pestaña.</p>
+  </details>
   <div class="feat" id="feat" hidden style="display:none"><button class="fimg" id="fZoom" type="button" aria-label="Ver foto en grande"><img id="fImg" src="perfume-xerjoff.jpg" alt="Xerjoff Erba Pura con su caja"><span>Ver en grande</span></button><div><small id="fTag">Destacado</small><h3 id="fName">Xerjoff Erba Pura</h3><p class="note" id="fInfo">100 ml, sellado en su caja. Lo puedes meter en cualquier combo.</p><div class="fb"><button class="btn dk" id="fAdd" type="button" hidden>Añadir a mi pedido</button><button class="btn gh" id="findX" type="button">Ver perfumes Xerjoff</button></div><p class="note">Toca cualquier perfume para verlo aquí.</p></div></div>
   
   <div class="tops"><h3>Los más vendidos</h3><p class="note" style="margin:2px 0 12px">Úsalos de base: elige uno y cambia los perfumes que quieras.</p><div class="tgrid" id="tops"></div></div>
@@ -388,6 +398,7 @@ const drawCombos=()=>{$("#combos").innerHTML=COMBOS.map((c,i)=>`<button class="c
 const filtered=()=>{const q=$("#q").value.trim().toUpperCase(),b=$("#br").value;return P.filter(p=>(!b||p.brand===b)&&(!gen||p.g===gen||p.g==="U")&&(!q||p.name.toUpperCase().includes(q)||p.code===q||p.code==="C"+q));};
 let gen="";const GN={M:"Mujer",H:"Hombre",U:"Unisex"};const gTag=g=>GN[g]?`<span class="gt ${g}">${GN[g]}</span>`:"";
 $("#gen").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;gen=b.dataset.g;$("#gen").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));shown=40;drawGrid();});
+try{if(localStorage.getItem("tutVisto"))$("#tut").open=false;localStorage.setItem("tutVisto","1");}catch(e){}
 const drawGrid=()=>{const L=filtered(),S=L.slice(0,shown);
   $("#grid").innerHTML=S.length?S.map(p=>{const n=pick[p.code]||0;const out=AGOT_P.has(p.code);return `<div class="p${n?" on":""}${out?" out":""}">${out?'<span class="agot">Agotado</span>':""}<img loading="lazy" src="perfumes/${esc(p.code)}.jpg" alt="${esc(title(p.name))}"><div class="t"><div class="c">${esc(p.code)}</div><div class="n">${esc(title(p.name))}</div><div class="m">${esc(p.ml||"")}</div>${gTag(p.g)}${STOCK_P[p.code]!=null?`<div class="qd${leftP(p.code)<=0?" z":""}">${qTxt(STOCK_P[p.code],leftP(p.code))}</div>`:""}</div><div class="st"><button aria-label="Quitar" data-c="${esc(p.code)}" data-d="-1">−</button><output>${n}</output><button class="add" aria-label="Añadir" data-c="${esc(p.code)}" data-d="1"${out?" disabled":""}>+</button></div></div>`}).join(""):'<p class="empty">No encontramos ese perfume. Prueba otro nombre o pregúntanos por WhatsApp.</p>';
   $("#more").hidden=L.length<=shown;};
