@@ -135,6 +135,13 @@ body.xmas .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 .hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,18,.35) 0%,rgba(5,8,18,.05) 28%,rgba(5,8,18,.55) 52%,rgba(5,8,18,.92) 74%,#050812 100%)}
 .hero .tx{position:relative;z-index:2;min-height:min(94svh,820px);justify-content:flex-end!important;padding:150px 0 30px!important;text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .hero .tx .cta,.hero .tx .cb{text-shadow:none}
+@media (max-width:700px){
+ .hero{background:#050812!important}
+ .hero .ph{bottom:auto!important;height:540px}
+ .hero .ph img{object-position:46% 60%}
+ .hero .ph::after{background:linear-gradient(180deg,rgba(5,8,18,.25) 0%,rgba(5,8,18,0) 18%,rgba(5,8,18,0) 70%,rgba(5,8,18,.85) 90%,#050812 100%)}
+ .hero .tx{min-height:0;padding:480px 0 30px!important}
+}
 @media (min-width:701px){
  .hero .ph img{object-position:60% 55%}
  .hero .ph::after{background:linear-gradient(90deg,rgba(5,8,18,.94) 0%,rgba(5,8,18,.78) 32%,rgba(5,8,18,.15) 62%,rgba(5,8,18,0) 100%),linear-gradient(0deg,rgba(5,8,18,.7),rgba(5,8,18,0) 30%)}
