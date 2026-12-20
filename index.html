@@ -117,6 +117,8 @@ main{padding-top:24px}
 .lay{display:grid;gap:22px}
 @media(min-width:900px){.lay{grid-template-columns:minmax(0,1fr) 320px}.rc{position:sticky;top:76px;align-self:start}}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.gen{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;margin-bottom:10px}.gen button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 16px;font:800 15px Archivo,sans-serif;cursor:pointer;min-height:46px}.gen button[data-g="M"][aria-pressed="true"]{background:#c2185b;border-color:#c2185b;color:#fff}.gen button[data-g="H"][aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.gen button[data-g=""][aria-pressed="true"]{background:#0e0e0e;border-color:#0e0e0e;color:#fff}
+.gt{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-top:3px;color:#fff}.gt.M{background:#c2185b}.gt.H{background:#1d4ed8}.gt.U{background:#6b7280}
 .tools input,.tools select,.fm input,.fm select,.fm textarea{font:16px Archivo,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:46px;width:100%}
 .tools input{flex:1 1 220px;width:auto}.tools select{flex:0 1 220px;width:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
@@ -181,6 +183,7 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
   <div class="chips" id="combos"></div>
   <div class="lay">
     <div>
+      <div class="gen" id="gen" role="group" aria-label="Filtrar por tipo"><button type="button" data-g="" aria-pressed="true">Todos</button><button type="button" data-g="M" aria-pressed="false">Mujer</button><button type="button" data-g="H" aria-pressed="false">Hombre</button></div>
       <div class="tools"><input id="q" type="search" placeholder="Buscar nombre o código (Sauvage, C24)"><select id="br"><option value="">Todas las marcas</option></select></div>
       <div class="grid" id="grid"><p class="empty">Cargando perfumes…</p></div>
       <button class="btn gh more" id="more" hidden>Ver más perfumes</button>
@@ -382,9 +385,11 @@ addEventListener("hashchange",()=>{route();scrollTo({top:0})});route();
 const count=()=>Object.values(pick).reduce((a,b)=>a+b,0);
 const drawCombos=()=>{$("#combos").innerHTML=COMBOS.map((c,i)=>`<button class="chip" data-i="${i}" aria-pressed="${c===combo}"><b>${c.detal?"Detal":"Combo "+c.n}</b><em>${money(c.p)}</em><span>${c.t||money(Math.round(c.p/c.n))+" c/u"}</span>${c.detal?"":`<small class="sv">Ahorras ${money(75*c.n-c.p)}</small>`}${c.e?`<i class="ship">${c.e}</i>`:""}${c.pop?'<span class="badge">Más popular</span>':""}</button>`).join("");
   $("#combos").querySelectorAll("button").forEach(b=>b.onclick=()=>{fromTop=0;combo=COMBOS[+b.dataset.i];if(!combo.detal&&count()>combo.n)pick={};drawCombos();drawGrid();drawRcP();});};
-const filtered=()=>{const q=$("#q").value.trim().toUpperCase(),b=$("#br").value;return P.filter(p=>(!b||p.brand===b)&&(!q||p.name.toUpperCase().includes(q)||p.code===q||p.code==="C"+q));};
+const filtered=()=>{const q=$("#q").value.trim().toUpperCase(),b=$("#br").value;return P.filter(p=>(!b||p.brand===b)&&(!gen||p.g===gen||p.g==="U")&&(!q||p.name.toUpperCase().includes(q)||p.code===q||p.code==="C"+q));};
+let gen="";const GN={M:"Mujer",H:"Hombre",U:"Unisex"};const gTag=g=>GN[g]?`<span class="gt ${g}">${GN[g]}</span>`:"";
+$("#gen").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;gen=b.dataset.g;$("#gen").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));shown=40;drawGrid();});
 const drawGrid=()=>{const L=filtered(),S=L.slice(0,shown);
-  $("#grid").innerHTML=S.length?S.map(p=>{const n=pick[p.code]||0;const out=AGOT_P.has(p.code);return `<div class="p${n?" on":""}${out?" out":""}">${out?'<span class="agot">Agotado</span>':""}<img loading="lazy" src="perfumes/${esc(p.code)}.jpg" alt="${esc(title(p.name))}"><div class="t"><div class="c">${esc(p.code)}</div><div class="n">${esc(title(p.name))}</div><div class="m">${esc(p.ml||"")}</div>${STOCK_P[p.code]!=null?`<div class="qd${leftP(p.code)<=0?" z":""}">${qTxt(STOCK_P[p.code],leftP(p.code))}</div>`:""}</div><div class="st"><button aria-label="Quitar" data-c="${esc(p.code)}" data-d="-1">−</button><output>${n}</output><button class="add" aria-label="Añadir" data-c="${esc(p.code)}" data-d="1"${out?" disabled":""}>+</button></div></div>`}).join(""):'<p class="empty">No encontramos ese perfume. Prueba otro nombre o pregúntanos por WhatsApp.</p>';
+  $("#grid").innerHTML=S.length?S.map(p=>{const n=pick[p.code]||0;const out=AGOT_P.has(p.code);return `<div class="p${n?" on":""}${out?" out":""}">${out?'<span class="agot">Agotado</span>':""}<img loading="lazy" src="perfumes/${esc(p.code)}.jpg" alt="${esc(title(p.name))}"><div class="t"><div class="c">${esc(p.code)}</div><div class="n">${esc(title(p.name))}</div><div class="m">${esc(p.ml||"")}</div>${gTag(p.g)}${STOCK_P[p.code]!=null?`<div class="qd${leftP(p.code)<=0?" z":""}">${qTxt(STOCK_P[p.code],leftP(p.code))}</div>`:""}</div><div class="st"><button aria-label="Quitar" data-c="${esc(p.code)}" data-d="-1">−</button><output>${n}</output><button class="add" aria-label="Añadir" data-c="${esc(p.code)}" data-d="1"${out?" disabled":""}>+</button></div></div>`}).join(""):'<p class="empty">No encontramos ese perfume. Prueba otro nombre o pregúntanos por WhatsApp.</p>';
   $("#more").hidden=L.length<=shown;};
 $("#more").onclick=()=>{shown+=40;drawGrid();};
 $("#q").oninput=()=>{shown=40;drawGrid()};$("#br").onchange=()=>{shown=40;drawGrid()};
@@ -455,7 +460,7 @@ $("#nG").textContent=G.length;
 const TOPS=[{n:5,img:"top/top5.jpg",c:["C18","C8","C2","C42","C23"]},
  {n:10,img:"top/top10.jpg",c:["C27","C18","C110","C85","C42","C23","C13","C8","C2","C89"]},
  {n:25,img:"top/top25.jpg",c:["C127","C2","C121","C8","C30","C2","C58","C27","C23","C13","C42","C43","C46","C24","C19","C112","C110","C89","C96","C93","C16","C17","C18","C68","C22"]}];
-const drawTops=()=>{$("#tops").innerHTML=TOPS.map((t,i)=>{const cb=COMBOS.find(c=>c.n===t.n&&!c.detal);return `<div class="tc"><img src="${t.img}" alt="Los ${t.n} perfumes más vendidos" data-z="${i}"><div class="tb"><h4>Top ${t.n} más vendidos</h4><div class="pr"><b>${money(cb.p)}</b>${cb.e?`<i>${cb.e}</i>`:""}</div><ol>${t.c.map(c=>{const p=P.find(x=>x.code===c);return `<li${AGOT_P.has(c)?' class="ag"':""}>${c} · ${p?esc(title(p.name)):""}${AGOT_P.has(c)?" <em>(agotado)</em>":""}</li>`}).join("")}</ol><button class="btn dk" type="button" data-t="${i}">Elegir este combo</button></div></div>`}).join("");};
+const drawTops=()=>{$("#tops").innerHTML=TOPS.map((t,i)=>{const cb=COMBOS.find(c=>c.n===t.n&&!c.detal);return `<div class="tc"><img src="${t.img}" alt="Los ${t.n} perfumes más vendidos" data-z="${i}"><div class="tb"><h4>Top ${t.n} más vendidos</h4><div class="pr"><b>${money(cb.p)}</b>${cb.e?`<i>${cb.e}</i>`:""}</div><ol>${t.c.map(c=>{const p=P.find(x=>x.code===c);return `<li${AGOT_P.has(c)?' class="ag"':""}>${c} · ${p?esc(title(p.name)):""}${p?" "+gTag(p.g):""}${AGOT_P.has(c)?" <em>(agotado)</em>":""}</li>`}).join("")}</ol><button class="btn dk" type="button" data-t="${i}">Elegir este combo</button></div></div>`}).join("");};
 $("#tops").addEventListener("click",e=>{const z=e.target.closest("[data-z]");if(z){$("#zImg").src=z.src;$("#zImg").alt=z.alt;$("#zCap").textContent=z.alt;try{$("#zoom").showModal()}catch(er){$("#zoom").setAttribute("open","")}return;}
   const b=e.target.closest("[data-t]");if(!b)return;const t=TOPS[+b.dataset.t];combo=COMBOS.find(c=>c.n===t.n&&!c.detal);pick={};fromTop=t.n;t.c.filter(c=>!AGOT_P.has(c)).forEach(c=>pick[c]=(pick[c]||0)+1);drawCombos();drawGrid();drawRcP();const r=$("#rcP");r.scrollIntoView({behavior:"smooth",block:"center"});flash(r);});
 let fBrand="XERJOFF",fCode=null;
