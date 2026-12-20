@@ -96,6 +96,35 @@ nav{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid
 .cta .cb.soc{width:46px;height:46px;padding:0;justify-content:center;border-radius:13px}
 .cta .cb.cWa{background:linear-gradient(180deg,#5ff777,#25d366 45%,#12b04c);box-shadow:0 6px 16px rgba(37,211,102,.45)}
 .cta .cb.cIg{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 6px 16px rgba(214,36,159,.4)}
+
+/* ===== Navidad (se apaga sola el 7 de enero) ===== */
+body.xmas .hero{position:relative;overflow:hidden;border-bottom:0;box-shadow:inset 0 -8px 0 0 transparent;background:radial-gradient(ellipse at 20% 0%,#163a2a 0%,#0b1020 55%)}
+.xlights{position:absolute;left:0;right:0;top:-6px;height:46px;display:flex;justify-content:space-around;pointer-events:none;z-index:2}
+.xlights:before{content:"";position:absolute;left:-2%;right:-2%;top:0;height:26px;border-bottom:2px solid #1f3d2b;border-radius:0 0 50% 50%/0 0 100% 100%}
+.xlights i{position:relative;width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:22px;animation:blink 1.6s infinite ease-in-out}
+.xlights i:before{content:"";position:absolute;top:-5px;left:3px;width:6px;height:6px;background:#2b2b2b;border-radius:2px}
+.xlights i:nth-child(4n+1){background:#ff3b3b;color:#ff3b3b}
+.xlights i:nth-child(4n+2){background:#ffd23f;color:#ffd23f;animation-delay:.4s}
+.xlights i:nth-child(4n+3){background:#2ee66b;color:#2ee66b;animation-delay:.8s}
+.xlights i:nth-child(4n){background:#4aa8ff;color:#4aa8ff;animation-delay:1.2s}
+.xlights i:nth-child(odd){margin-top:26px}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 14px 3px currentColor}50%{opacity:.35;box-shadow:none}}
+.xhat{position:absolute;width:.62em;left:-.12em;top:-.42em;transform:rotate(-18deg);pointer-events:none}
+body.xmas .hero h1{position:relative;display:inline-block;margin-top:18px}
+.xorn{position:absolute;right:6%;top:0;display:flex;gap:18px;pointer-events:none;z-index:2}
+.xorn span{display:block;width:2px;background:rgba(255,255,255,.35);position:relative;transform-origin:top center;animation:swing 3s ease-in-out infinite}
+.xorn span:after{content:"";position:absolute;left:-13px;bottom:-26px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8 0 12%,transparent 13%),var(--c);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.xorn span:nth-child(1){height:60px;--c:#d61f2c}
+.xorn span:nth-child(2){height:95px;--c:#e7b416;animation-delay:.6s}
+.xorn span:nth-child(3){height:45px;--c:#0f8a4a;animation-delay:1.2s}
+@keyframes swing{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+.xbanner{margin:14px 0 4px;display:flex;width:fit-content;max-width:100%;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:linear-gradient(90deg,#b3121f,#e0242f);color:#fff;font:800 13px Archivo,sans-serif;box-shadow:0 6px 18px rgba(224,36,47,.45);border:1px dashed rgba(255,255,255,.55)}
+body.xmas .cta{position:relative;margin-top:22px}
+body.xmas .cta:before{content:"";position:absolute;left:14px;right:14px;top:-10px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q6 0 14 6T30 5T46 7T62 4T78 7T94 5T110 6T120 8V12Q114 18 108 13Q102 17 96 12Q88 18 80 13Q72 16 64 12Q56 18 48 12Q40 16 32 12Q24 18 16 12Q8 16 0 13Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+body.xmas .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(-45deg,#d61f2c 0 12px,#fff 12px 24px,#0f8a4a 24px 36px,#fff 36px 48px);z-index:3}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media (max-width:700px){.xorn{right:4%;gap:12px}.xorn span:nth-child(2){height:70px}}
+@media (prefers-reduced-motion:reduce){.xlights i,.xorn span{animation:none}}
 @media (prefers-reduced-motion:reduce){.cTut,.cTut::after{animation:none}}
 .hero 
 .hero .c1{background:var(--red);color:#fff}.hero .c2{background:var(--wa);color:#fff}.hero .c3{border:1.5px solid #3a4566;color:#fff}
@@ -626,4 +655,37 @@ fetch("perfumes.json?v=g1").then(r=>r.json()).then(d=>{P=d.map(p=>({...p,brand:b
 </body>
 </html>
 
+
+<script>
+(function(){
+var d=new Date(),m=d.getMonth(),day=d.getDate();
+if(!((m===11&&day>=1)||(m===0&&day<=6)))return;
+document.body.classList.add("xmas");
+var hero=document.querySelector(".hero");
+if(hero){
+ var L=document.createElement("div");L.className="xlights";L.setAttribute("aria-hidden","true");
+ L.innerHTML=new Array(19).join("<i></i>");hero.prepend(L);
+ var O=document.createElement("div");O.className="xorn";O.setAttribute("aria-hidden","true");O.innerHTML="<span></span><span></span><span></span>";hero.appendChild(O);
+}
+var h1=document.querySelector(".hero h1");
+if(h1){h1.insertAdjacentHTML("afterbegin",'<svg class="xhat" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 44C14 22 30 6 50 8c6 1 8 8 6 14-4-3-9-4-13-1-8 6-12 15-14 23z" fill="#d61f2c"/><path d="M50 8c6 1 8 8 6 14-2-2-4-3-6-3 1-4 1-8 0-11z" fill="#a3121d"/><rect x="2" y="40" width="40" height="13" rx="6.5" fill="#fff"/><circle cx="57" cy="24" r="7" fill="#fff"/></svg>');}
+var by=document.querySelector(".hero .by");
+if(by){by.insertAdjacentHTML("afterend",'<div class="xbanner">🎄 Feliz Navidad · Regala perfumes esta temporada</div>');}
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var c=document.createElement("canvas");c.id="snow";c.setAttribute("aria-hidden","true");document.body.appendChild(c);
+var x=c.getContext("2d"),W,H,dpr=Math.min(window.devicePixelRatio||1,2),F=[];
+function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);x.shadowColor="rgba(60,90,140,.45)";x.shadowBlur=3}
+rs();addEventListener("resize",rs);
+var N=W<600?45:85;x.shadowColor="rgba(60,90,140,.45)";x.shadowBlur=3;
+function mk(top){return{x:Math.random()*W,y:top?-10:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.1,w:Math.random()*6.28,o:.5+Math.random()*.5}}
+for(var i=0;i<N;i++)F.push(mk(false));
+var run=true;document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run)requestAnimationFrame(t)});
+function t(){if(!run)return;x.clearRect(0,0,W,H);
+ for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s;f.w+=.02;f.x+=Math.sin(f.w)*.5;
+  if(f.y>H+5||f.x<-10||f.x>W+10)F[i]=mk(true);
+  x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle="rgba(255,255,255,"+f.o+")";x.fill();}
+ requestAnimationFrame(t)}
+requestAnimationFrame(t);
+})();
+</script>
 </body></html>
