@@ -192,6 +192,7 @@ body .qwrap{position:relative;flex:1 1 260px;display:flex}
 .tools .qwrap input:focus{outline:none;box-shadow:0 0 0 4px rgba(29,78,216,.25),0 6px 18px rgba(29,78,216,.18)}
 @media (max-width:700px){body .tools{flex-wrap:nowrap}body .qwrap{flex:1 1 auto;min-width:0}body .tools .qwrap input{font-size:16px;padding-left:42px}body .tools select{flex:0 0 104px;width:104px;font-size:14px;padding:10px 6px;min-height:54px}}
 .guia{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#fff7e0,#fdecef);border:1.5px dashed #e0242f}.guia svg{flex:none}.guia b{display:block;font:700 15px Poppins,sans-serif;color:#b3121f;margin-bottom:2px}.guia span{display:block;font:500 13.5px/1.4 Poppins,sans-serif;color:#3b3b3b}
+.xc{position:sticky;top:0;float:right;margin:-6px -6px 0 8px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#111;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .15s}.xc:active{transform:scale(.88)}
 @media (prefers-reduced-motion:reduce){.cTut,.cTut::after{animation:none}}
 .hero 
 .hero .c1{background:var(--red);color:#fff}.hero .c2{background:var(--wa);color:#fff}.hero .c3{border:1.5px solid #3a4566;color:#fff}
@@ -448,6 +449,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <div class="bar g"><div class="w"><div id="barTxt">Carrito: <b id="bc">0 artículos</b> · <b id="bt">$0</b></div><div class="barBtns"><button class="btn" id="selBtn" hidden></button><button class="btn" id="open">Ver carrito</button></div></div></div>
 
 <dialog id="cart"><div class="dl">
+  <button type="button" class="xc" id="xClose" aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
   <h2>Tu pedido</h2>
   <div id="items"></div>
   <p class="tot">Total: <span id="tot">$0</span></p>
@@ -781,4 +783,5 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 })();
 </script>
 <script>(function(){function f(){var n=document.querySelector("nav.g");if(n)document.documentElement.style.setProperty("--navh",n.offsetHeight+"px")}addEventListener("load",f);addEventListener("resize",f);setTimeout(f,500)})();</script>
+<script>(function(){var c=document.getElementById("cart"),x=document.getElementById("xClose");function cerrar(){try{c.close()}catch(e){c.removeAttribute("open")}}if(x)x.onclick=cerrar;if(c)c.addEventListener("click",function(e){if(e.target===c)cerrar();});})();</script>
 </body></html>
