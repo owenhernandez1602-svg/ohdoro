@@ -173,6 +173,16 @@ body.xmas #open::before{content:"";width:26px;height:26px;border-radius:50%;back
 
 h1,h2,h3,h4,.hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:800;letter-spacing:0}
 body{font-family:Poppins,system-ui,sans-serif}
+
+/* Buscador más visible */
+.qlab{display:block;font:700 15px Poppins,sans-serif;color:var(--ink);margin:4px 0 8px}
+body .tools{position:sticky;top:var(--navh,70px);z-index:5;background:var(--bg);padding:8px 0;margin-top:-8px}
+body .qwrap{position:relative;flex:1 1 260px;display:flex}
+.qwrap .qic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#1d4ed8;pointer-events:none}
+.tools .qwrap input{flex:1;width:100%;min-height:54px;padding:12px 14px 12px 46px;font:600 17px Poppins,sans-serif;border:2.5px solid #1d4ed8;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(29,78,216,.18)}
+.tools .qwrap input::placeholder{color:#64748b;font-weight:500}
+.tools .qwrap input:focus{outline:none;box-shadow:0 0 0 4px rgba(29,78,216,.25),0 6px 18px rgba(29,78,216,.18)}
+@media (max-width:700px){body .tools{flex-wrap:nowrap}body .qwrap{flex:1 1 auto;min-width:0}body .tools .qwrap input{font-size:16px;padding-left:42px}body .tools select{flex:0 0 104px;width:104px;font-size:14px;padding:10px 6px;min-height:54px}}
 @media (prefers-reduced-motion:reduce){.cTut,.cTut::after{animation:none}}
 .hero 
 .hero .c1{background:var(--red);color:#fff}.hero .c2{background:var(--wa);color:#fff}.hero .c3{border:1.5px solid #3a4566;color:#fff}
@@ -294,7 +304,7 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
   <div class="lay">
     <div>
       <div class="gen" id="gen" role="group" aria-label="Filtrar por tipo"><button type="button" data-g="" aria-pressed="true">Todos</button><button type="button" data-g="M" aria-pressed="false">Mujer</button><button type="button" data-g="H" aria-pressed="false">Hombre</button></div>
-      <div class="tools"><input id="q" type="search" placeholder="Buscar nombre o código (Sauvage, C24)"><select id="br"><option value="">Todas las marcas</option></select></div>
+      <label class="qlab" for="q">¿Buscas un perfume? Escríbelo aquí</label><div class="tools"><div class="qwrap"><svg class="qic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Ej: Sauvage o C24" enterkeyhint="search" autocomplete="off"></div><select id="br"><option value="">Marcas</option></select></div>
       <div class="grid" id="grid"><p class="empty">Cargando perfumes…</p></div>
       <button class="btn gh more" id="more" hidden>Ver más perfumes</button>
     </div>
@@ -765,4 +775,5 @@ window.ohCelebrar=function(nom){var n=document.getElementById("gNom");n.textCont
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#addP,#addH,#addG,#selBtn.go");if(b&&!b.disabled&&XMAS)ding()},true);
 })();
 </script>
+<script>(function(){function f(){var n=document.querySelector("nav.g");if(n)document.documentElement.style.setProperty("--navh",n.offsetHeight+"px")}addEventListener("load",f);addEventListener("resize",f);setTimeout(f,500)})();</script>
 </body></html>
