@@ -536,7 +536,7 @@ const tourStart=()=>{try{const c=$("#cart");if(c.open)c.close();}catch(e){}if(lo
 const tourEnd=()=>{$("#tour").hidden=true;document.body.style.overflow="";try{localStorage.setItem("tourVisto","1");}catch(e){}};
 $("#tNext").onclick=()=>{if(tI<TOUR.length-1){tI++;tShow();}else tourEnd();};
 $("#tPrev").onclick=()=>{if(tI>0){tI--;tShow();}};
-$("#tSkip").onclick=tourEnd;
+$("#tSkip").onclick=tourEnd;$("#tour").addEventListener("click",e=>{if(!e.target.closest("#tourBox"))tourEnd();});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#tour").hidden)tourEnd();});let tocado=false;["pointerdown","touchstart","keydown"].forEach(ev=>addEventListener(ev,e=>{if(!e.target.closest||!e.target.closest("#tour"))tocado=true;},{passive:true,capture:true}));addEventListener("scroll",()=>{if(scrollY>80&&$("#tour").hidden)tocado=true;},{passive:true});
 addEventListener("resize",()=>{if(!$("#tour").hidden)tPos();});addEventListener("scroll",()=>{if(!$("#tour").hidden)tPos();},{passive:true});
 document.querySelectorAll(".cb").forEach(b=>b.addEventListener("pointerdown",()=>{b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}));
 document.querySelectorAll(".tourBtn").forEach(b=>b.onclick=e=>{e.preventDefault();tourStart();});
@@ -711,7 +711,7 @@ if(uu.hostname==="wa.me"&&tx){
 
 drawCombos();drawRcP();drawGP();drawHP();drawG();drawRcG();drawH();drawRcH();drawBar();
 fetch("perfumes.json?v=g2").then(r=>r.json()).then(d=>{P=d.map(p=>({...p,brand:brandOf(p.name)}));applyNames();$("#nP").textContent=P.length;
-  const bs=[...new Set(P.map(p=>p.brand))].sort();$("#br").insertAdjacentHTML("beforeend",bs.map(b=>`<option value="${esc(b)}">${esc(title(b))}</option>`).join(""));drawGrid();drawTops();let seen=false;try{seen=!!localStorage.getItem("tourVisto");}catch(e){}if(!seen&&!location.hash.match(/hoodies|gorras/))setTimeout(tourStart,900);})
+  const bs=[...new Set(P.map(p=>p.brand))].sort();$("#br").insertAdjacentHTML("beforeend",bs.map(b=>`<option value="${esc(b)}">${esc(title(b))}</option>`).join(""));drawGrid();drawTops();let seen=false;try{seen=!!localStorage.getItem("tourVisto");}catch(e){}if(!seen&&!location.hash.match(/hoodies|gorras/))setTimeout(()=>{if(!tocado&&scrollY<80)tourStart();},900);})
  .catch(()=>{$("#grid").innerHTML='<p class="empty">No se pudieron cargar los perfumes. Recarga la página.</p>'});
 }
 </script>
