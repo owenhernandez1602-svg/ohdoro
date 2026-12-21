@@ -574,7 +574,7 @@ const drawRcP=()=>{const n=count(),full=combo.detal?n>0:n===combo.n,price=combo.
 
 /* hoodies */
 const hcount=()=>Object.values(hp).reduce((a,b)=>a+b,0);
-const HPACKS=[{n:1,p:65,detal:true},{n:5,p:250,ship:15,e:"Envío $15"},{n:10,p:400,ship:18,e:"Envío $18"},{n:20,p:720,ship:30,e:"Envío $30",pop:true},{n:40,p:1320,ship:55,e:"Envío $55"}];
+const HPACKS=[{n:1,p:65,detal:true},{n:5,p:215,ship:15,e:"Envío $15"},{n:10,p:400,ship:18,e:"Envío $18"},{n:20,p:720,ship:30,e:"Envío $30",pop:true},{n:40,p:1320,ship:55,e:"Envío $55"}];
 let hpack=HPACKS[1];
 const drawHP=()=>{$("#hpacks").innerHTML=HPACKS.map((k,i)=>`<button class="chip" data-i="${i}" aria-pressed="${k===hpack}"><b>${k.detal?"Sueltos":"Paquete de "+k.n}</b><em>${money(k.p)}</em><span>${k.detal?"Por pieza":money(k.p/k.n)+" c/u"}</span>${k.e?`<i class="ship">${k.e}</i>`:""}${k.pop?'<span class="badge">Más popular</span>':""}</button>`).join("");
   $("#hpacks").querySelectorAll("button").forEach(b=>b.onclick=()=>{hpack=HPACKS[+b.dataset.i];if(!hpack.detal&&hcount()>hpack.n)hp={};drawHP();drawH();drawRcH();});};
