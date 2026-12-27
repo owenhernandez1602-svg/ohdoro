@@ -23,9 +23,17 @@ a:active{transform:scale(.97)}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 a svg{flex:none;width:32px;height:32px}
 a b{display:block;font-size:19px;line-height:1.25}a span{font-size:14px;line-height:1.35}
-.c{background:#1f5fd6}.w{background:#137a40}
+.c{background:#1f5fd6;--g:31,95,214}.w{background:#137a40;--g:28,160,84}
+.c,.w{position:relative;margin-top:22px;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 6px rgba(var(--g),.22),0 14px 34px -8px rgba(var(--g),.75);animation:flota 3.6s ease-in-out infinite}
+.w{animation-delay:-1.8s}
+.c::after,.w::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%) no-repeat 150% 0/250% 100%;animation:brillo 4.5s ease-in-out infinite}
+.w::after{animation-delay:.5s}
+.luz{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(circle 110px at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.5),transparent 72%)}
+.luz.on{opacity:1;transition-duration:.08s}
+@keyframes flota{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes brillo{0%,55%{background-position:150% 0}85%,100%{background-position:-50% 0}}
 @media(min-width:860px){body{flex-direction:row}.f{flex:1.2;height:auto;min-height:100svh}.f::after{background:linear-gradient(90deg,rgba(11,16,32,0) 60%,#0b1020 100%)}main{flex:1;max-width:520px;margin:auto;padding:40px}}
-@media(prefers-reduced-motion:reduce){a{transition:none}}
+@media(prefers-reduced-motion:reduce){a{transition:none}.c,.w,.c::after,.w::after{animation:none}}
 </style>
 </head>
 <body>
@@ -40,6 +48,11 @@ a b{display:block;font-size:19px;line-height:1.25}a span{font-size:14px;line-hei
 <script>
 /* conserva el origen si el link trae ?o=tt, ?o=wa, etc. */
 (function(){var o=new URLSearchParams(location.search).get("o");if(o&&/^\w{1,20}$/.test(o))document.getElementById("cat").href="../index.html?o="+o;})();
+/* luz que sigue el dedo o el mouse */
+document.querySelectorAll("a.c,a.w").forEach(function(a){var l=document.createElement("i");l.className="luz";l.setAttribute("aria-hidden","true");a.appendChild(l);
+function m(e){var r=a.getBoundingClientRect();l.style.setProperty("--lx",e.clientX-r.left+"px");l.style.setProperty("--ly",e.clientY-r.top+"px");l.classList.add("on");}
+function f(){l.classList.remove("on");}
+["pointerdown","pointermove"].forEach(function(t){a.addEventListener(t,m,{passive:true});});["pointerleave","pointercancel"].forEach(function(t){a.addEventListener(t,f);});});
 </script>
 </body>
 </html>
