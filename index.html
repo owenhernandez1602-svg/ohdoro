@@ -307,30 +307,30 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 .cif{display:grid;grid-template-columns:1fr 1fr;margin-bottom:18px}
 .cif div+div{border-left:1.5px solid var(--line);padding-left:18px}
 .cif b{display:block;font-size:34px;line-height:1.1;color:var(--red)}.cif span{font-size:15px;color:var(--mut)}
-.fp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fp li{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
-.fp svg{display:block;width:44px;height:44px;margin-bottom:8px;animation:flota 3.6s ease-in-out infinite}
+.fp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+.franja h2{font-size:clamp(28px,4vw,40px);margin:0 0 14px}
+.fp li{border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--card);box-shadow:0 10px 28px -12px rgba(31,95,214,.32);display:flex;gap:14px;align-items:flex-start}
+.fp svg{flex:none;width:52px;height:52px;animation:flota 3.6s ease-in-out infinite}
 .fp li:nth-child(2) svg{animation-delay:-.9s}.fp li:nth-child(3) svg{animation-delay:-1.8s}.fp li:nth-child(4) svg{animation-delay:-2.7s}
 @keyframes flota{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-3deg)}}
-.fp b{display:block;font-size:16px;line-height:1.25}.fp span{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:3px}
-.fcal{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;padding:14px 16px;border:0;border-radius:16px;background:#0e0e0e;color:#fff;text-align:left;cursor:pointer}
-.fcal svg{flex:none;width:38px;height:38px;animation:flota 3.6s ease-in-out infinite}
-.fcal b{display:block;font-size:17px}.fcal div span{font-size:13px;color:#c4c4c4;display:block}
+.fp b{display:block;font-size:18px;line-height:1.25}.fp span{display:block;color:var(--mut);font-size:15px;line-height:1.45;margin-top:4px}
+.fcal{display:flex;align-items:center;gap:14px;width:100%;margin-top:20px;padding:20px 18px;border:0;border-radius:22px;background:#1f5fd6;box-shadow:0 0 0 7px rgba(31,95,214,.13),0 18px 40px -10px rgba(31,95,214,.6);color:#fff;text-align:left;cursor:pointer}
+.fcal svg{flex:none;width:58px;height:58px;animation:flota 3.6s ease-in-out infinite}
+.fcal b{display:block;font-size:20px;line-height:1.25}.fcal div span{font-size:15px;line-height:1.4;color:#e6eeff;display:block;margin-top:3px}
 .fcal em{margin-left:auto;font-style:normal;font-size:24px}
-@media(min-width:760px){.fp{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:340px){.fp{grid-template-columns:1fr}}
+@media(min-width:760px){.fp{grid-template-columns:1fr 1fr}}
 /* luz que sigue el dedo o el mouse */
 .luz{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .45s;text-decoration:none;background:radial-gradient(circle 95px at var(--lx,50%) var(--ly,50%),var(--lc,rgba(255,255,255,.55)),transparent 72%)}
 .luz.on{opacity:1;transition-duration:.08s}
 .hunde{transform:scale(.965)}
 .btn,.fcal,.seg button,.cks button,.pasos button,.st button,.chip,.zel button{transition:transform .16s cubic-bezier(.3,1.5,.5,1),box-shadow .2s}
 </style>
-<section class="franja g" aria-label="Cómo comprar"><div class="w"><div class="cif"><div><b>1 año</b><span>en el negocio</span></div><div><b>+100</b><span>clientes</span></div></div><ol class="fp">
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h32l-3 26H11z" fill="#1f5fd6"/><path d="M24 16h16l-3 26H24z" fill="#174bab"/><path d="M17 19v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#0e0e0e" stroke-width="2.6" stroke-linecap="round"/><path d="M18 30l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>1. Arma tu pedido</b><span>Combo o piezas sueltas</span></li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="5" fill="#0e0e0e"/><rect x="15" y="9" width="18" height="28" rx="2" fill="#dfeaff"/><circle cx="24" cy="21" r="8" fill="#1f9d55"/><path d="M20.500 21l2.500 2.600 4.800-5" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="32" width="12" height="2.600" rx="1.300" fill="#1f5fd6"/></svg><b>2. Pagas y reservas</b><span>Zelle o Cash App</span></li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l18 8v20l-18 9L6 34V14z" fill="#c8955a"/><path d="M24 23l18-9v20l-18 9z" fill="#a87440"/><path d="M6 14l18 9 18-9-18-8z" fill="#dfb27c"/><path d="M15 10l18 9v7l-4-2v-3L11 12z" fill="#f4e3c8"/></svg><b>3. Armamos tu caja</b><span>Te mandamos la foto</span></li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="13" width="26" height="20" rx="2.500" fill="#1f5fd6"/><path d="M29 19h8l8 8v6H29z" fill="#174bab"/><path d="M33 22h3.500l4 4.500H33z" fill="#dfeaff"/><circle cx="13" cy="35" r="5" fill="#0e0e0e"/><circle cx="37" cy="35" r="5" fill="#0e0e0e"/><circle cx="13" cy="35" r="2" fill="#fff"/><circle cx="37" cy="35" r="2" fill="#fff"/></svg><b>4. Sale por UPS</b><span>Con guía para rastrear</span></li>
-</ol><button class="fcal" type="button" id="irCal"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="4" width="30" height="40" rx="5" fill="#fff"/><rect x="14" y="9" width="20" height="9" rx="2" fill="#1f5fd6"/><g fill="#0e0e0e"><rect x="14" y="22" width="5" height="5" rx="1.500"/><rect x="21.500" y="22" width="5" height="5" rx="1.500"/><rect x="29" y="22" width="5" height="5" rx="1.500"/><rect x="14" y="31" width="5" height="5" rx="1.500"/><rect x="21.500" y="31" width="5" height="5" rx="1.500"/></g><rect x="29" y="31" width="5" height="8" rx="1.500" fill="#1f9d55"/></svg><div><b>Calcula cuánto puedes ganar</b><span>Elige tus piezas y tu precio de venta</span></div><em aria-hidden="true">›</em></button></div></section>
+<section class="franja g" id="como-funciona" aria-labelledby="cfT"><div class="w"><div class="cif"><div><b>1 año</b><span>en el negocio</span></div><div><b>+100</b><span>clientes</span></div></div><h2 id="cfT">Cómo funciona tu pedido</h2><ol class="fp">
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h32l-3 26H11z" fill="#1f5fd6"/><path d="M24 16h16l-3 26H24z" fill="#174bab"/><path d="M17 19v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#0e0e0e" stroke-width="2.6" stroke-linecap="round"/><path d="M18 30l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>1. Arma tu pedido</b><span>Elige un combo o piezas sueltas y escoge cada perfume o hoodie. Debajo de cada uno ves cuántos quedan. Añádelo al carrito y toca Continuar.</span></div></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="5" fill="#0e0e0e"/><rect x="15" y="9" width="18" height="28" rx="2" fill="#dfeaff"/><circle cx="24" cy="21" r="8" fill="#1f9d55"/><path d="M20.500 21l2.500 2.600 4.800-5" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="32" width="12" height="2.600" rx="1.300" fill="#1f5fd6"/></svg><div><b>2. Pagas y reservas</b><span>Pon tu nombre, teléfono y dirección, y paga por Zelle o Cash App. En el carrito salen la cantidad y el código para la nota. Mándanos la captura por WhatsApp.</span></div></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l18 8v20l-18 9L6 34V14z" fill="#c8955a"/><path d="M24 23l18-9v20l-18 9z" fill="#a87440"/><path d="M6 14l18 9 18-9-18-8z" fill="#dfb27c"/><path d="M15 10l18 9v7l-4-2v-3L11 12z" fill="#f4e3c8"/></svg><div><b>3. Armamos tu caja</b><span>Cuando el dinero llega te mandamos nuestro comprobante. Después empacamos lo que elegiste.</span></div></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="13" width="26" height="20" rx="2.500" fill="#1f5fd6"/><path d="M29 19h8l8 8v6H29z" fill="#174bab"/><path d="M33 22h3.500l4 4.500H33z" fill="#dfeaff"/><circle cx="13" cy="35" r="5" fill="#0e0e0e"/><circle cx="37" cy="35" r="5" fill="#0e0e0e"/><circle cx="13" cy="35" r="2" fill="#fff"/><circle cx="37" cy="35" r="2" fill="#fff"/></svg><div><b>4. Sale por UPS</b><span>Dejamos las cajas en UPS de lunes a viernes, de 5:30 a 6:00 pm. Te mandamos la foto y la guía para rastrearla. Llega en 2 a 5 días hábiles.</span></div></li>
+</ol><button class="fcal" type="button" id="irCal"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="4" width="30" height="40" rx="5" fill="#fff"/><rect x="14" y="9" width="20" height="9" rx="2" fill="#0e0e0e"/><g fill="#0e0e0e"><rect x="14" y="22" width="5" height="5" rx="1.500"/><rect x="21.500" y="22" width="5" height="5" rx="1.500"/><rect x="29" y="22" width="5" height="5" rx="1.500"/><rect x="14" y="31" width="5" height="5" rx="1.500"/><rect x="21.500" y="31" width="5" height="5" rx="1.500"/></g><rect x="29" y="31" width="5" height="8" rx="1.500" fill="#1f9d55"/></svg><div><b>Calcula cuánto puedes ganar</b><span>Pon cuántas piezas compras y a cuánto las vendes. Te sale tu ganancia.</span></div><em aria-hidden="true">›</em></button></div></section>
 <main class="g"><div class="w">
 
 <section id="v-perfumes">
@@ -487,17 +487,7 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 </div><div class="cres" aria-live="polite">Ganas si vendes todo<b class="gan" id="kG">$0</b><dl><div><dt>Inviertes, con envío</dt><dd id="kI"></dd></div><div><dt>Vendes por</dt><dd id="kV"></dd></div><div><dt>Te cuesta cada una</dt><dd id="kC"></dd></div><div><dt>Ganas en cada una</dt><dd id="kU"></dd></div></dl><small>Es una cuenta con los números que pusiste. Lo que ganes depende de cuánto vendas y a qué precio.</small></div></div>
 </div></section>
 
-<section class="how g" id="como-funciona"><div class="w"><h2>Cómo funciona tu pedido</h2><p class="sub">Así de simple, paso a paso, desde que eliges tus productos hasta que te llega la caja.</p>
-<ol class="steps">
-<li><b>Elige tus productos</b><span>Arma tu combo, añádelo al carrito y toca Continuar.</span></li>
-<li><b>Pon tus datos de envío</b><span>Nombre, teléfono y dirección. Revísala bien en Google Maps.</span></li>
-<li><b>Paga de una vez</b><span>Por Zelle o Cash App. En el carrito salen los datos, la cantidad y el código para la nota.</span></li>
-<li><b>Envía tu pedido y tu comprobante</b><span>Toca "Enviar pedido por WhatsApp" y manda la captura del pago en ese chat. Siempre la pedimos, por seguridad de los dos.</span></li>
-<li><b>Te confirmamos que llegó</b><span>Te mandamos nuestro comprobante para que veas que el dinero entró a la cuenta.</span></li>
-<li><b>Enviamos tu caja por UPS</b><span>Te mandamos una foto al dejarla en UPS y el número de guía para que veas cuándo y a qué hora llega.</span></li>
-</ol>
-<div class="ship-box"><div><b>Días de envío</b><p>Lunes a viernes</p></div><div><b>Horario de entrega a UPS</b><p>5:30 a 6:00 pm</p></div><div><b>Rastreo</b><p>Foto de tu caja y guía UPS</p></div><div><b>Tu pedido llega en</b><p>2 a 5 días hábiles</p></div></div>
-</div></section>
+
 <section class="faq g" id="preguntas"><div class="w"><h2>Preguntas frecuentes</h2><p class="sub">Si te queda una duda, escríbenos por WhatsApp.</p>
 <details><summary>¿Venden por pieza o solo por combo?</summary><p>Las dos. Un perfume suelto cuesta $75 y un hoodie suelto $65. En combo cada pieza te sale más barata.</p></details>
 <details><summary>¿Puedo escoger qué perfumes lleva mi combo?</summary><p>Sí, los escoges uno por uno. También puedes tocar "Ármame la caja" y después cambiar los que quieras.</p></details>
@@ -510,14 +500,14 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 <style>
 .quien{padding-top:52px;padding-bottom:40px}
 .quien h2{font-size:clamp(30px,5vw,44px);margin-bottom:18px}
-.qc{border:1.5px solid var(--line);border-radius:22px;padding:10px;background:var(--soft);display:grid;gap:6px;max-width:440px}
-.qc img{display:block;width:100%;height:auto;aspect-ratio:19/15;object-fit:cover;border-radius:15px}
-.qt{padding:12px 8px 8px}.qt h3{font-size:30px}.qt p{margin:8px 0 18px;font-size:16px}
+.qc{border:1.5px solid var(--line);border-radius:22px;padding:26px 20px;background:var(--soft);display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.qc img{flex:none;width:132px;height:132px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px var(--card),0 0 0 7px var(--red)}
+.qt h3{font-size:30px}.qt small{display:block;font-size:16px;color:var(--mut);margin-top:2px}.qt p{margin:10px 0 18px;font-size:16px;max-width:46ch}
 .igb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:#0e0e0e;color:#fff;font-weight:700;text-decoration:none;position:relative}
-@media(min-width:760px){.qc{max-width:none;grid-template-columns:1.1fr 1fr;align-items:center}.qt{padding:20px 34px}.qt h3{font-size:44px}.igb{max-width:340px}}
+@media(min-width:760px){.qc{flex-direction:row;text-align:left;gap:32px;padding:32px}.igb{max-width:340px}}
 </style>
 <section class="quien g" id="quien"><div class="w"><h2>Quién está detrás</h2>
-<div class="qc"><img src="owen.jpg" loading="lazy" width="900" height="711" alt="Owen Hernandez sentado frente a una pared de cajas"><div class="qt"><h3>Owen Hernandez</h3><p>Trabajó en un restaurante. Hoy vende perfumes y hoodies a revendedores en todo Estados Unidos.</p><a class="igb" href="https://www.instagram.com/owen_hernandez7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.300" cy="6.700" r=".8" fill="#fff"/></svg>Instagram de Owen</a></div></div></div></section>
+<div class="qc"><img src="perfil.jpg" loading="lazy" width="132" height="132" alt="Foto de perfil de Owen Hernandez en Instagram"><div class="qt"><h3>Owen Hernandez</h3><small>@owen_hernandez7</small><p>Trabajó en un restaurante. Hoy vende perfumes y hoodies a revendedores en todo Estados Unidos.</p><a class="igb" href="https://www.instagram.com/owen_hernandez7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.300" cy="6.700" r=".8" fill="#fff"/></svg>Ver mi Instagram</a></div></div></div></section>
 <style>
 .revs{background:#0b1020;color:#fff;margin-top:36px;padding-top:clamp(32px,5vw,56px);padding-bottom:clamp(40px,6vw,72px)}
 .revs h2{font-size:clamp(28px,4vw,40px);margin:0}
