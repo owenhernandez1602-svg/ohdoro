@@ -304,6 +304,9 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 </style>
 <style>
 .franja{padding-block:22px 6px}
+.cif{display:grid;grid-template-columns:1fr 1fr;margin-bottom:18px}
+.cif div+div{border-left:1.5px solid var(--line);padding-left:18px}
+.cif b{display:block;font-size:34px;line-height:1.1;color:var(--red)}.cif span{font-size:15px;color:var(--mut)}
 .fp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fp li{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
 .fp svg{display:block;width:44px;height:44px;margin-bottom:8px;animation:flota 3.6s ease-in-out infinite}
@@ -322,7 +325,7 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 .hunde{transform:scale(.965)}
 .btn,.fcal,.seg button,.cks button,.pasos button,.st button,.chip,.zel button{transition:transform .16s cubic-bezier(.3,1.5,.5,1),box-shadow .2s}
 </style>
-<section class="franja g" aria-label="Cómo comprar"><div class="w"><ol class="fp">
+<section class="franja g" aria-label="Cómo comprar"><div class="w"><div class="cif"><div><b>1 año</b><span>en el negocio</span></div><div><b>+100</b><span>clientes</span></div></div><ol class="fp">
 <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h32l-3 26H11z" fill="#1f5fd6"/><path d="M24 16h16l-3 26H24z" fill="#174bab"/><path d="M17 19v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#0e0e0e" stroke-width="2.6" stroke-linecap="round"/><path d="M18 30l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>1. Arma tu pedido</b><span>Combo o piezas sueltas</span></li>
 <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="5" fill="#0e0e0e"/><rect x="15" y="9" width="18" height="28" rx="2" fill="#dfeaff"/><circle cx="24" cy="21" r="8" fill="#1f9d55"/><path d="M20.500 21l2.500 2.600 4.800-5" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="32" width="12" height="2.600" rx="1.300" fill="#1f5fd6"/></svg><b>2. Pagas y reservas</b><span>Zelle o Cash App</span></li>
 <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l18 8v20l-18 9L6 34V14z" fill="#c8955a"/><path d="M24 23l18-9v20l-18 9z" fill="#a87440"/><path d="M6 14l18 9 18-9-18-8z" fill="#dfb27c"/><path d="M15 10l18 9v7l-4-2v-3L11 12z" fill="#f4e3c8"/></svg><b>3. Armamos tu caja</b><span>Te mandamos la foto</span></li>
