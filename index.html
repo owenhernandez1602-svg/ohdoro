@@ -456,7 +456,7 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 <ol class="steps">
 <li><b>Elige tus productos</b><span>Arma tu combo, añádelo al carrito y toca Continuar.</span></li>
 <li><b>Pon tus datos de envío</b><span>Nombre, teléfono y dirección. Revísala bien en Google Maps.</span></li>
-<li><b>Paga de una vez</b><span>En el carrito sale el Zelle, la cantidad y el código para la nota. También puedes pagar por Cash App.</span></li>
+<li><b>Paga de una vez</b><span>Por Zelle o Cash App. En el carrito salen los datos, la cantidad y el código para la nota.</span></li>
 <li><b>Envía tu pedido y tu comprobante</b><span>Toca "Enviar pedido por WhatsApp" y manda la captura del pago en ese chat. Siempre la pedimos, por seguridad de los dos.</span></li>
 <li><b>Te confirmamos que llegó</b><span>Te mandamos nuestro comprobante para que veas que el dinero entró a la cuenta.</span></li>
 <li><b>Enviamos tu caja por UPS</b><span>Te mandamos una foto al dejarla en UPS y el número de guía para que veas cuándo y a qué hora llega.</span></li>
@@ -467,7 +467,7 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 <details><summary>¿Venden por pieza o solo por combo?</summary><p>Las dos. Un perfume suelto cuesta $75 y un hoodie suelto $65. En combo cada pieza te sale más barata.</p></details>
 <details><summary>¿Puedo escoger qué perfumes lleva mi combo?</summary><p>Sí, los escoges uno por uno. También puedes tocar "Ármame la caja" y después cambiar los que quieras.</p></details>
 <details><summary>¿Cuánto cuesta el envío?</summary><p>Perfumes: $12 por pieza suelta o combo de 5, $15 el de 10, $22 el de 25, $35 el de 50 y $60 el de 100. Hoodies: $12 sueltos, $15 el paquete de 5, $18 el de 10, $30 el de 20 y $55 el de 40. El total del carrito ya lo trae sumado.</p></details>
-<details><summary>¿Cómo pago?</summary><p>Por Zelle o Cash App. Con Zelle pagas de una vez: en el carrito sale el número, la cantidad y un código para la nota. Con Cash App te pasamos los datos por WhatsApp. Después nos mandas la captura del pago.</p></details>
+<details><summary>¿Cómo pago?</summary><p>Por Zelle o Cash App. Pagas de una vez: en el carrito salen los datos, la cantidad y un código para la nota. Después nos mandas la captura del pago por WhatsApp.</p></details>
 <details><summary>¿Cuándo sale y cuándo llega?</summary><p>Dejamos las cajas en UPS de lunes a viernes, de 5:30 a 6:00 pm. Llega en 2 a 5 días hábiles. Te mandamos la foto de tu caja y la guía para rastrearla.</p></details>
 <details><summary>¿Cómo sé si hay de un perfume?</summary><p>Debajo de cada uno dice cuántos quedan. Si dice Agotado, ahora no se puede pedir.</p></details>
 <details><summary>¿Envían fuera de Estados Unidos?</summary><p>No, por ahora solo enviamos dentro de Estados Unidos.</p></details>
@@ -608,7 +608,7 @@ const TOUR=[
  {s:"#q",t:"Busca un perfume",x:"Escribe el nombre o el código, por ejemplo Sauvage o C23."},
  {s:"#grid .add:not([disabled])",t:"3. Toca + para añadir",x:"Cada vez que tocas + se suma un perfume. Con − lo quitas. Quedan te dice cuántos hay. Si dice Agotado, ese no se puede pedir."},
  {s:".bar",t:"4. Tu barra de pedido",x:"Aquí ves cuántos llevas. Cuando completes tu combo sale el botón Añadir al carrito. Tócalo."},
- {s:"#open",t:"5. Ver carrito y enviar",x:"Toca Ver carrito, revisa tus productos y dale Continuar. Pon tu teléfono y tu nombre. Si es tu primera compra, llena tus datos de envío. Ahí mismo sale el Zelle para pagar. Luego toca Enviar pedido por WhatsApp y manda la captura del pago."},
+ {s:"#open",t:"5. Ver carrito y enviar",x:"Toca Ver carrito, revisa tus productos y dale Continuar. Pon tu teléfono y tu nombre. Si es tu primera compra, llena tus datos de envío. Ahí mismo salen los datos para pagar por Zelle o Cash App. Luego toca Enviar pedido por WhatsApp y manda la captura del pago."},
  {s:"nav.g",t:"Hoodies",x:"Aquí arriba cambias a Hoodies. Funciona igual: eliges paquete, tocas + y añades al carrito."},
  {s:null,t:"¡Listo!",x:"Ya sabes cómo hacer tu pedido. Si tienes dudas, escríbenos por WhatsApp. Puedes volver a ver este tutorial cuando quieras."}];
 let tI=0;
@@ -809,7 +809,7 @@ $("#items").addEventListener("click",e=>{const d=e.target.closest("[data-ed]");i
 let rating=0;$("#rate").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;rating=+b.dataset.r===rating?0:+b.dataset.r;$("#rate").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.r===rating));drawCart();});$("#cm").oninput=drawCart;
 let cli="",cliTel="",cliT=0;
 /* pago */
-const ZELLE="848 342 8813",CASHAPP="";
+const ZELLE="848 342 8813",CASHAPP="$Owenhernandez07";
 const codigo=()=>"OH"+orderId.slice(-5).toUpperCase();
 const metodo=()=>{const m=document.querySelector('input[name="pay"]:checked');return m?m.value:"Zelle";};
 const agotados=()=>{if(!invLast)return[];const m={};cart.forEach(i=>(i.lines||[]).forEach(l=>{const k=l.hk||(l.im&&l.im.k==="p"?l.im.c:"");if(k){m[k]=m[k]||{q:0,t:l.t};m[k].q+=l.q;}}));
@@ -817,7 +817,7 @@ const agotados=()=>{if(!invLast)return[];const m={};cart.forEach(i=>(i.lines||[]
 const pagoHTML=()=>{const t=money(total()),fila=(n,v,c)=>`<div class="zr"><span>${n}<b>${esc(v)}</b></span><button type="button" data-cp="${esc(c||v)}">Copiar</button></div>`;
   if(!invLast)return'<p class="zt">Todavía no pagues</p><p>No pudimos revisar lo que queda en este momento. Manda tu pedido y Owen te confirma por WhatsApp.</p>';
   if(metodo()==="Zelle")return`<p class="zt">Paga ${t} por Zelle</p>${fila("Número de Zelle",ZELLE,ZELLE.replace(/\s/g,""))}${fila("Cantidad",t,String(total()))}${fila("Escribe esto en la nota",codigo())}<p>Después toca Enviar pedido y manda la captura del pago en ese mismo chat.</p>`;
-  if(CASHAPP)return`<p class="zt">Paga ${t} por Cash App</p><a class="mapa" style="margin:0" href="${esc(CASHAPP)}" target="_blank" rel="noopener">Abrir Cash App</a>${fila("Cantidad",t,String(total()))}${fila("Escribe esto en la nota",codigo())}<p>Después toca Enviar pedido y manda la captura del pago en ese mismo chat.</p>`;
+  if(CASHAPP)return`<p class="zt">Paga ${t} por Cash App</p><a class="mapa" style="margin:0" href="https://cash.app/${esc(CASHAPP)}/${total()}" target="_blank" rel="noopener">Abrir Cash App con ${t}</a>${fila("Cash App",CASHAPP)}${fila("Cantidad",t,String(total()))}${fila("Escribe esto en la nota",codigo())}<p>Después toca Enviar pedido y manda la captura del pago en ese mismo chat.</p>`;
   return`<p class="zt">Pagas ${t} por Cash App</p><p>Manda tu pedido y Owen te pasa su Cash App por WhatsApp.</p>`;};
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-cp]");if(!b)return;let ok=false;try{await navigator.clipboard.writeText(b.dataset.cp);ok=true;}catch(x){try{const r=document.createRange();r.selectNodeContents(b.parentNode.querySelector("b"));const g=getSelection();g.removeAllRanges();g.addRange(r);ok=document.execCommand("copy");}catch(y){}}b.textContent=ok?"Copiado":"Marcado";setTimeout(()=>b.textContent="Copiar",1800);});
 const env=()=>({em:$("#eEm").value.trim(),ad:[$("#eAd").value.trim().replace(/[\s,]+$/,""),$("#eAp").value.trim()].filter(Boolean).join(", "),ci:$("#eCi").value.trim(),st:$("#eSt").value.trim(),co:$("#eCo").value.trim(),zp:$("#eZp").value.trim()});
