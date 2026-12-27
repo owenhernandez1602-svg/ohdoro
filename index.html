@@ -436,6 +436,12 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 .ci .x+.x{margin-left:14px}
 .fl select{font:16px Poppins;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px;width:100%}
 .mapa{display:block;margin-top:12px;text-align:center;font-weight:700;color:var(--red);border:1.5px solid var(--red);border-radius:12px;padding:11px;text-decoration:none}
+.zel{border:1.5px solid var(--red);border-radius:14px;padding:14px;margin-top:12px;display:grid;gap:8px;font-size:15px}
+.zel p{margin:0}.zel .zt{font-weight:800;font-size:17px}
+.zel .zr{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px}
+.zel .zr span{color:var(--mut);font-size:13px}.zel .zr b{display:block;color:var(--ink);font-size:18px;overflow-wrap:anywhere}
+.zel button{flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);font-weight:700;font-size:14px;cursor:pointer}
+#gracias .zel{color:var(--ink);background:var(--card);text-align:left;margin:12px 0}
 .dosc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
 <section class="calc g" id="calculadora"><div class="w"><h2>¿Cuánto puedes ganar?</h2><p class="sub">Elige cuántas piezas compras y a cuánto las vendes.</p>
@@ -448,10 +454,10 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 
 <section class="how g" id="como-funciona"><div class="w"><h2>Cómo funciona tu pedido</h2><p class="sub">Así de simple, paso a paso, desde que eliges tus productos hasta que te llega la caja.</p>
 <ol class="steps">
-<li><b>Haz tu pedido</b><span>Elige tus productos aquí y toca "Enviar pedido por WhatsApp".</span></li>
-<li><b>Mándanos tus datos de envío</b><span>Nombre y dirección. Revisamos contigo que todo esté bien antes de cobrar.</span></li>
-<li><b>Te pasamos los datos de pago</b><span>Pagas por Zelle o Cash App, como prefieras.</span></li>
-<li><b>Nos mandas tu comprobante</b><span>Siempre lo pedimos, por seguridad de los dos.</span></li>
+<li><b>Elige tus productos</b><span>Arma tu combo, añádelo al carrito y toca Continuar.</span></li>
+<li><b>Pon tus datos de envío</b><span>Nombre, teléfono y dirección. Revísala bien en Google Maps.</span></li>
+<li><b>Paga de una vez</b><span>En el carrito sale el Zelle, la cantidad y el código para la nota. También puedes pagar por Cash App.</span></li>
+<li><b>Envía tu pedido y tu comprobante</b><span>Toca "Enviar pedido por WhatsApp" y manda la captura del pago en ese chat. Siempre la pedimos, por seguridad de los dos.</span></li>
 <li><b>Te confirmamos que llegó</b><span>Te mandamos nuestro comprobante para que veas que el dinero entró a la cuenta.</span></li>
 <li><b>Enviamos tu caja por UPS</b><span>Te mandamos una foto al dejarla en UPS y el número de guía para que veas cuándo y a qué hora llega.</span></li>
 </ol>
@@ -461,7 +467,7 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 <details><summary>¿Venden por pieza o solo por combo?</summary><p>Las dos. Un perfume suelto cuesta $75 y un hoodie suelto $65. En combo cada pieza te sale más barata.</p></details>
 <details><summary>¿Puedo escoger qué perfumes lleva mi combo?</summary><p>Sí, los escoges uno por uno. También puedes tocar "Ármame la caja" y después cambiar los que quieras.</p></details>
 <details><summary>¿Cuánto cuesta el envío?</summary><p>Perfumes: $12 por pieza suelta o combo de 5, $15 el de 10, $22 el de 25, $35 el de 50 y $60 el de 100. Hoodies: $12 sueltos, $15 el paquete de 5, $18 el de 10, $30 el de 20 y $55 el de 40. El total del carrito ya lo trae sumado.</p></details>
-<details><summary>¿Cómo pago?</summary><p>Por Zelle o Cash App. Primero revisamos tu pedido contigo por WhatsApp y ahí te pasamos los datos de pago.</p></details>
+<details><summary>¿Cómo pago?</summary><p>Por Zelle o Cash App. Con Zelle pagas de una vez: en el carrito sale el número, la cantidad y un código para la nota. Con Cash App te pasamos los datos por WhatsApp. Después nos mandas la captura del pago.</p></details>
 <details><summary>¿Cuándo sale y cuándo llega?</summary><p>Dejamos las cajas en UPS de lunes a viernes, de 5:30 a 6:00 pm. Llega en 2 a 5 días hábiles. Te mandamos la foto de tu caja y la guía para rastrearla.</p></details>
 <details><summary>¿Cómo sé si hay de un perfume?</summary><p>Debajo de cada uno dice cuántos quedan. Si dice Agotado, ahora no se puede pedir.</p></details>
 <details><summary>¿Envían fuera de Estados Unidos?</summary><p>No, por ahora solo enviamos dentro de Estados Unidos.</p></details>
@@ -542,7 +548,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <a class="mapa" id="mapa" href="#" target="_blank" rel="noopener" hidden>Ver mi dirección en Google Maps</a>
     <p class="note" id="mapaN" hidden>Tócalo y revisa que el punto caiga en tu casa. Así tu caja no se pierde.</p>
   </div>
-  <div class="fl">¿Cómo vas a pagar?<div class="pay2"><label><input type="radio" name="pay" value="Zelle" checked>Zelle</label><label><input type="radio" name="pay" value="Cash App">Cash App</label></div><span class="note" style="margin:0;font-weight:500">Owen te manda los datos de pago por WhatsApp.</span></div>
+  <div class="fl">¿Cómo vas a pagar?<div class="pay2"><label><input type="radio" name="pay" value="Zelle" checked>Zelle</label><label><input type="radio" name="pay" value="Cash App">Cash App</label></div></div>
+  <p class="note" id="stN" role="alert" hidden style="color:#c62828;font-weight:700;font-size:14px"></p>
+  <div class="zel" id="zel"></div>
   <div class="fl">¿Qué tal te pareció comprar aquí? <span style="font-weight:500;color:var(--mut)">(opcional)</span><div class="rate" id="rate"><button type="button" data-r="1" aria-label="1 de 5, muy mal">😞</button><button type="button" data-r="2" aria-label="2 de 5, mal">🙁</button><button type="button" data-r="3" aria-label="3 de 5, normal">😐</button><button type="button" data-r="4" aria-label="4 de 5, bien">🙂</button><button type="button" data-r="5" aria-label="5 de 5, excelente">😍</button></div><input id="cm" maxlength="200" placeholder="Cuéntanos qué mejorarías (opcional)"></div>
 <div class="guia"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="1.5" fill="#e0242f"/><rect x="2" y="7" width="20" height="4" rx="1" fill="#b3121f"/><path d="M12 7v14" stroke="#ffd23f" stroke-width="2.4"/><path d="M12 7C9 2 5 4 7 6.5 8 7.5 12 7 12 7zM12 7c3-5 7-3 5-.5C16 7.5 12 7 12 7z" fill="#ffd23f"/></svg><div><b>Regalo con tu pedido</b><span>Al hacer tu pedido te enviamos una guía de reventa con consejos e información para que vendas más.</span></div></div>
   <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener" style="margin-top:14px">Enviar pedido por WhatsApp</a>
@@ -600,7 +608,7 @@ const TOUR=[
  {s:"#q",t:"Busca un perfume",x:"Escribe el nombre o el código, por ejemplo Sauvage o C23."},
  {s:"#grid .add:not([disabled])",t:"3. Toca + para añadir",x:"Cada vez que tocas + se suma un perfume. Con − lo quitas. Quedan te dice cuántos hay. Si dice Agotado, ese no se puede pedir."},
  {s:".bar",t:"4. Tu barra de pedido",x:"Aquí ves cuántos llevas. Cuando completes tu combo sale el botón Añadir al carrito. Tócalo."},
- {s:"#open",t:"5. Ver carrito y enviar",x:"Toca Ver carrito, revisa tus productos y dale Continuar. Pon tu teléfono y tu nombre. Si es tu primera compra, llena tus datos de envío. Luego toca Enviar pedido por WhatsApp y Owen te pasa los datos de pago."},
+ {s:"#open",t:"5. Ver carrito y enviar",x:"Toca Ver carrito, revisa tus productos y dale Continuar. Pon tu teléfono y tu nombre. Si es tu primera compra, llena tus datos de envío. Ahí mismo sale el Zelle para pagar. Luego toca Enviar pedido por WhatsApp y manda la captura del pago."},
  {s:"nav.g",t:"Hoodies",x:"Aquí arriba cambias a Hoodies. Funciona igual: eliges paquete, tocas + y añades al carrito."},
  {s:null,t:"¡Listo!",x:"Ya sabes cómo hacer tu pedido. Si tienes dudas, escríbenos por WhatsApp. Puedes volver a ver este tutorial cuando quieras."}];
 let tI=0;
@@ -743,10 +751,11 @@ const drawBar=()=>{const n=cart.length,st=selState(),sb=$("#selBtn");const fn=$(
   else{$("#barTxt").innerHTML='Carrito: <b id="bc"></b> · <b id="bt"></b>';$("#bc").textContent=n+(n===1?" artículo":" artículos");$("#bt").textContent=money(total());sb.hidden=true;}
   $("#open").textContent=st&&n?`Carrito (${n})`:"Ver carrito";};
 const msg=()=>{fixDetal();let s="PEDIDO\nHola Owen, quiero hacer este pedido:\n";cart.forEach((i,x)=>{s+=`\n${x+1}) ${i.label} - ${prTxt(i)}\n`;i.lines.forEach(l=>s+=`   - ${l.t} x${l.q}\n`);});
-  s+=`\nTotal: ${money(total())}${cart.some(i=>i.price==null)?" + productos a confirmar":""}`;const nm=$("#nm").value.trim(),ct=$("#ct").value.trim();if(nm)s+=`\nNombre: ${nm}`;const tv=$("#tel").value.trim();if(tv)s+=`\nTeléfono: ${tv}`;if(cli==="new"){const E=env();s+=`\n\nDatos de envío:\nName: ${nm}\nTelephone: ${tv}\nemail: ${E.em}\nAddress: ${E.ad}\nCity: ${E.ci}\nState: ${E.st}\nCountry: ${E.co}\nZipcode: ${E.zp}\n`;}else if(cli==="known")s+=`\nYa compró antes (mismos datos de envío)`;const LI=[].concat(...cart.map(i=>i.lines.map(l=>l.hk?`h~${l.hk}~${l.q}`:l.im?`${l.im.k}~${l.im.c}~${l.q}`:""))).filter(Boolean);if(LI.length)s+=`\nLista con fotos: https://owenhernandez1602-svg.github.io/ohdoro/lista.html?i=${encodeURIComponent(LI.join(","))}${nm?"&n="+encodeURIComponent(nm):""}`;if(ct&&cli!=="new")s+=`\nCiudad: ${ct}`;const pm=document.querySelector('input[name="pay"]:checked');if(pm)s+=`\nPago: ${pm.value}`;if(rating)s+=`\nOpinión de la página: ${rating}/5`;const cmv=$("#cm").value.trim();if(cmv)s+=`\nComentario: ${cmv}`;return s;};
+  s+=`\nTotal: ${money(total())}${cart.some(i=>i.price==null)?" + productos a confirmar":""}`;const nm=$("#nm").value.trim(),ct=$("#ct").value.trim();if(nm)s+=`\nNombre: ${nm}`;const tv=$("#tel").value.trim();if(tv)s+=`\nTeléfono: ${tv}`;if(cli==="new"){const E=env();s+=`\n\nDatos de envío:\nName: ${nm}\nTelephone: ${tv}\nemail: ${E.em}\nAddress: ${E.ad}\nCity: ${E.ci}\nState: ${E.st}\nCountry: ${E.co}\nZipcode: ${E.zp}\n`;}else if(cli==="known")s+=`\nYa compró antes (mismos datos de envío)`;const LI=[].concat(...cart.map(i=>i.lines.map(l=>l.hk?`h~${l.hk}~${l.q}`:l.im?`${l.im.k}~${l.im.c}~${l.q}`:""))).filter(Boolean);if(LI.length)s+=`\nLista con fotos: https://owenhernandez1602-svg.github.io/ohdoro/lista.html?i=${encodeURIComponent(LI.join(","))}${nm?"&n="+encodeURIComponent(nm):""}`;if(ct&&cli!=="new")s+=`\nCiudad: ${ct}`;const pm=document.querySelector('input[name="pay"]:checked');if(pm){s+=`\nPago: ${pm.value}`;if(invLast&&(pm.value==="Zelle"||CASHAPP))s+=` ${money(total())}\nCódigo del pago: ${codigo()}\nAquí te mando la captura del pago.`;}if(rating)s+=`\nOpinión de la página: ${rating}/5`;const cmv=$("#cm").value.trim();if(cmv)s+=`\nComentario: ${cmv}`;return s;};
 const imgFor=m=>{if(!m)return"";if(m.k==="p"){const p=P.find(x=>x.code===m.c);return p?"perfumes/"+p.code+".jpg":"";}if(m.k==="g"){const g=G.find(x=>x.id===m.c);return g?g.img:"";}if(m.k==="h"){const h=HCOL.find(x=>x.n===m.c);return h?h.f:"";}return"";};
 const LOG_URL="https://script.google.com/macros/s/AKfycbxochpKkBa7oWbGr19Q8JLw7OyoHyn041yW4FBHEM8lLhdeqaQzNmrDRaVq3okobZg-/exec";
-let orderId=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const nuevoId=()=>{const v=Date.now().toString(36)+Math.random().toString(36).slice(2,7).padEnd(5,"0");try{localStorage.setItem("ohOrd",JSON.stringify({v,t:Date.now()}));}catch(e){}return v;};
+let orderId=(()=>{try{const o=JSON.parse(localStorage.getItem("ohOrd")||"null");if(o&&o.v&&Date.now()-o.t<864e5)return o.v;}catch(e){}return nuevoId();})();
 const CAT={p:"Perfumes",h:"Hoodies",g:"Gorras"};
 const applyInv=inv=>{if(!inv||typeof inv!=="object")return 0;let n=0;
   Object.keys(inv).forEach(k=>{const v=Number(inv[k]);if(!isFinite(v))return;if(k in STOCK_H){STOCK_H[k]=v;n++;}else if(/^C\d+$/.test(k)){STOCK_P[k]=v;n++;}});
@@ -755,7 +764,7 @@ const applyInv=inv=>{if(!inv||typeof inv!=="object")return 0;let n=0;
 setTimeout(()=>{try{const c=JSON.parse(localStorage.getItem("ohInv")||"null");if(c&&c.t&&Date.now()-c.t<3*864e5&&!invLast)applyInv(c.inv);}catch(e){}},0);
 let invTry=0,invLast=0;
 const loadInv=()=>{if(!LOG_URL||!window.fetch)return;const ctl=window.AbortController?new AbortController():null;const to=setTimeout(()=>{try{ctl&&ctl.abort()}catch(e){}},20000);
-  fetch(LOG_URL+"?inv=1&t="+Date.now(),ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(inv=>{clearTimeout(to);if(applyInv(inv)){invTry=0;invLast=Date.now();try{localStorage.setItem("ohInv",JSON.stringify({t:Date.now(),inv}))}catch(e){}}})
+  fetch(LOG_URL+"?inv=1&t="+Date.now(),ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(inv=>{clearTimeout(to);if(applyInv(inv)){invTry=0;invLast=Date.now();if($("#cart").open)drawCart();try{localStorage.setItem("ohInv",JSON.stringify({t:Date.now(),inv}))}catch(e){}}})
   .catch(()=>{clearTimeout(to);if(invTry<4){invTry++;setTimeout(loadInv,2500*invTry);}});};
 loadInv();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-invLast>30000)loadInv();});setInterval(()=>{if(!document.hidden)loadInv();},120000);
 const ORIGEN=(()=>{try{const s=sessionStorage.getItem("ohO");if(s)return s;}catch(e){}
@@ -780,7 +789,7 @@ const waLink=()=>{const m=msg(),direct="https://wa.me/"+WA+"?text="+encodeURICom
   logU=u.length>7500?"":u;return direct;};
 let logU="";
 const paso=n=>{$("#s1").hidden=n!==1;$("#s2").hidden=n!==2;$("#ps1").toggleAttribute("aria-current",false);$("#ps2").toggleAttribute("aria-current",false);$("#ps"+n).setAttribute("aria-current","step");};
-$("#sig").onclick=$("#ps2").onclick=()=>{if(!cart.length)return;paso(2);$("#cart").scrollTop=0;};$("#atr").onclick=$("#ps1").onclick=()=>{paso(1);$("#cart").scrollTop=0;};
+$("#sig").onclick=$("#ps2").onclick=()=>{if(!cart.length)return;paso(2);$("#cart").scrollTop=0;loadInv();};$("#atr").onclick=$("#ps1").onclick=()=>{paso(1);$("#cart").scrollTop=0;};
 /* volver a abrir un combo del carrito para cambiarlo */
 const editable=i=>i.dt?(i.lines||[]).every(l=>l.im&&(l.im.k==="p"||l.hk)):i.k==="p"?COMBOS.some(c=>!c.detal&&c.n===i.n):i.k==="h"?HPACKS.some(c=>!c.detal&&c.n===i.n):false;
 const editar=x=>{const i=cart[x];if(!i||!editable(i))return;const h=!!(i.lines[0]&&i.lines[0].hk);
@@ -792,15 +801,28 @@ const drawCart=()=>{fixDetal();$("#items").innerHTML=cart.length?cart.map((i,x)=
   $("#tot").textContent=$("#tot2").textContent=money(total());const dE=cart.reduce((a,i)=>a+(i.ship||0),0);$("#dSub").textContent=money(total()-dE);$("#dEnv").textContent=money(dE);$("#sig").disabled=!cart.length;$("#ps2").disabled=!cart.length;if(!cart.length)paso(1);
   const mE=env(),mOk=cli==="new"&&$("#eAd").value.trim()&&mE.ci&&mE.st;$("#mapa").hidden=$("#mapaN").hidden=!mOk;if(mOk)$("#mapa").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(`${mE.ad}, ${mE.ci}, ${mE.st} ${mE.zp}`);
   $("#cons").hidden=!cart.some(i=>i.price==null);
+  const agN=agotados().length;$("#stN").hidden=!agN;if(agN)$("#stN").textContent=falta();$("#zel").hidden=!!agN;$("#zel").innerHTML=pagoHTML();
   const wa=$("#wa"),hasN=$("#nm").value.trim().length>=2,ok=cart.length&&hasN&&!falta();wa.href=ok?waLink():"#";wa.style.opacity=ok?1:.4;wa.style.pointerEvents=cart.length?"auto":"none";
   const nmMsg=$("#nmMsg");if(hasN||!cart.length){nmMsg.hidden=true;nmMsg.style.color="";nmMsg.style.fontWeight="";}};
 $("#items").addEventListener("click",e=>{const d=e.target.closest("[data-ed]");if(d){editar(+d.dataset.ed);return;}const b=e.target.closest("[data-x]");if(!b)return;cart.splice(+b.dataset.x,1);save();drawCart();});
 ["#nm","#ct","#eEm","#eAd","#eAp","#eCi","#eSt","#eZp","#eCo"].forEach(s=>$(s).oninput=drawCart);document.querySelectorAll('input[name="pay"]').forEach(r=>r.onchange=drawCart);
 let rating=0;$("#rate").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;rating=+b.dataset.r===rating?0:+b.dataset.r;$("#rate").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.r===rating));drawCart();});$("#cm").oninput=drawCart;
 let cli="",cliTel="",cliT=0;
+/* pago */
+const ZELLE="848 342 8813",CASHAPP="";
+const codigo=()=>"OH"+orderId.slice(-5).toUpperCase();
+const metodo=()=>{const m=document.querySelector('input[name="pay"]:checked');return m?m.value:"Zelle";};
+const agotados=()=>{if(!invLast)return[];const m={};cart.forEach(i=>(i.lines||[]).forEach(l=>{const k=l.hk||(l.im&&l.im.k==="p"?l.im.c:"");if(k){m[k]=m[k]||{q:0,t:l.t};m[k].q+=l.q;}}));
+  return Object.entries(m).map(([k,x])=>({...x,s:(k in STOCK_H)?STOCK_H[k]:STOCK_P[k]})).filter(x=>x.s!=null&&x.q>x.s);};
+const pagoHTML=()=>{const t=money(total()),fila=(n,v,c)=>`<div class="zr"><span>${n}<b>${esc(v)}</b></span><button type="button" data-cp="${esc(c||v)}">Copiar</button></div>`;
+  if(!invLast)return'<p class="zt">Todavía no pagues</p><p>No pudimos revisar lo que queda en este momento. Manda tu pedido y Owen te confirma por WhatsApp.</p>';
+  if(metodo()==="Zelle")return`<p class="zt">Paga ${t} por Zelle</p>${fila("Número de Zelle",ZELLE,ZELLE.replace(/\s/g,""))}${fila("Cantidad",t,String(total()))}${fila("Escribe esto en la nota",codigo())}<p>Después toca Enviar pedido y manda la captura del pago en ese mismo chat.</p>`;
+  if(CASHAPP)return`<p class="zt">Paga ${t} por Cash App</p><a class="mapa" style="margin:0" href="${esc(CASHAPP)}" target="_blank" rel="noopener">Abrir Cash App</a>${fila("Cantidad",t,String(total()))}${fila("Escribe esto en la nota",codigo())}<p>Después toca Enviar pedido y manda la captura del pago en ese mismo chat.</p>`;
+  return`<p class="zt">Pagas ${t} por Cash App</p><p>Manda tu pedido y Owen te pasa su Cash App por WhatsApp.</p>`;};
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-cp]");if(!b)return;let ok=false;try{await navigator.clipboard.writeText(b.dataset.cp);ok=true;}catch(x){try{const r=document.createRange();r.selectNodeContents(b.parentNode.querySelector("b"));const g=getSelection();g.removeAllRanges();g.addRange(r);ok=document.execCommand("copy");}catch(y){}}b.textContent=ok?"Copiado":"Marcado";setTimeout(()=>b.textContent="Copiar",1800);});
 const env=()=>({em:$("#eEm").value.trim(),ad:[$("#eAd").value.trim().replace(/[\s,]+$/,""),$("#eAp").value.trim()].filter(Boolean).join(", "),ci:$("#eCi").value.trim(),st:$("#eSt").value.trim(),co:$("#eCo").value.trim(),zp:$("#eZp").value.trim()});
 const telD=()=>$("#tel").value.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");
-const falta=()=>{if(telD().length<10)return"Escribe tu teléfono completo (10 números).";if(cli==="checking")return"Un momento, estamos revisando tu teléfono.";if(cli==="new"){const E=env();if(!$("#eAd").value.trim()||!E.ci||!E.st||!E.zp)return"Llena tus datos de envío: dirección, ciudad, estado y zip code.";if(!/^\d{5}(-\d{4})?$/.test(E.zp))return"Revisa tu zip code, debe tener 5 números. Va en tus datos de envío.";}return"";};
+const falta=()=>{const ag=agotados();if(ag.length)return"Ya no queda suficiente de: "+ag.map(x=>x.t+(x.s>0?` (quedan ${x.s})`:"")).join(", ")+". Vuelve a los productos y cámbialo antes de pagar.";if(telD().length<10)return"Escribe tu teléfono completo (10 números).";if(cli==="checking")return"Un momento, estamos revisando tu teléfono.";if(cli==="new"){const E=env();if(!$("#eAd").value.trim()||!E.ci||!E.st||!E.zp)return"Llena tus datos de envío: dirección, ciudad, estado y zip code.";if(!/^\d{5}(-\d{4})?$/.test(E.zp))return"Revisa tu zip code, debe tener 5 números. Va en tus datos de envío.";}return"";};
 const setCli=v=>{cli=v;const nw=v==="new";$("#envBox").hidden=!nw;$("#ctBox").hidden=nw;const t=$("#telMsg");t.style.color="";t.style.fontWeight="";
   if(v==="known"){t.hidden=false;t.textContent="¡Qué bueno verte otra vez! Ya tenemos tus datos de envío.";}else if(v==="new"){t.hidden=false;t.textContent="Bienvenido. Llena tus datos de envío abajo.";}else t.hidden=true;drawCart();};
 $("#tel").oninput=()=>{const d=telD();clearTimeout(cliT);if(d.length<10){cliTel="";setCli("");return;}if(d===cliTel)return;cliTel=d;
@@ -812,12 +834,12 @@ $("#fab").onclick=openCart;
 $("#open").onclick=openCart;
 $("#selBtn").onclick=()=>{const st=selState();if(!st)return;if(st.full){const b=$(st.add);if(b)b.click();}else{const r=$(st.rc);r.scrollIntoView({behavior:"smooth",block:"center"});flash(r);}};
 addEventListener("hashchange",()=>drawBar());$("#close").onclick=()=>$("#cart").close();
-$("#wa").addEventListener("click",e=>{if(!falta()&&$("#nm").value.trim().length>=2&&logU){try{fetch(logU,{mode:"no-cors",keepalive:true,cache:"no-store"}).catch(()=>{});}catch(err){}}const fl=falta();if(fl&&$("#nm").value.trim().length>=2){e.preventDefault();const t=$("#telMsg");t.hidden=false;t.style.color="#c62828";t.style.fontWeight="700";t.textContent=fl;(fl.includes("teléfono")?$("#tel"):$("#envBox")).scrollIntoView({behavior:"smooth",block:"center"});return;}if($("#nm").value.trim().length<2){e.preventDefault();const m=$("#nmMsg");m.hidden=false;m.style.color="#c62828";m.style.fontWeight="700";$("#nm").focus();return;}try{localStorage.setItem("ohCli",JSON.stringify({tel:$("#tel").value.trim(),nm:$("#nm").value.trim(),ct:$("#ct")?$("#ct").value.trim():""}));}catch(err){}try{if(window.ohCelebrar)window.ohCelebrar($("#nm").value.trim());}catch(err){}try{const wa=$("#wa"),uu=new URL(wa.href),tx=uu.searchParams.get("text")||"",ua=navigator.userAgent||"",inApp=/Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(ua),mob=/Android|iPhone|iPad|iPod/i.test(ua);
+$("#wa").addEventListener("click",e=>{if(!falta()&&$("#nm").value.trim().length>=2&&logU){try{fetch(logU,{mode:"no-cors",keepalive:true,cache:"no-store"}).catch(()=>{});}catch(err){}}const fl=falta();if(fl&&agotados().length){e.preventDefault();$("#stN").scrollIntoView({behavior:"smooth",block:"center"});return;}if(fl&&$("#nm").value.trim().length>=2){e.preventDefault();const t=$("#telMsg");t.hidden=false;t.style.color="#c62828";t.style.fontWeight="700";t.textContent=fl;(fl.includes("teléfono")?$("#tel"):$("#envBox")).scrollIntoView({behavior:"smooth",block:"center"});return;}if($("#nm").value.trim().length<2){e.preventDefault();const m=$("#nmMsg");m.hidden=false;m.style.color="#c62828";m.style.fontWeight="700";$("#nm").focus();return;}try{localStorage.setItem("ohCli",JSON.stringify({tel:$("#tel").value.trim(),nm:$("#nm").value.trim(),ct:$("#ct")?$("#ct").value.trim():""}));}catch(err){}try{if(window.ohCelebrar){$("#gPago").innerHTML=pagoHTML().replace("Después toca Enviar pedido y manda","Si ya pagaste, solo manda").replace("Manda tu pedido y Owen","Owen");window.ohCelebrar($("#nm").value.trim());};}catch(err){}try{const wa=$("#wa"),uu=new URL(wa.href),tx=uu.searchParams.get("text")||"",ua=navigator.userAgent||"",inApp=/Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(ua),mob=/Android|iPhone|iPad|iPod/i.test(ua);
 if(uu.hostname==="wa.me"&&tx){
  if(inApp){e.preventDefault();const t0=Date.now();location.href="whatsapp://send?phone="+WA+"&text="+encodeURIComponent(tx);setTimeout(()=>{if(!document.hidden&&Date.now()-t0<4000)location.href=wa.href;},2500);}
  else if(mob){e.preventDefault();location.href=wa.href;}
  else{e.preventDefault();window.open("https://web.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent(tx),"_blank","noopener");}
-}}catch(err){}setTimeout(()=>{orderId=Date.now().toString(36)+Math.random().toString(36).slice(2,7);drawCart();},1500);});
+}}catch(err){}setTimeout(()=>{orderId=nuevoId();drawCart();},1500);});
 
 /* calculadora */
 let kT="p",kN=25;
@@ -865,7 +887,7 @@ requestAnimationFrame(t);
 })();
 </script>
 
-<div id="gracias" hidden role="dialog" aria-modal="true" aria-labelledby="gTit"><canvas id="gCv"></canvas><div class="gc"><span class="gift" aria-hidden="true">🎁</span><h3 id="gTit">¡Gracias por tu pedido!</h3><p class="gn" id="gNom"></p><p>Te mandamos tu guía de reventa junto con tu pedido.</p><p>Dios te bendiga.</p><p>Te esperamos pronto.</p><button type="button" id="gOk">Cerrar</button></div></div>
+<div id="gracias" hidden role="dialog" aria-modal="true" aria-labelledby="gTit"><canvas id="gCv"></canvas><div class="gc"><span class="gift" aria-hidden="true">🎁</span><h3 id="gTit">¡Gracias por tu pedido!</h3><p class="gn" id="gNom"></p><div class="zel" id="gPago"></div><p>Te mandamos tu guía de reventa junto con tu pedido.</p><p>Dios te bendiga.</p><p>Te esperamos pronto.</p><button type="button" id="gOk">Cerrar</button></div></div>
 <script>
 (function(){
 var d=new Date(),m=d.getMonth(),day=d.getDate();
