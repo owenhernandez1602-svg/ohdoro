@@ -266,6 +266,10 @@ button.add:disabled{opacity:.3;cursor:not-allowed}
 .sz.out>b{opacity:.55}.agot2{font-size:11px;font-weight:800;text-transform:uppercase;color:#c62828;margin-left:4px}
 li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3px}.qd.z{color:#c62828}.agot2.ok{color:#1d7a3a;text-transform:none}.sz{grid-template-columns:84px minmax(0,1fr)!important}.sz .agot2{display:block;margin:2px 0 0;white-space:nowrap}li.ag em{font-style:normal;color:#c62828;font-weight:700}
 .p{transition:transform .15s,box-shadow .15s}@media(hover:hover){.p:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08)}}
+.qd.poc,.agot2.ok.poc{width:fit-content;background:#c62828;color:#fff;padding:3px 9px;border-radius:999px;font-weight:800}
+.sz .agot2.ok.poc{padding:2px 7px}
+.poc.ult{animation:late 1.5s ease-in-out infinite}
+@keyframes late{0%,100%{box-shadow:0 0 0 0 rgba(198,40,40,.55)}60%{box-shadow:0 0 0 7px rgba(198,40,40,0)}}
 .more{margin-top:14px}
 .rc{background:var(--soft);border-radius:16px;padding:16px;border-top:6px solid var(--red)}
 .rc h3{font-size:19px}
@@ -500,7 +504,7 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 <details><summary>¿Cuánto cuesta el envío?</summary><p>Perfumes: $12 por pieza suelta o combo de 5, $15 el de 10, $22 el de 25, $35 el de 50 y $60 el de 100. Hoodies: $12 sueltos, $15 el paquete de 5, $18 el de 10, $30 el de 20 y $55 el de 40. El total del carrito ya lo trae sumado.</p></details>
 <details><summary>¿Cómo pago?</summary><p>Por Zelle o Cash App. Pagas de una vez: en el carrito salen los datos, la cantidad y un código para la nota. Después nos mandas la captura del pago por WhatsApp.</p></details>
 <details><summary>¿Cuándo sale y cuándo llega?</summary><p>Dejamos las cajas en UPS de lunes a viernes, de 5:30 a 6:00 pm. Llega en 2 a 5 días hábiles. Te mandamos la foto de tu caja y la guía para rastrearla.</p></details>
-<details><summary>¿Cómo sé si hay de un perfume?</summary><p>Debajo de cada uno dice cuántos quedan. Si dice Agotado, ahora no se puede pedir.</p></details>
+<details><summary>¿Cómo sé si hay de un perfume?</summary><p>Debajo de cada uno dice cuántos quedan. Si sale en rojo, quedan 3 o menos. Si dice Agotado, ahora no se puede pedir.</p></details>
 <details><summary>¿Envían fuera de Estados Unidos?</summary><p>No, por ahora solo enviamos dentro de Estados Unidos.</p></details>
 </div></section>
 <style>
@@ -621,7 +625,9 @@ const AGOT_P={has:c=>(STOCK_P[c]??1)<=0},AGOT_H={has:k=>(STOCK_H[k]??1)<=0};
 const inCart=(kind,id)=>{let n=0;try{cart.forEach(it=>(it.lines||[]).forEach(l=>{if(l.im&&l.im.k===kind&&(kind==="h"?l.hk===id:l.im.c===id))n+=l.q||0;}));}catch(e){}return n;};
 const leftP=c=>STOCK_P[c]==null?Infinity:STOCK_P[c]-inCart("p",c)-(pick[c]||0);
 const leftH=k=>STOCK_H[k]==null?Infinity:STOCK_H[k]-inCart("h",k)-(hp[k]||0);
-const qTxt=(stock,left)=>stock<=0?"Agotado":"Quedan "+Math.max(0,left);
+const qTxt=(stock,left,solo)=>stock<=0?"Agotado":left===1?(solo?"Solo queda 1":"Queda 1"):(solo&&left>0&&left<=3?"Solo quedan ":"Quedan ")+Math.max(0,left);
+/* rojo cuando quedan 3 o menos; el último además late */
+const qCls=left=>left<=0?" z":left<=3?" poc"+(left===1?" ult":""):"";
 const HCOL=[{n:"Negro",c:"#111",f:"hoodies/negro-frente.jpg",b:"hoodies/negro-espalda.jpg"},{n:"Gris oscuro",c:"#8a8a8a",f:"hoodies/gris-frente.jpg",b:"hoodies/gris-espalda.jpg"},{n:"Blanco",c:"#ebe8e2",f:"hoodies/blanco-frente.jpg",b:"hoodies/blanco-espalda.jpg"}];
 const ROT=[0,0,0];
 const TALLAS=["XS","S","M","L"];
@@ -678,7 +684,7 @@ addEventListener("resize",()=>{if(!$("#tour").hidden)tPos();});addEventListener(
 document.querySelectorAll(".cb").forEach(b=>b.addEventListener("pointerdown",()=>{b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}));
 document.querySelectorAll(".tourBtn").forEach(b=>b.onclick=e=>{e.preventDefault();tourStart();});
 const drawGrid=()=>{const L=filtered(),S=L.slice(0,shown);
-  $("#grid").innerHTML=S.length?S.map(p=>{const n=pick[p.code]||0;const out=AGOT_P.has(p.code);return `<div class="p${n?" on":""}${out?" out":""}">${out?'<span class="agot">Agotado</span>':""}<img loading="lazy" src="perfumes/${esc(p.code)}.jpg" alt="${esc(title(p.name))}"><div class="t"><div class="c">${esc(p.code)}</div><div class="n">${esc(title(p.name))}</div><div class="m">${esc(p.ml||"")}</div>${gTag(p.g)}${STOCK_P[p.code]!=null?`<div class="qd${leftP(p.code)<=0?" z":""}">${qTxt(STOCK_P[p.code],leftP(p.code))}</div>`:""}</div><div class="st"><button aria-label="Quitar" data-c="${esc(p.code)}" data-d="-1">−</button><output>${n}</output><button class="add" aria-label="Añadir" data-c="${esc(p.code)}" data-d="1"${out?" disabled":""}>+</button></div></div>`}).join(""):'<p class="empty">No encontramos ese perfume. Prueba otro nombre o pregúntanos por WhatsApp.</p>';
+  $("#grid").innerHTML=S.length?S.map(p=>{const n=pick[p.code]||0;const out=AGOT_P.has(p.code);return `<div class="p${n?" on":""}${out?" out":""}">${out?'<span class="agot">Agotado</span>':""}<img loading="lazy" src="perfumes/${esc(p.code)}.jpg" alt="${esc(title(p.name))}"><div class="t"><div class="c">${esc(p.code)}</div><div class="n">${esc(title(p.name))}</div><div class="m">${esc(p.ml||"")}</div>${gTag(p.g)}${STOCK_P[p.code]!=null?`<div class="qd${qCls(leftP(p.code))}">${qTxt(STOCK_P[p.code],leftP(p.code),1)}</div>`:""}</div><div class="st"><button aria-label="Quitar" data-c="${esc(p.code)}" data-d="-1">−</button><output>${n}</output><button class="add" aria-label="Añadir" data-c="${esc(p.code)}" data-d="1"${out?" disabled":""}>+</button></div></div>`}).join(""):'<p class="empty">No encontramos ese perfume. Prueba otro nombre o pregúntanos por WhatsApp.</p>';
   $("#more").hidden=L.length<=shown;};
 $("#more").onclick=()=>{shown+=40;drawGrid();};
 $("#q").oninput=()=>{shown=40;drawGrid()};$("#br").onchange=()=>{shown=40;drawGrid()};
@@ -696,7 +702,7 @@ $("#grid").addEventListener("click",e=>{const b=e.target.closest("button[data-c]
   if(d>0&&!combo.detal&&count()>=combo.n)return flash($("#rcP"));
   if(d>0){lastAdd.p=c;fly(b.closest(".p").querySelector("img"));}
   const v=Math.max(0,(pick[c]||0)+d);if(v)pick[c]=v;else delete pick[c];
-  const card=b.closest(".p");card.querySelector("output").textContent=v;card.classList.toggle("on",v>0);const q=card.querySelector(".qd");if(q){const L=leftP(c);q.textContent=qTxt(STOCK_P[c],L);q.classList.toggle("z",L<=0);}drawRcP();});
+  const card=b.closest(".p");card.querySelector("output").textContent=v;card.classList.toggle("on",v>0);const q=card.querySelector(".qd");if(q){const L=leftP(c);q.textContent=qTxt(STOCK_P[c],L,1);q.className="qd"+qCls(L);}drawRcP();});
 const drawRcP=()=>{const n=count(),full=combo.detal?n>0:n===combo.n,price=combo.detal?n*combo.p:combo.p,goal=combo.detal?Math.max(n,1):combo.n;
   const rows=Object.entries(pick).map(([c,q])=>{const p=P.find(x=>x.code===c);return `<li><span>${esc(c)} · ${esc(title(p.name))}</span><b>×${q}</b><button class="rm" type="button" data-rm="${esc(c)}" aria-label="Quitar ${esc(title(p.name))}">×</button></li>`}).join("");
   const tr=tray(Object.entries(pick).map(([c,q])=>["perfumes/"+c+".jpg",q,c]),combo.detal?0:combo.n-n,"p");
@@ -725,7 +731,7 @@ const drawHP=()=>{$("#hpacks").innerHTML=HPACKS.map((k,i)=>`<button class="chip"
   $("#hpacks").querySelectorAll("button").forEach(b=>b.onclick=()=>{hpack=HPACKS[+b.dataset.i];if(!hpack.detal&&hcount()>hpack.n)hp={};drawHP();drawH();drawRcH();});};
 const unit=n=>n>=40?33:n>=20?36:n>=10?40:null;
 const hship=n=>n>=40?"Envío $55":n>=20?"Envío $30":n>=10?"Envío $18":"";
-const drawH=()=>{$("#hcols").innerHTML=HCOL.map(c=>`<div class="hc"><div class="spin" data-s="${HCOL.indexOf(c)}"><div class="in" style="transform:rotateY(${ROT[HCOL.indexOf(c)]}deg)"><img class="fr" src="${c.f}" alt="Hoodie Essentials ${c.n.toLowerCase()}, frente"><img class="bk" src="${c.b}" alt="Hoodie Essentials ${c.n.toLowerCase()}, espalda"></div><span class="side">${Math.round(ROT[HCOL.indexOf(c)]/180)%2?"Espalda":"Frente"}</span><button class="turn" type="button">Girar ↻</button></div><div class="hh"><span class="sw" style="background:${c.c}"></span><h3>${c.n}</h3></div><div class="list">${TALLAS.map(t=>{const k=c.n+"|"+t,out=AGOT_H.has(k);return `<div class="sz${out?" out":""}"><b>${t} ${STOCK_H[k]!=null?`<span class="agot2${leftH(k)<=0?"":" ok"}">${qTxt(STOCK_H[k],leftH(k))}</span>`:""}</b><div class="st"><button aria-label="Quitar ${c.n} ${t}" data-k="${k}" data-d="-1">−</button><output>${hp[k]||0}</output><button class="add" aria-label="Añadir ${c.n} ${t}" data-k="${k}" data-d="1"${out?" disabled":""}>+</button></div></div>`}).join("")}</div></div>`).join("");};
+const drawH=()=>{$("#hcols").innerHTML=HCOL.map(c=>`<div class="hc"><div class="spin" data-s="${HCOL.indexOf(c)}"><div class="in" style="transform:rotateY(${ROT[HCOL.indexOf(c)]}deg)"><img class="fr" src="${c.f}" alt="Hoodie Essentials ${c.n.toLowerCase()}, frente"><img class="bk" src="${c.b}" alt="Hoodie Essentials ${c.n.toLowerCase()}, espalda"></div><span class="side">${Math.round(ROT[HCOL.indexOf(c)]/180)%2?"Espalda":"Frente"}</span><button class="turn" type="button">Girar ↻</button></div><div class="hh"><span class="sw" style="background:${c.c}"></span><h3>${c.n}</h3></div><div class="list">${TALLAS.map(t=>{const k=c.n+"|"+t,out=AGOT_H.has(k);return `<div class="sz${out?" out":""}"><b>${t} ${STOCK_H[k]!=null?`<span class="agot2${leftH(k)<=0?"":" ok"+qCls(leftH(k))}">${qTxt(STOCK_H[k],leftH(k))}</span>`:""}</b><div class="st"><button aria-label="Quitar ${c.n} ${t}" data-k="${k}" data-d="-1">−</button><output>${hp[k]||0}</output><button class="add" aria-label="Añadir ${c.n} ${t}" data-k="${k}" data-d="1"${out?" disabled":""}>+</button></div></div>`}).join("")}</div></div>`).join("");};
 const setRot=(sp,deg)=>{const i=+sp.dataset.s;ROT[i]=deg;sp.querySelector(".in").style.transform=`rotateY(${deg}deg)`;sp.querySelector(".side").textContent=Math.abs(Math.round(deg/180))%2?"Espalda":"Frente";};
 let dr=null;
 $("#hcols").addEventListener("pointerdown",e=>{const sp=e.target.closest(".spin");if(!sp||e.target.closest(".turn"))return;dr={sp,x:e.clientX,b:ROT[+sp.dataset.s],m:false};});
@@ -733,7 +739,7 @@ addEventListener("pointermove",e=>{if(!dr)return;const dx=e.clientX-dr.x;if(Math
 addEventListener("pointerup",()=>{if(!dr)return;const sp=dr.sp;sp.classList.remove("drag");const d=ROT[+sp.dataset.s];setRot(sp,dr.m?Math.round(d/180)*180:dr.b+180);dr=null;});
 addEventListener("pointercancel",()=>{if(dr){dr.sp.classList.remove("drag");setRot(dr.sp,Math.round(ROT[+dr.sp.dataset.s]/180)*180);dr=null;}});
 $("#hcols").addEventListener("click",e=>{const t=e.target.closest(".turn");if(t){const sp=t.closest(".spin");setRot(sp,ROT[+sp.dataset.s]+180);return;}
-  const b=e.target.closest("button[data-k]");if(!b)return;if(+b.dataset.d>0&&leftH(b.dataset.k)<=0)return flash(b.closest(".sz"));if(+b.dataset.d>0&&!hpack.detal&&hcount()>=hpack.n)return flash($("#rcH"));if(+b.dataset.d>0){const hc=b.closest(".hc"),sp=hc.querySelector(".spin");fly(Math.abs(Math.round(ROT[+sp.dataset.s]/180))%2?hc.querySelector("img.bk"):hc.querySelector("img.fr"));}const k=b.dataset.k,v=Math.max(0,(hp[k]||0)+ +b.dataset.d);if(v)hp[k]=v;else delete hp[k];b.parentNode.querySelector("output").textContent=v;const q=b.closest(".sz").querySelector(".agot2");if(q){const L=leftH(k);q.textContent=qTxt(STOCK_H[k],L);q.classList.toggle("ok",L>0);}drawRcH();});
+  const b=e.target.closest("button[data-k]");if(!b)return;if(+b.dataset.d>0&&leftH(b.dataset.k)<=0)return flash(b.closest(".sz"));if(+b.dataset.d>0&&!hpack.detal&&hcount()>=hpack.n)return flash($("#rcH"));if(+b.dataset.d>0){const hc=b.closest(".hc"),sp=hc.querySelector(".spin");fly(Math.abs(Math.round(ROT[+sp.dataset.s]/180))%2?hc.querySelector("img.bk"):hc.querySelector("img.fr"));}const k=b.dataset.k,v=Math.max(0,(hp[k]||0)+ +b.dataset.d);if(v)hp[k]=v;else delete hp[k];b.parentNode.querySelector("output").textContent=v;const q=b.closest(".sz").querySelector(".agot2");if(q){const L=leftH(k);q.textContent=qTxt(STOCK_H[k],L);q.className="agot2"+(L>0?" ok"+qCls(L):"");}drawRcH();});
 const drawRcH=()=>{const n=hcount(),D=hpack.detal,full=D?n>0:n===hpack.n,price=D?n*hpack.p:hpack.p;
   const rows=Object.entries(hp).map(([k,q])=>{const[c,t]=k.split("|");return `<li><span>${c} · ${t}</span><b>×${q}</b></li>`}).join("");
   const tr=tray(Object.entries(hp).map(([k,q])=>[HCOL.find(h=>h.n===k.split("|")[0]).f,q,k.replace("|"," ")]),D?0:hpack.n-n,"h");
