@@ -671,8 +671,14 @@ const loadInv=()=>{if(!LOG_URL||!window.fetch)return;const ctl=window.AbortContr
   fetch(LOG_URL+"?inv=1&t="+Date.now(),ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(inv=>{clearTimeout(to);if(applyInv(inv)){invTry=0;invLast=Date.now();try{localStorage.setItem("ohInv",JSON.stringify({t:Date.now(),inv}))}catch(e){}}})
   .catch(()=>{clearTimeout(to);if(invTry<4){invTry++;setTimeout(loadInv,2500*invTry);}});};
 loadInv();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-invLast>30000)loadInv();});setInterval(()=>{if(!document.hidden)loadInv();},120000);
+const ORIGEN=(()=>{try{const s=sessionStorage.getItem("ohO");if(s)return s;}catch(e){}
+  const q=new URLSearchParams(location.search),p=(q.get("o")||q.get("utm_source")||"").toLowerCase(),ua=navigator.userAgent||"",r=(document.referrer||"").toLowerCase();
+  let o=p==="ig"||p.indexOf("insta")>=0?"Instagram":p==="wa"||p.indexOf("whats")>=0?"WhatsApp":p==="tt"||p.indexOf("tiktok")>=0?"TikTok":p==="fb"||p.indexOf("face")>=0?"Facebook":p?p.replace(/[^\w ]/g,"").slice(0,20):"";
+  if(!o){if(/Instagram/i.test(ua))o="Instagram";else if(/FBAN|FBAV|FB_IAB/.test(ua))o="Facebook";else if(/musical_ly|BytedanceWebview|TikTok/i.test(ua))o="TikTok";else if(/WhatsApp/i.test(ua))o="WhatsApp";
+    else if(r.indexOf("instagram")>=0)o="Instagram";else if(r.indexOf("facebook")>=0)o="Facebook";else if(r.indexOf("tiktok")>=0)o="TikTok";else if(r.indexOf("whatsapp")>=0)o="WhatsApp";else if(r.indexOf("google")>=0)o="Google";else if(r.indexOf("claude")>=0)o="Link viejo";else if(q.has("fbclid"))o="Instagram o Facebook";else o="Directo o WhatsApp";}
+  try{sessionStorage.setItem("ohO",o);}catch(e){}return o;})();
 const track=ev=>{if(!LOG_URL)return;try{let v=localStorage.getItem("ohdoro-vid");if(!v){v=Math.random().toString(36).slice(2,10);localStorage.setItem("ohdoro-vid",v);}
-  const u=LOG_URL+"?ev="+ev+"&v="+v+"&dev="+(matchMedia("(max-width:700px)").matches?"telefono":"computadora")+"&tab="+curView();
+  const u=LOG_URL+"?ev="+ev+"&v="+v+"&dev="+(matchMedia("(max-width:700px)").matches?"telefono":"computadora")+"&tab="+curView()+"&o="+encodeURIComponent(ORIGEN);
   fetch(u,{mode:"no-cors",keepalive:true}).catch(()=>{});}catch(e){}};
 try{if(!sessionStorage.getItem("ohdoro-visto")){sessionStorage.setItem("ohdoro-visto","1");track("visita");}}catch(e){track("visita");}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#addP,#addH,#addG,#selBtn.go");if(b&&!b.disabled)track("carrito");},true);
