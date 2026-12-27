@@ -467,6 +467,15 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 .faq summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:26px;font-weight:500;color:var(--red)}
 .faq details[open] summary::after{content:"−"}
 .faq details p{margin:0 0 16px;color:var(--mut);max-width:68ch}
+.duda{border:1.5px solid var(--red);border-radius:16px;margin:0 0 14px;background:var(--card);box-shadow:0 10px 26px -14px rgba(31,95,214,.55)}
+.duda summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;font-weight:700;font-size:16px;cursor:pointer;list-style:none}
+.duda summary::-webkit-details-marker{display:none}.duda summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1;color:var(--red)}.duda[open] summary::after{content:"−"}
+.duda summary svg{flex:none;width:28px;height:28px;color:var(--red)}
+.duda>p{margin:0 14px 10px;font-size:15px}.dop{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px}
+.dlk{display:block;width:100%;min-height:44px;margin-top:8px;border:0;background:none;color:var(--red);font-weight:700;font-size:15px;text-decoration:underline;cursor:pointer}
+.dop button{min-height:44px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);font-weight:600;font-size:15px;text-align:left;cursor:pointer}
+.dop button[aria-pressed=true]{background:#1f5fd6;border-color:#1f5fd6;color:#fff}
+.duda .dre{padding:12px 14px;border-radius:14px;background:var(--soft);line-height:1.5}.duda .btn{display:flex;margin:0 14px 14px;width:auto}
 .pasos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 14px}
 .pasos button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);font-weight:700;font-size:14px;cursor:pointer}
 .pasos button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -566,6 +575,10 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <button type="button" class="xc" id="xClose" aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
   <h2>Tu pedido</h2>
   <div class="pasos"><button type="button" id="ps1" aria-current="step">1. Productos</button><button type="button" id="ps2">2. Tus datos</button></div>
+  <details class="duda" id="duda"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="currentColor"/><path d="M9.700 8.600a2.400 2.400 0 1 1 3.300 2.300c-.7.300-1 .8-1 1.500" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><circle cx="12" cy="14.600" r="1" fill="#fff"/></svg><span>¿Tienes alguna duda?</span></summary>
+  <p>Toca la tuya:</p><div class="dop" id="dop" role="group" aria-label="Dudas comunes"></div>
+  <p class="dre" id="dre" role="status" hidden></p>
+  <a class="btn wa" id="dwa" href="#" target="_blank" rel="noopener">Escribirle a Owen</a></details>
   <div id="s1">
   <div id="items"></div>
   <p class="note" id="edN" role="status" hidden style="color:#c62828;font-weight:700">Tienes otra selección sin terminar. Añádela al carrito o empiézala de nuevo, y después cambia esta.</p>
@@ -600,6 +613,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <div class="fl"><div class="pay2"><label><input type="radio" name="pay" value="Zelle" checked>Zelle</label><label><input type="radio" name="pay" value="Cash App">Cash App</label></div></div>
   <p class="note" id="stN" role="alert" hidden style="color:#c62828;font-weight:700;font-size:14px"></p>
   <div class="zel" id="zel"></div>
+  <button class="dlk" type="button" id="dlk">¿Dudas antes de pagar? Toca aquí</button>
   </section>
   <section class="pz"><h3 class="ph3"><i>3</i>Comprobante de pago</h3>
   <p>Toma una captura del pago. Al enviar el pedido se abre el chat de Owen, y ahí mismo la mandas.</p></section>
@@ -835,6 +849,20 @@ const track=ev=>{if(!LOG_URL)return;try{let v=localStorage.getItem("ohdoro-vid")
 try{if(!sessionStorage.getItem("ohdoro-visto")){sessionStorage.setItem("ohdoro-visto","1");track("visita");}}catch(e){track("visita");}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#addP,#addH,#addG,#selBtn.go");if(b&&!b.disabled)track("carrito");},true);
 $("#wa").addEventListener("click",()=>{if($("#nm").value.trim().length>=2)track("whatsapp");});
+/* dudas comunes en el carrito */
+const DUDAS=[["¿Es seguro pagar por aquí?","El Zelle sale a nombre de OH D ORO LLC. Cuando llega tu pago te mandamos nuestro comprobante, y después la foto de tu caja y la guía de UPS. Si prefieres hablar con Owen antes de pagar, escríbele aquí abajo."],
+["¿Cómo pago?","Toca Continuar, pon tus datos y escoge Zelle o Cash App. Ahí salen la cantidad y el código para la nota. Después mandas la captura por WhatsApp."],
+["¿Cuánto cuesta el envío?","Depende del paquete. El total de tu carrito ya lo trae sumado, no se cobra nada más al final."],
+["¿Cuándo me llega?","Dejamos las cajas en UPS de lunes a viernes. Llega en 2 a 5 días hábiles y te mandamos la guía para rastrearla."],
+["¿Puedo cambiar lo que escogí?","Sí. Antes de pagar puedes cambiar o quitar lo que quieras desde el carrito."],
+["Tengo otra duda","Escríbele a Owen y te ayuda con tu pedido."]];
+let dudaI=-1;
+const dudaMsg=()=>"Hola Owen, tengo dudas para comprar desde tu página. ¿Podrías ayudarme?"+(dudaI>=0&&dudaI<DUDAS.length-1?"\nMi duda: "+DUDAS[dudaI][0]:"")+(cart.length?"\nEn mi carrito tengo: "+cart.map(i=>i.label).join(", "):"");
+const drawDuda=()=>{$("#dop").innerHTML=DUDAS.map((d,i)=>`<button type="button" data-du="${i}" aria-pressed="${i===dudaI}">${esc(d[0])}</button>`).join("");const r=$("#dre");r.hidden=dudaI<0;r.textContent=dudaI<0?"":DUDAS[dudaI][1];$("#dwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(dudaMsg());};
+$("#dop").addEventListener("click",e=>{const b=e.target.closest("[data-du]");if(!b)return;const i=+b.dataset.du;dudaI=i===dudaI?-1:i;drawDuda();});
+$("#dwa").addEventListener("click",()=>{$("#dwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(dudaMsg());});
+$("#dlk").onclick=()=>{const d=$("#duda");d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"});};
+drawDuda();
 const waLink=()=>{const m=msg(),direct="https://wa.me/"+WA+"?text="+encodeURIComponent(m);if(!LOG_URL)return direct;
   const pm=document.querySelector('input[name="pay"]:checked');
   const catOf=i=>{const l=i.lines.find(x=>x.im);return l?CAT[l.im.k]||"":""};
@@ -979,7 +1007,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 const baja=x=>{const n=document.querySelector("nav.g");scrollTo({top:x.getBoundingClientRect().top+scrollY-(n?n.offsetHeight:0),behavior:quieto?"auto":"smooth"});};
 b.onclick=()=>baja(c);document.getElementById("irCat").onclick=()=>baja(document.querySelector("main.g"));
 /* luz y botón que se hunde */
-const SEL=".nube,.btn,.cb,.igb,.fcal,.chip,.seg button,.cks button,.pasos button,.st button,.aisles a,.zel button,.mapa,.pay2 label";
+const SEL=".duda summary,.dop button,.nube,.btn,.cb,.igb,.fcal,.chip,.seg button,.cks button,.pasos button,.st button,.aisles a,.zel button,.mapa,.pay2 label";
 let act=null,hun=null;
 const luz=e=>{const t=e.target.closest&&e.target.closest(SEL);if(act&&act.b!==t){act.l.classList.remove("on");act=null;}
   if(!t||t.disabled)return;let l=t.querySelector(":scope>.luz");if(!l){l=document.createElement("u");l.className="luz";l.setAttribute("aria-hidden","true");if(getComputedStyle(t).position==="static")t.style.position="relative";t.appendChild(l);
