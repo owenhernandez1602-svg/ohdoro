@@ -311,6 +311,8 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
   
   <div class="tops"><h3>Los más vendidos</h3><p class="note" style="margin:2px 0 12px">Úsalos de base: elige uno y cambia los perfumes que quieras.</p><div class="tgrid" id="tops"></div></div>
   <div class="chips" id="combos"></div>
+  <div class="arma" id="arma"><div><h3>¿No sabes cuáles escoger?</h3><p class="note" style="margin:4px 0 0">Te armamos la caja con perfumes distintos, empezando por los que más tenemos. Después cambias los que quieras.</p></div>
+    <div class="armab"><div class="seg" id="armaG" role="group" aria-label="Para quién es la caja"><button type="button" data-a="X" aria-pressed="true">Mitad y mitad</button><button type="button" data-a="M" aria-pressed="false">Mujer</button><button type="button" data-a="H" aria-pressed="false">Hombre</button></div><button class="btn dk" type="button" id="armaB">Ármame la caja</button></div><p class="note" id="armaN" role="status" hidden></p></div>
   <div class="lay">
     <div>
       <div class="gen" id="gen" role="group" aria-label="Filtrar por tipo"><button type="button" data-g="" aria-pressed="true">Todos</button><button type="button" data-g="M" aria-pressed="false">Mujer</button><button type="button" data-g="H" aria-pressed="false">Hombre</button></div>
@@ -393,6 +395,57 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 .ship-box b{display:block;font-size:15px;color:#9fb0d6;font-weight:700}
 .ship-box p{margin:2px 0 0;font-size:17px;font-weight:800}
 </style>
+<style>
+.arma{display:grid;gap:14px;border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:4px 0 20px;background:var(--soft)}
+.arma h3{font-size:22px}
+.armab{display:grid;gap:10px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{flex:1;min-height:46px;border:0;background:none;font-weight:700;font-size:14px;cursor:pointer;padding:6px 8px}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(min-width:760px){.arma{grid-template-columns:1fr minmax(320px,440px);align-items:center}}
+.calc{padding-top:44px}
+.calc h2,.faq h2{font-size:clamp(28px,5vw,40px)}
+.calc .sub,.faq .sub{color:var(--mut);margin:8px 0 18px}
+.cg{display:grid;gap:18px}
+.cg>div{border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.cg label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+.cks{display:flex;flex-wrap:wrap;gap:8px}
+.cks button{flex:1 0 56px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;cursor:pointer}
+.cks button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.cpr{display:flex;align-items:center;gap:12px}
+.cpr input[type=range]{flex:1;min-height:44px;accent-color:var(--red)}
+.cpr output{font-weight:800;font-size:24px;min-width:74px;text-align:right}
+.cres{background:#0e0e0e;color:#fff;border-color:#0e0e0e!important}
+.cres b.gan{display:block;font:900 clamp(44px,12vw,68px)/1 "Playfair Display",Georgia,serif;margin:4px 0 14px}
+.cres dl{margin:0;display:grid;gap:8px}.cres dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #333;padding-top:8px}.cres dd{margin:0;font-weight:800}
+.cres small{display:block;margin-top:14px;color:#b5b5b5;font-size:13px;line-height:1.45}
+@media(min-width:760px){.cg{grid-template-columns:1fr 1fr}}
+.faq{padding-top:44px}
+.faq details{border-top:1.5px solid var(--line)}.faq details:last-of-type{border-bottom:1.5px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;padding:15px 34px 15px 0;list-style:none;position:relative;min-height:50px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:26px;font-weight:500;color:var(--red)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 16px;color:var(--mut);max-width:68ch}
+.pasos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 14px}
+.pasos button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);font-weight:700;font-size:14px;cursor:pointer}
+.pasos button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.desg{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;display:grid;gap:6px;font-size:15px}
+.desg div{display:flex;justify-content:space-between;gap:12px}
+.ci .x+.x{margin-left:14px}
+.fl select{font:16px Poppins;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px;width:100%}
+.mapa{display:block;margin-top:12px;text-align:center;font-weight:700;color:var(--red);border:1.5px solid var(--red);border-radius:12px;padding:11px;text-decoration:none}
+.dosc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+<section class="calc g" id="calculadora"><div class="w"><h2>¿Cuánto puedes ganar?</h2><p class="sub">Elige cuántas piezas compras y a cuánto las vendes.</p>
+<div class="cg"><div>
+  <div class="seg" id="kT" role="group" aria-label="Producto"><button type="button" data-k="p" aria-pressed="true">Perfumes</button><button type="button" data-k="h" aria-pressed="false">Hoodies</button></div>
+  <label id="kL">Piezas que compras</label><div class="cks" id="kN" role="group" aria-labelledby="kL"></div>
+  <label for="kP">Precio al que vendes cada una</label><div class="cpr"><input type="range" id="kP" min="30" max="150" step="5" value="75"><output id="kO" for="kP">$75</output></div>
+</div><div class="cres" aria-live="polite">Ganas si vendes todo<b class="gan" id="kG">$0</b><dl><div><dt>Inviertes, con envío</dt><dd id="kI"></dd></div><div><dt>Vendes por</dt><dd id="kV"></dd></div><div><dt>Te cuesta cada una</dt><dd id="kC"></dd></div><div><dt>Ganas en cada una</dt><dd id="kU"></dd></div></dl><small>Es una cuenta con los números que pusiste. Lo que ganes depende de cuánto vendas y a qué precio.</small></div></div>
+</div></section>
+
 <section class="how g" id="como-funciona"><div class="w"><h2>Cómo funciona tu pedido</h2><p class="sub">Así de simple, paso a paso, desde que eliges tus productos hasta que te llega la caja.</p>
 <ol class="steps">
 <li><b>Haz tu pedido</b><span>Elige tus productos aquí y toca "Enviar pedido por WhatsApp".</span></li>
@@ -403,6 +456,15 @@ li.ag{opacity:.55}.qd{font-size:12px;font-weight:700;color:#1d7a3a;margin-top:3p
 <li><b>Enviamos tu caja por UPS</b><span>Te mandamos una foto al dejarla en UPS y el número de guía para que veas cuándo y a qué hora llega.</span></li>
 </ol>
 <div class="ship-box"><div><b>Días de envío</b><p>Lunes a viernes</p></div><div><b>Horario de entrega a UPS</b><p>5:30 a 6:00 pm</p></div><div><b>Rastreo</b><p>Foto de tu caja y guía UPS</p></div><div><b>Tu pedido llega en</b><p>2 a 5 días hábiles</p></div></div>
+</div></section>
+<section class="faq g" id="preguntas"><div class="w"><h2>Preguntas frecuentes</h2><p class="sub">Si te queda una duda, escríbenos por WhatsApp.</p>
+<details><summary>¿Venden por pieza o solo por combo?</summary><p>Las dos. Un perfume suelto cuesta $75 y un hoodie suelto $65. En combo cada pieza te sale más barata.</p></details>
+<details><summary>¿Puedo escoger qué perfumes lleva mi combo?</summary><p>Sí, los escoges uno por uno. También puedes tocar "Ármame la caja" y después cambiar los que quieras.</p></details>
+<details><summary>¿Cuánto cuesta el envío?</summary><p>Perfumes: $12 por pieza suelta o combo de 5, $15 el de 10, $22 el de 25, $35 el de 50 y $60 el de 100. Hoodies: $12 sueltos, $15 el paquete de 5, $18 el de 10, $30 el de 20 y $55 el de 40. El total del carrito ya lo trae sumado.</p></details>
+<details><summary>¿Cómo pago?</summary><p>Por Zelle o Cash App. Primero revisamos tu pedido contigo por WhatsApp y ahí te pasamos los datos de pago.</p></details>
+<details><summary>¿Cuándo sale y cuándo llega?</summary><p>Dejamos las cajas en UPS de lunes a viernes, de 5:30 a 6:00 pm. Llega en 2 a 5 días hábiles. Te mandamos la foto de tu caja y la guía para rastrearla.</p></details>
+<details><summary>¿Cómo sé si hay de un perfume?</summary><p>Debajo de cada uno dice cuántos quedan. Si dice Agotado, ahora no se puede pedir.</p></details>
+<details><summary>¿Envían fuera de Estados Unidos?</summary><p>No, por ahora solo enviamos dentro de Estados Unidos.</p></details>
 </div></section>
 <style>
 .revs{background:#0b1020;color:#fff;margin-top:36px;padding-top:clamp(32px,5vw,56px);padding-bottom:clamp(40px,6vw,72px)}
@@ -451,9 +513,17 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <dialog id="cart"><div class="dl">
   <button type="button" class="xc" id="xClose" aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
   <h2>Tu pedido</h2>
+  <div class="pasos"><button type="button" id="ps1" aria-current="step">1. Productos</button><button type="button" id="ps2">2. Tus datos</button></div>
+  <div id="s1">
   <div id="items"></div>
+  <p class="note" id="edN" role="status" hidden style="color:#c62828;font-weight:700">Tienes otra selección sin terminar. Añádela al carrito o empiézala de nuevo, y después cambia esta.</p>
+  <div class="desg" id="desg"><div><span>Productos</span><b id="dSub">$0</b></div><div><span>Envío</span><b id="dEnv">$0</b></div></div>
   <p class="tot">Total: <span id="tot">$0</span></p>
   <p class="note" id="cons" hidden>Hay productos con precio a confirmar por WhatsApp.</p>
+  <button class="btn dk" type="button" id="sig" style="margin-top:14px">Continuar</button>
+  </div>
+  <div id="s2" hidden>
+  <p class="note" style="margin:0 0 4px;font-size:15px">Total con envío: <b id="tot2" style="color:var(--ink)"></b></p>
   <label class="fl">Tu teléfono <span style="font-weight:500;color:var(--mut)">(obligatorio)</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. (848) 342-8813" required></label>
   <p class="note" id="telMsg" hidden style="margin:4px 0 0"></p>
   <label class="fl">Tu nombre <span style="font-weight:500;color:var(--mut)">(obligatorio)</span><input id="nm" autocomplete="name" placeholder="Ej. María López" required></label>
@@ -463,17 +533,22 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <p style="margin:8px 0 0;font-weight:800">Datos de envío</p>
     <p class="note" style="margin:2px 0 0">Como es tu primera compra, llena esto una sola vez. La próxima vez solo pones tu teléfono y tu nombre.</p>
     <label class="fl">Email <input id="eEm" type="email" autocomplete="email" placeholder="Ej. maria@gmail.com"></label>
-    <label class="fl">Dirección <input id="eAd" autocomplete="street-address" placeholder="Ej. 123 Main St Apt 4"></label>
+    <label class="fl">Dirección <input id="eAd" autocomplete="address-line1" placeholder="Ej. 123 Main St"></label>
+    <label class="fl">Apartamento o unidad <span style="font-weight:500;color:var(--mut)">(si tienes)</span><input id="eAp" autocomplete="address-line2" placeholder="Ej. Apt 4"></label>
     <label class="fl">Ciudad <input id="eCi" autocomplete="address-level2" placeholder="Ej. Houston"></label>
-    <label class="fl">Estado <input id="eSt" autocomplete="address-level1" placeholder="Ej. TX"></label>
-    <label class="fl">Zip code <input id="eZp" inputmode="numeric" autocomplete="postal-code" placeholder="Ej. 77001"></label>
-    <label class="fl">País <input id="eCo" autocomplete="country-name" value="United States"></label>
+    <div class="dosc"><label class="fl">Estado <select id="eSt" autocomplete="address-level1"><option value="">Elige</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="PR">Puerto Rico</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="DC">Washington DC</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select></label>
+    <label class="fl">Zip code <input id="eZp" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="Ej. 77001"></label></div>
+    <input id="eCo" type="hidden" value="United States">
+    <a class="mapa" id="mapa" href="#" target="_blank" rel="noopener" hidden>Ver mi dirección en Google Maps</a>
+    <p class="note" id="mapaN" hidden>Tócalo y revisa que el punto caiga en tu casa. Así tu caja no se pierde.</p>
   </div>
   <div class="fl">¿Cómo vas a pagar?<div class="pay2"><label><input type="radio" name="pay" value="Zelle" checked>Zelle</label><label><input type="radio" name="pay" value="Cash App">Cash App</label></div><span class="note" style="margin:0;font-weight:500">Owen te manda los datos de pago por WhatsApp.</span></div>
   <div class="fl">¿Qué tal te pareció comprar aquí? <span style="font-weight:500;color:var(--mut)">(opcional)</span><div class="rate" id="rate"><button type="button" data-r="1" aria-label="1 de 5, muy mal">😞</button><button type="button" data-r="2" aria-label="2 de 5, mal">🙁</button><button type="button" data-r="3" aria-label="3 de 5, normal">😐</button><button type="button" data-r="4" aria-label="4 de 5, bien">🙂</button><button type="button" data-r="5" aria-label="5 de 5, excelente">😍</button></div><input id="cm" maxlength="200" placeholder="Cuéntanos qué mejorarías (opcional)"></div>
 <div class="guia"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="1.5" fill="#e0242f"/><rect x="2" y="7" width="20" height="4" rx="1" fill="#b3121f"/><path d="M12 7v14" stroke="#ffd23f" stroke-width="2.4"/><path d="M12 7C9 2 5 4 7 6.5 8 7.5 12 7 12 7zM12 7c3-5 7-3 5-.5C16 7.5 12 7 12 7z" fill="#ffd23f"/></svg><div><b>Regalo con tu pedido</b><span>Al hacer tu pedido te enviamos una guía de reventa con consejos e información para que vendas más.</span></div></div>
   <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener" style="margin-top:14px">Enviar pedido por WhatsApp</a>
   <p class="note">Se abre WhatsApp con tu pedido escrito para Owen al +1 (848) 342-8813. Solo dale enviar.</p>
+  <button class="btn gh" type="button" id="atr">Volver a los productos</button>
+  </div>
   <button class="btn gh" id="close">Seguir comprando</button>
 </div></dialog>
 
@@ -511,7 +586,7 @@ addEventListener("hashchange",()=>{route();scrollTo({top:0})});route();
 
 /* perfumes */
 const count=()=>Object.values(pick).reduce((a,b)=>a+b,0);
-const drawCombos=()=>{$("#combos").innerHTML=COMBOS.map((c,i)=>`<button class="chip" data-i="${i}" aria-pressed="${c===combo}"><b>${c.detal?"Detal":"Combo "+c.n}</b><em>${money(c.p)}</em><span>${c.t||money(Math.round(c.p/c.n))+" c/u"}</span>${c.detal?"":`<small class="sv">Ahorras ${money(75*c.n-c.p)}</small>`}${c.e?`<i class="ship">${c.e}</i>`:""}${c.pop?'<span class="badge">Más popular</span>':""}</button>`).join("");
+const drawCombos=()=>{drawArma();$("#combos").innerHTML=COMBOS.map((c,i)=>`<button class="chip" data-i="${i}" aria-pressed="${c===combo}"><b>${c.detal?"Detal":"Combo "+c.n}</b><em>${money(c.p)}</em><span>${c.t||money(Math.round(c.p/c.n))+" c/u"}</span>${c.detal?"":`<small class="sv">Ahorras ${money(75*c.n-c.p)}</small>`}${c.e?`<i class="ship">${c.e}</i>`:""}${c.pop?'<span class="badge">Más popular</span>':""}</button>`).join("");
   $("#combos").querySelectorAll("button").forEach(b=>b.onclick=()=>{fromTop=0;combo=COMBOS[+b.dataset.i];if(!combo.detal&&count()>combo.n)pick={};drawCombos();drawGrid();drawRcP();});};
 const filtered=()=>{const q=$("#q").value.trim().toUpperCase(),b=$("#br").value;return P.filter(p=>(!b||p.brand===b)&&(!gen||p.g===gen||p.g==="U")&&(!q||p.name.toUpperCase().includes(q)||p.code===q||p.code==="C"+q));};
 let gen="";const GN={M:"Mujer",H:"Hombre",U:"Unisex"};const gTag=g=>GN[g]?`<span class="gt ${g}">${GN[g]}</span>`:"";
@@ -520,12 +595,12 @@ $("#gen").addEventListener("click",e=>{const b=e.target.closest("button[data-g]"
 const TOUR=[
  {s:null,t:"Bienvenido a OH D'ORO",x:"Te enseño a hacer tu pedido en menos de un minuto. Toca Siguiente."},
  {s:"#combos",t:"1. Elige cómo compras",x:"Toca Detal para comprar por pieza, o un combo de 5, 10, 25, 50 o 100. Mientras más compras, más barato sale cada perfume. Debajo de cada combo ves el envío."},
- {s:"#tops [data-t]",t:"¿No sabes cuáles escoger?",x:"Toca Elegir este combo y se llenan solos los perfumes que más se venden. Después puedes cambiar los que quieras."},
+ {s:"#tops [data-t]",t:"¿No sabes cuáles escoger?",x:"Toca Elegir este combo y se llenan solos los perfumes que más se venden. O toca Ármame la caja y la llenamos con lo que más tenemos. Después puedes cambiar los que quieras."},
  {s:"#gen",t:"2. Mujer u Hombre",x:"Toca Mujer o Hombre para ver solo esos perfumes. Los Unisex salen en los dos. Cada perfume trae su etiqueta rosa (Mujer), azul (Hombre) o gris (Unisex)."},
  {s:"#q",t:"Busca un perfume",x:"Escribe el nombre o el código, por ejemplo Sauvage o C23."},
  {s:"#grid .add:not([disabled])",t:"3. Toca + para añadir",x:"Cada vez que tocas + se suma un perfume. Con − lo quitas. Quedan te dice cuántos hay. Si dice Agotado, ese no se puede pedir."},
  {s:".bar",t:"4. Tu barra de pedido",x:"Aquí ves cuántos llevas. Cuando completes tu combo sale el botón Añadir al carrito. Tócalo."},
- {s:"#open",t:"5. Ver carrito y enviar",x:"Toca Ver carrito. Pon tu teléfono y tu nombre. Si es tu primera compra, llena tus datos de envío. Luego toca Enviar pedido por WhatsApp y Owen te pasa los datos de pago."},
+ {s:"#open",t:"5. Ver carrito y enviar",x:"Toca Ver carrito, revisa tus productos y dale Continuar. Pon tu teléfono y tu nombre. Si es tu primera compra, llena tus datos de envío. Luego toca Enviar pedido por WhatsApp y Owen te pasa los datos de pago."},
  {s:"nav.g",t:"Hoodies",x:"Aquí arriba cambias a Hoodies. Funciona igual: eliges paquete, tocas + y añades al carrito."},
  {s:null,t:"¡Listo!",x:"Ya sabes cómo hacer tu pedido. Si tienes dudas, escríbenos por WhatsApp. Puedes volver a ver este tutorial cuando quieras."}];
 let tI=0;
@@ -571,6 +646,18 @@ const drawRcP=()=>{const n=count(),full=combo.detal?n>0:n===combo.n,price=combo.
   $("#rcP").innerHTML=`<h3>${combo.detal?"Perfumes al detal":"Combo de "+combo.n}</h3><div class="big">${combo.detal?n:n+" / "+combo.n}</div><div class="meter"><i style="width:${Math.min(100,n/goal*100)}%"></i></div><p class="note" style="margin:0">${combo.detal?(n?"perfumes elegidos":"Toca + en los que quieras"):full?"Combo completo":"Te faltan "+(combo.n-n)}</p>${fromTop&&n?`<div class="edit"><b>¿Quieres cambiar alguno?</b> Toca × para quitarlo y elige otro del catálogo.${n<combo.n?'<button class="btn gh" type="button" id="pickMore">Elegir otro perfume</button>':""}</div>`:""}${tr}${sv}<ul class="rows">${rows}</ul><button class="btn dk" id="addP" ${full?"":"disabled"}>Añadir al carrito · ${money(price)}</button>${n?'<button class="btn gh" id="clrP">Empezar de nuevo</button>':""}`;
   $("#addP").onclick=()=>{cart.push({label:combo.detal?`Perfumes al detal (${n})`:`Combo de ${combo.n} perfumes`,price,ship:combo.detal?DSHIP:(combo.ship||0),dt:combo.detal?1:0,k:combo.detal?"":"p",n:combo.detal?0:combo.n,lines:Object.entries(pick).map(([c,q])=>{const p=P.find(x=>x.code===c);return{t:`${c} ${title(p.name)} ${p.ml||""}`.trim(),q,im:{k:"p",c}}})});pick={};fromTop=0;mergePacks("p");save();drawGrid();drawRcP();openCart();};
   const c=$("#clrP");if(c)c.onclick=()=>{pick={};fromTop=0;drawGrid();drawRcP();};drawBar();};
+
+/* caja armada sola */
+let armaG="X";
+const drawArma=()=>{const n=combo.detal?10:combo.n;$("#armaB").textContent="Ármame la caja de "+n;};
+$("#armaG").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;armaG=b.dataset.a;$("#armaG").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+const armar=(n,g)=>{pick={};const L=x=>P.filter(p=>!/set/i.test(p.name)&&(p.g===x||p.g==="U")&&STOCK_P[p.code]>0).sort((a,b)=>leftP(b.code)-leftP(a.code)||a.code.localeCompare(b.code));
+  const cola=g==="X"?[L("M"),L("H")]:[L(g)];let tot=0,vuelta=1;
+  while(tot<n&&vuelta<=100){const it=cola.map(()=>0);let puso=false,vivo=true;
+    while(tot<n&&vivo){vivo=false;for(let k=0;k<cola.length&&tot<n;k++){while(it[k]<cola[k].length){const c=cola[k][it[k]++].code;if((pick[c]||0)<vuelta&&leftP(c)>0){pick[c]=(pick[c]||0)+1;tot++;puso=true;vivo=true;break;}}}}
+    if(!puso&&!cola.some(l=>l.some(p=>leftP(p.code)>0)))break;vuelta++;}
+  return tot;};
+$("#armaB").onclick=()=>{if(!P.length)return;if(combo.detal)combo=COMBOS.find(c=>c.n===10);const n=armar(combo.n,armaG);fromTop=combo.n;drawCombos();drawGrid();drawRcP();const m=$("#armaN");m.hidden=n>=combo.n;m.textContent=n>=combo.n?"":`Solo pudimos juntar ${n} con lo que hay ahora. Completa la caja con otros perfumes.`;const r=$("#rcP");r.scrollIntoView({behavior:"smooth",block:"center"});flash(r);};
 
 /* hoodies */
 const hcount=()=>Object.values(hp).reduce((a,b)=>a+b,0);
@@ -692,24 +779,35 @@ const waLink=()=>{const m=msg(),direct="https://wa.me/"+WA+"?text="+encodeURICom
   if(u.length>7500){d.lines=[];u=LOG_URL+"?d="+encodeURIComponent(JSON.stringify(d));}
   logU=u.length>7500?"":u;return direct;};
 let logU="";
-const drawCart=()=>{fixDetal();$("#items").innerHTML=cart.length?cart.map((i,x)=>`<div class="ci"><div class="r"><span>${esc(i.label)}</span><span>${i.price==null?"A confirmar":money(i.price)+(i.ship?`<small style="display:block;font-weight:600;opacity:.75">+ envío ${money(i.ship)}</small>`:"")}</span></div><ul class="cl">${i.lines.map(l=>{const u=imgFor(l.im);return `<li>${u?`<img src="${u}" alt="">`:'<span class="ph"></span>'}<span>${esc(l.t)}</span><b>×${l.q}</b></li>`}).join("")}</ul><button class="x" data-x="${x}">Quitar</button></div>`).join(""):'<p class="empty">Tu carrito está vacío.</p>';
-  $("#tot").textContent=money(total());$("#cons").hidden=!cart.some(i=>i.price==null);
+const paso=n=>{$("#s1").hidden=n!==1;$("#s2").hidden=n!==2;$("#ps1").toggleAttribute("aria-current",false);$("#ps2").toggleAttribute("aria-current",false);$("#ps"+n).setAttribute("aria-current","step");};
+$("#sig").onclick=$("#ps2").onclick=()=>{if(!cart.length)return;paso(2);$("#cart").scrollTop=0;};$("#atr").onclick=$("#ps1").onclick=()=>{paso(1);$("#cart").scrollTop=0;};
+/* volver a abrir un combo del carrito para cambiarlo */
+const editable=i=>i.dt?(i.lines||[]).every(l=>l.im&&(l.im.k==="p"||l.hk)):i.k==="p"?COMBOS.some(c=>!c.detal&&c.n===i.n):i.k==="h"?HPACKS.some(c=>!c.detal&&c.n===i.n):false;
+const editar=x=>{const i=cart[x];if(!i||!editable(i))return;const h=!!(i.lines[0]&&i.lines[0].hk);
+  if(h?hcount():count()){$("#edN").hidden=false;return;}
+  cart.splice(x,1);const m={};i.lines.forEach(l=>{const k=h?l.hk:l.im.c;m[k]=(m[k]||0)+l.q;});
+  if(h){hpack=i.dt?HPACKS[0]:HPACKS.find(c=>!c.detal&&c.n===i.n);hp=m;}else{combo=i.dt?COMBOS[0]:COMBOS.find(c=>!c.detal&&c.n===i.n);pick=m;fromTop=1;}
+  save();location.hash=h?"#hoodies":"#perfumes";drawCombos();drawGrid();drawRcP();drawHP();drawH();drawRcH();$("#cart").close();setTimeout(()=>{const r=$(h?"#rcH":"#rcP");r.scrollIntoView({behavior:"smooth",block:"center"});flash(r);},250);};
+const drawCart=()=>{fixDetal();$("#items").innerHTML=cart.length?cart.map((i,x)=>`<div class="ci"><div class="r"><span>${esc(i.label)}</span><span>${i.price==null?"A confirmar":money(i.price)+(i.ship?`<small style="display:block;font-weight:600;opacity:.75">+ envío ${money(i.ship)}</small>`:"")}</span></div><ul class="cl">${i.lines.map(l=>{const u=imgFor(l.im);return `<li>${u?`<img src="${u}" alt="">`:'<span class="ph"></span>'}<span>${esc(l.t)}</span><b>×${l.q}</b></li>`}).join("")}</ul>${editable(i)?`<button class="x" data-ed="${x}">Cambiar</button>`:""}<button class="x" data-x="${x}">Quitar</button></div>`).join(""):'<p class="empty">Tu carrito está vacío.</p>';
+  $("#tot").textContent=$("#tot2").textContent=money(total());const dE=cart.reduce((a,i)=>a+(i.ship||0),0);$("#dSub").textContent=money(total()-dE);$("#dEnv").textContent=money(dE);$("#sig").disabled=!cart.length;$("#ps2").disabled=!cart.length;if(!cart.length)paso(1);
+  const mE=env(),mOk=cli==="new"&&$("#eAd").value.trim()&&mE.ci&&mE.st;$("#mapa").hidden=$("#mapaN").hidden=!mOk;if(mOk)$("#mapa").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(`${mE.ad}, ${mE.ci}, ${mE.st} ${mE.zp}`);
+  $("#cons").hidden=!cart.some(i=>i.price==null);
   const wa=$("#wa"),hasN=$("#nm").value.trim().length>=2,ok=cart.length&&hasN&&!falta();wa.href=ok?waLink():"#";wa.style.opacity=ok?1:.4;wa.style.pointerEvents=cart.length?"auto":"none";
   const nmMsg=$("#nmMsg");if(hasN||!cart.length){nmMsg.hidden=true;nmMsg.style.color="";nmMsg.style.fontWeight="";}};
-$("#items").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;cart.splice(+b.dataset.x,1);save();drawCart();});
-["#nm","#ct","#eEm","#eAd","#eCi","#eSt","#eZp","#eCo"].forEach(s=>$(s).oninput=drawCart);document.querySelectorAll('input[name="pay"]').forEach(r=>r.onchange=drawCart);
+$("#items").addEventListener("click",e=>{const d=e.target.closest("[data-ed]");if(d){editar(+d.dataset.ed);return;}const b=e.target.closest("[data-x]");if(!b)return;cart.splice(+b.dataset.x,1);save();drawCart();});
+["#nm","#ct","#eEm","#eAd","#eAp","#eCi","#eSt","#eZp","#eCo"].forEach(s=>$(s).oninput=drawCart);document.querySelectorAll('input[name="pay"]').forEach(r=>r.onchange=drawCart);
 let rating=0;$("#rate").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;rating=+b.dataset.r===rating?0:+b.dataset.r;$("#rate").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.r===rating));drawCart();});$("#cm").oninput=drawCart;
 let cli="",cliTel="",cliT=0;
-const env=()=>({em:$("#eEm").value.trim(),ad:$("#eAd").value.trim(),ci:$("#eCi").value.trim(),st:$("#eSt").value.trim(),co:$("#eCo").value.trim(),zp:$("#eZp").value.trim()});
+const env=()=>({em:$("#eEm").value.trim(),ad:[$("#eAd").value.trim().replace(/[\s,]+$/,""),$("#eAp").value.trim()].filter(Boolean).join(", "),ci:$("#eCi").value.trim(),st:$("#eSt").value.trim(),co:$("#eCo").value.trim(),zp:$("#eZp").value.trim()});
 const telD=()=>$("#tel").value.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");
-const falta=()=>{if(telD().length<10)return"Escribe tu teléfono completo (10 números).";if(cli==="checking")return"Un momento, estamos revisando tu teléfono.";if(cli==="new"){const E=env();if(!E.ad||!E.ci||!E.st||!E.zp)return"Llena tus datos de envío: dirección, ciudad, estado y zip code.";}return"";};
+const falta=()=>{if(telD().length<10)return"Escribe tu teléfono completo (10 números).";if(cli==="checking")return"Un momento, estamos revisando tu teléfono.";if(cli==="new"){const E=env();if(!$("#eAd").value.trim()||!E.ci||!E.st||!E.zp)return"Llena tus datos de envío: dirección, ciudad, estado y zip code.";if(!/^\d{5}(-\d{4})?$/.test(E.zp))return"Revisa tu zip code, debe tener 5 números. Va en tus datos de envío.";}return"";};
 const setCli=v=>{cli=v;const nw=v==="new";$("#envBox").hidden=!nw;$("#ctBox").hidden=nw;const t=$("#telMsg");t.style.color="";t.style.fontWeight="";
   if(v==="known"){t.hidden=false;t.textContent="¡Qué bueno verte otra vez! Ya tenemos tus datos de envío.";}else if(v==="new"){t.hidden=false;t.textContent="Bienvenido. Llena tus datos de envío abajo.";}else t.hidden=true;drawCart();};
 $("#tel").oninput=()=>{const d=telD();clearTimeout(cliT);if(d.length<10){cliTel="";setCli("");return;}if(d===cliTel)return;cliTel=d;
   if(!LOG_URL||!window.fetch){setCli("new");return;}setCli("checking");
   cliT=setTimeout(()=>{fetch(LOG_URL+"?cli="+d+"&t="+Date.now()).then(r=>r.json()).then(j=>{if(cliTel===d)setCli(j&&j.known?"known":"new");}).catch(()=>{if(cliTel===d)setCli("new");});},400);};
 const recordar=()=>{try{if($("#tel").value.trim()||$("#nm").value.trim())return;const g=JSON.parse(localStorage.getItem("ohCli")||"null");if(!g||!g.tel)return;$("#tel").value=g.tel;if(g.nm)$("#nm").value=g.nm;if(g.ct&&$("#ct"))$("#ct").value=g.ct;$("#tel").oninput();}catch(e){}};
-const openCart=()=>{recordar();drawCart();try{$("#cart").showModal()}catch(e){$("#cart").setAttribute("open","")}};
+const openCart=()=>{recordar();$("#edN").hidden=true;paso(1);drawCart();try{$("#cart").showModal()}catch(e){$("#cart").setAttribute("open","")}};
 $("#fab").onclick=openCart;
 $("#open").onclick=openCart;
 $("#selBtn").onclick=()=>{const st=selState();if(!st)return;if(st.full){const b=$(st.add);if(b)b.click();}else{const r=$(st.rc);r.scrollIntoView({behavior:"smooth",block:"center"});flash(r);}};
@@ -721,6 +819,12 @@ if(uu.hostname==="wa.me"&&tx){
  else{e.preventDefault();window.open("https://web.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent(tx),"_blank","noopener");}
 }}catch(err){}setTimeout(()=>{orderId=Date.now().toString(36)+Math.random().toString(36).slice(2,7);drawCart();},1500);});
 
+/* calculadora */
+let kT="p",kN=25;
+const drawK=()=>{const L=(kT==="p"?COMBOS:HPACKS).filter(c=>!c.detal);if(!L.some(c=>c.n===kN))kN=L[Math.floor(L.length/2)].n;const c=L.find(c=>c.n===kN),v=+$("#kP").value,inv=c.p+(c.ship||0),g=v*c.n-inv,m=x=>(x<0?"-":"")+"$"+Math.abs(x).toLocaleString("en-US",{maximumFractionDigits:2,minimumFractionDigits:x%1?2:0});
+  $("#kN").innerHTML=L.map(x=>`<button type="button" data-n="${x.n}" aria-pressed="${x.n===kN}">${x.n}</button>`).join("");$("#kO").textContent=m(v);$("#kG").textContent=m(g);$("#kI").textContent=m(inv);$("#kV").textContent=m(v*c.n);$("#kC").textContent=m(Math.round(inv/c.n*100)/100);$("#kU").textContent=m(Math.round(g/c.n*100)/100);};
+$("#kT").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;kT=b.dataset.k;$("#kT").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#kP").value=kT==="p"?75:65;drawK();});
+$("#kN").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b){kN=+b.dataset.n;drawK();$(`#kN [data-n="${kN}"]`).focus({preventScroll:true});}});$("#kP").oninput=drawK;drawK();
 drawCombos();drawRcP();drawGP();drawHP();drawG();drawRcG();drawH();drawRcH();drawBar();
 fetch("perfumes.json?v=g2").then(r=>r.json()).then(d=>{P=d.map(p=>({...p,brand:brandOf(p.name)}));applyNames();$("#nP").textContent=P.length;
   const bs=[...new Set(P.map(p=>p.brand))].sort();$("#br").insertAdjacentHTML("beforeend",bs.map(b=>`<option value="${esc(b)}">${esc(title(b))}</option>`).join(""));drawGrid();drawTops();let seen=false;try{seen=!!localStorage.getItem("tourVisto");}catch(e){}if(!seen&&!location.hash.match(/hoodies|gorras/))setTimeout(()=>{if(!tocado&&scrollY<80)tourStart();},900);})
