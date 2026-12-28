@@ -39,6 +39,7 @@ button{font:inherit;color:inherit}
 .st button.add{background:var(--red);color:#fff;border-color:var(--red)}
 .st output{font-weight:800;min-width:24px;text-align:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.pend{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fff6dc;border:1px solid #f0d27a;color:#4a3a10}.pend p{margin:0 0 8px;font-weight:600;font-size:14px}.pend .btn{width:100%}
 </style>
 </head>
 <body>
@@ -888,7 +889,7 @@ const editar=x=>{const i=cart[x];if(!i||!editable(i))return;const h=!!(i.lines[0
   cart.splice(x,1);const m={};i.lines.forEach(l=>{const k=h?l.hk:l.im.c;m[k]=(m[k]||0)+l.q;});
   if(h){hpack=i.dt?HPACKS[0]:HPACKS.find(c=>!c.detal&&c.n===i.n);hp=m;}else{combo=i.dt?COMBOS[0]:COMBOS.find(c=>!c.detal&&c.n===i.n);pick=m;fromTop=1;}
   save();location.hash=h?"#hoodies":"#perfumes";drawCombos();drawGrid();drawRcP();drawHP();drawH();drawRcH();$("#cart").close();setTimeout(()=>{const r=$(h?"#rcH":"#rcP");r.scrollIntoView({behavior:"smooth",block:"center"});flash(r);},250);};
-const drawCart=()=>{fixDetal();$("#items").innerHTML=cart.length?cart.map((i,x)=>`<div class="ci"><div class="r"><span>${esc(i.label)}</span><span>${i.price==null?"A confirmar":money(i.price)+(i.ship?`<small style="display:block;font-weight:600;opacity:.75">+ envío ${money(i.ship)}</small>`:"")}</span></div><ul class="cl">${i.lines.map(l=>{const u=imgFor(l.im);return `<li>${u?`<img src="${u}" alt="">`:'<span class="ph"></span>'}<span>${esc(l.t)}</span><b>×${l.q}</b></li>`}).join("")}</ul>${editable(i)?`<button class="x" data-ed="${x}">Cambiar</button>`:""}<button class="x" data-x="${x}">Quitar</button></div>`).join(""):'<p class="empty">Tu carrito está vacío.</p>';
+const drawCart=()=>{fixDetal();$("#items").innerHTML=pendTxt().map(([k,t])=>`<div class="pend"><p>${esc(t)}</p><button type="button" class="btn gh" data-pend="${k}">Seguir eligiendo</button></div>`).join("")+(cart.length?cart.map((i,x)=>`<div class="ci"><div class="r"><span>${esc(i.label)}</span><span>${i.price==null?"A confirmar":money(i.price)+(i.ship?`<small style="display:block;font-weight:600;opacity:.75">+ envío ${money(i.ship)}</small>`:"")}</span></div><ul class="cl">${i.lines.map(l=>{const u=imgFor(l.im);return `<li>${u?`<img src="${u}" alt="">`:'<span class="ph"></span>'}<span>${esc(l.t)}</span><b>×${l.q}</b></li>`}).join("")}</ul>${editable(i)?`<button class="x" data-ed="${x}">Cambiar</button>`:""}<button class="x" data-x="${x}">Quitar</button></div>`).join(""):(pendTxt().length?"":'<p class="empty">Tu carrito está vacío.</p>'));
   $("#tot").textContent=$("#tot2").textContent=money(total());const dE=cart.reduce((a,i)=>a+(i.ship||0),0);$("#dSub").textContent=money(total()-dE);$("#dEnv").textContent=money(dE);$("#sig").disabled=!cart.length;$("#ps2").disabled=!cart.length;if(!cart.length)paso(1);
   const mE=env(),mOk=cli==="new"&&$("#eAd").value.trim()&&mE.ci&&mE.st;$("#mapa").hidden=$("#mapaN").hidden=!mOk;if(mOk)$("#mapa").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(`${mE.ad}, ${mE.ci}, ${mE.st} ${mE.zp}`);
   $("#cons").hidden=!cart.some(i=>i.price==null);
@@ -921,7 +922,13 @@ $("#tel").oninput=()=>{const d=telD();clearTimeout(cliT);if(d.length<10){cliTel=
   if(!LOG_URL||!window.fetch){setCli("new");return;}setCli("checking");
   cliT=setTimeout(()=>{fetch(LOG_URL+"?cli="+d+"&t="+Date.now()).then(r=>r.json()).then(j=>{if(cliTel===d)setCli(j&&j.known?"known":"new");}).catch(()=>{if(cliTel===d)setCli("new");});},400);};
 const recordar=()=>{try{if($("#tel").value.trim()||$("#nm").value.trim())return;const g=JSON.parse(localStorage.getItem("ohCli")||"null");if(!g||!g.tel)return;$("#tel").value=g.tel;if(g.nm)$("#nm").value=g.nm;if(g.ct&&$("#ct"))$("#ct").value=g.ct;$("#tel").oninput();}catch(e){}};
-const openCart=()=>{recordar();$("#edN").hidden=true;paso(1);drawCart();try{$("#cart").showModal()}catch(e){$("#cart").setAttribute("open","")}};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pend]");if(!b)return;const k=b.dataset.pend;try{$("#cart").close()}catch(x){$("#cart").removeAttribute("open")}const v=k==="h"?"hoodies":"perfumes";if(curView()!==v)location.hash=v;setTimeout(()=>{const r=$(k==="h"?"#rcH":"#rcP");if(r){r.scrollIntoView({behavior:"smooth",block:"center"});flash(r);}},250);});
+let quietOpen=false;
+const autoAdd=()=>{const nP=count();if(nP&&(combo.detal||nP===combo.n)){drawRcP();const b=$("#addP");if(b&&!b.disabled)b.click();}
+  const nH=hcount();if(nH&&(hpack.detal||nH===hpack.n)){drawRcH();const b=$("#addH");if(b&&!b.disabled)b.click();}};
+const pendTxt=()=>{const o=[];const nP=count();if(nP&&!combo.detal&&nP<combo.n)o.push(["p",`Tu combo de ${combo.n} perfumes va ${nP} de ${combo.n}. Te faltan ${combo.n-nP} para que entre al carrito.`]);
+  const nH=hcount();if(nH&&!hpack.detal&&nH<hpack.n)o.push(["h",`Tu paquete de ${hpack.n} hoodies va ${nH} de ${hpack.n}. Te faltan ${hpack.n-nH} para que entre al carrito.`]);return o;};
+const openCart=()=>{if(quietOpen)return;quietOpen=true;try{autoAdd();}catch(e){}quietOpen=false;recordar();$("#edN").hidden=true;paso(1);drawCart();try{$("#cart").showModal()}catch(e){$("#cart").setAttribute("open","")}};
 $("#fab").onclick=openCart;
 $("#open").onclick=openCart;
 $("#selBtn").onclick=()=>{const st=selState();if(!st)return;if(st.full){const b=$(st.add);if(b)b.click();}else{const r=$(st.rc);r.scrollIntoView({behavior:"smooth",block:"center"});flash(r);}};
