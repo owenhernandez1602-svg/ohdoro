@@ -601,10 +601,10 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <p class="note" id="telMsg" hidden style="margin:4px 0 0"></p>
   <label class="fl">Tu nombre <span style="font-weight:500;color:var(--mut)">(obligatorio)</span><input id="nm" autocomplete="name" placeholder="Ej. María López" required></label>
   <p class="note" id="nmMsg" hidden style="margin:4px 0 0">Escribe tu nombre para poder enviar tu pedido. Así sabemos que es tuyo y te lo preparamos sin confusiones. ¡Gracias!</p>
-  <label class="fl" id="ctBox">Ciudad y estado <input id="ct" placeholder="Ej. Houston, TX"></label>
-  <div id="envBox" hidden style="margin-top:12px;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px 12px">
+  <label class="fl" id="ctBox" hidden>Ciudad y estado <input id="ct" placeholder="Ej. Houston, TX"></label>
+  <div id="envBox" style="margin-top:12px;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px 12px">
     <p style="margin:8px 0 0;font-weight:800">Datos de envío</p>
-    <p class="note" style="margin:2px 0 0">Como es tu primera compra, llena esto una sola vez. La próxima vez solo pones tu teléfono y tu nombre.</p>
+    <p class="note" style="margin:2px 0 0">Si es tu primera compra, llena esto una sola vez. Si ya nos compraste, pon tu teléfono arriba y no tienes que llenarlo.</p>
     <label class="fl">Email <input id="eEm" type="email" autocomplete="email" placeholder="Ej. maria@gmail.com"></label>
     <label class="fl">Dirección <input id="eAd" autocomplete="address-line1" placeholder="Ej. 123 Main St"></label>
     <label class="fl">Apartamento o unidad <span style="font-weight:500;color:var(--mut)">(si tienes)</span><input id="eAp" autocomplete="address-line2" placeholder="Ej. Apt 4"></label>
@@ -925,7 +925,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-cp]"
 const env=()=>({em:$("#eEm").value.trim(),ad:[$("#eAd").value.trim().replace(/[\s,]+$/,""),$("#eAp").value.trim()].filter(Boolean).join(", "),ci:$("#eCi").value.trim(),st:$("#eSt").value.trim(),co:$("#eCo").value.trim(),zp:$("#eZp").value.trim()});
 const telD=()=>$("#tel").value.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");
 const falta=()=>{const ag=agotados();if(ag.length)return"Ya no queda suficiente de: "+ag.map(x=>x.t+(x.s>0?` (quedan ${x.s})`:"")).join(", ")+". Vuelve a los productos y cámbialo antes de pagar.";if(telD().length<10)return"Escribe tu teléfono completo (10 números).";if(cli==="checking")return"Un momento, estamos revisando tu teléfono.";if(cli==="new"){const E=env();if(!$("#eAd").value.trim()||!E.ci||!E.st||!E.zp)return"Llena tus datos de envío: dirección, ciudad, estado y zip code.";if(!/^\d{5}(-\d{4})?$/.test(E.zp))return"Revisa tu zip code, debe tener 5 números. Va en tus datos de envío.";}return"";};
-const setCli=v=>{cli=v;const nw=v==="new";$("#envBox").hidden=!nw;$("#ctBox").hidden=nw;const t=$("#telMsg");t.style.color="";t.style.fontWeight="";
+const setCli=v=>{cli=v;const kn=v==="known";$("#envBox").hidden=kn;$("#ctBox").hidden=!kn;const t=$("#telMsg");t.style.color="";t.style.fontWeight="";
   if(v==="known"){t.hidden=false;t.textContent="¡Qué bueno verte otra vez! Ya tenemos tus datos de envío.";}else if(v==="new"){t.hidden=false;t.textContent="Bienvenido. Llena tus datos de envío abajo.";}else t.hidden=true;drawCart();};
 $("#tel").oninput=()=>{const d=telD();clearTimeout(cliT);if(d.length<10){cliTel="";setCli("");return;}if(d===cliTel)return;cliTel=d;
   if(!LOG_URL||!window.fetch){setCli("new");return;}setCli("checking");
