@@ -852,8 +852,16 @@ const ORIGEN=(()=>{try{const s=sessionStorage.getItem("ohO");if(s)return s;}catc
   if(!o){if(/Instagram/i.test(ua))o="Instagram";else if(/FBAN|FBAV|FB_IAB/.test(ua))o="Facebook";else if(/musical_ly|BytedanceWebview|TikTok/i.test(ua))o="TikTok";else if(/WhatsApp/i.test(ua))o="WhatsApp";
     else if(r.indexOf("instagram")>=0)o="Instagram";else if(r.indexOf("facebook")>=0)o="Facebook";else if(r.indexOf("tiktok")>=0)o="TikTok";else if(r.indexOf("whatsapp")>=0)o="WhatsApp";else if(r.indexOf("google")>=0)o="Google";else if(r.indexOf("claude")>=0)o="Link viejo";else if(q.has("fbclid"))o="Instagram o Facebook";else o="Directo o WhatsApp";}
   try{sessionStorage.setItem("ohO",o);}catch(e){}return o;})();
+/* país aproximado según la zona horaria del teléfono; no se pide permiso ni se manda a nadie más */
+const PAIS=(()=>{let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
+  const US={"America/New_York":"Este","America/Detroit":"Este","America/Indiana":"Este","America/Kentucky":"Este","America/Chicago":"Centro","America/Menominee":"Centro","America/North_Dakota":"Centro","America/Denver":"Montaña","America/Boise":"Montaña","America/Phoenix":"Arizona","America/Los_Angeles":"Pacífico","America/Anchorage":"Alaska","America/Juneau":"Alaska","America/Sitka":"Alaska","America/Nome":"Alaska","Pacific/Honolulu":"Hawái"};
+  for(const k in US)if(z===k||z.indexOf(k+"/")===0)return"Estados Unidos "+US[k];
+  if(z==="America/Puerto_Rico")return"Puerto Rico";
+  const P={Caracas:"Venezuela",Bogota:"Colombia",Mexico_City:"México",Cancun:"México",Monterrey:"México",Tijuana:"México",Merida:"México",Chihuahua:"México",Hermosillo:"México",Mazatlan:"México",Santo_Domingo:"República Dominicana",Havana:"Cuba",Lima:"Perú",Guayaquil:"Ecuador",Santiago:"Chile",Buenos_Aires:"Argentina",Argentina:"Argentina",Montevideo:"Uruguay",Asuncion:"Paraguay",La_Paz:"Bolivia",Sao_Paulo:"Brasil",Panama:"Panamá",Costa_Rica:"Costa Rica",Managua:"Nicaragua",Tegucigalpa:"Honduras",El_Salvador:"El Salvador",Guatemala:"Guatemala",Toronto:"Canadá",Vancouver:"Canadá",Montreal:"Canadá",Madrid:"España",Canary:"España",London:"Reino Unido",Paris:"Francia",Rome:"Italia",Berlin:"Alemania",Lisbon:"Portugal"};
+  const c=z.split("/").pop();if(P[c])return P[c];for(const k in P)if(z.indexOf(k)>=0)return P[k];
+  return z?"Otro ("+c.replace(/_/g," ")+")":"Sin dato";})();
 const track=ev=>{if(!LOG_URL)return;try{let v=localStorage.getItem("ohdoro-vid");if(!v){v=Math.random().toString(36).slice(2,10);localStorage.setItem("ohdoro-vid",v);}
-  const u=LOG_URL+"?ev="+ev+"&v="+v+"&dev="+(matchMedia("(max-width:700px)").matches?"telefono":"computadora")+"&tab="+curView()+"&o="+encodeURIComponent(ORIGEN);
+  const u=LOG_URL+"?ev="+ev+"&v="+v+"&dev="+(matchMedia("(max-width:700px)").matches?"telefono":"computadora")+"&tab="+curView()+"&o="+encodeURIComponent(ORIGEN)+"&z="+encodeURIComponent(PAIS);
   fetch(u,{mode:"no-cors",keepalive:true}).catch(()=>{});}catch(e){}};
 try{if(!sessionStorage.getItem("ohdoro-visto")){sessionStorage.setItem("ohdoro-visto","1");track("visita");}}catch(e){track("visita");}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#addP,#addH,#addG,#selBtn.go");if(b&&!b.disabled)track("carrito");},true);
