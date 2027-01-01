@@ -99,7 +99,7 @@ nav{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid
 .cta .cb.cWa{background:linear-gradient(180deg,#5ff777,#25d366 45%,#12b04c);box-shadow:0 6px 16px rgba(37,211,102,.45)}
 .cta .cb.cIg{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 6px 16px rgba(214,36,159,.4)}
 
-/* ===== Navidad (se apaga sola el 7 de enero) ===== */
+/* ===== Navidad (se apaga sola el 1 de enero a las 12) ===== */
 body.xmas .hero{position:relative;overflow:hidden;border-bottom:0;box-shadow:inset 0 -8px 0 0 transparent;background:radial-gradient(ellipse at 20% 0%,#163a2a 0%,#0b1020 55%)}
 .xlights{position:absolute;left:0;right:0;top:-6px;height:46px;display:flex;justify-content:space-around;pointer-events:none;z-index:2}
 .xlights:before{content:"";position:absolute;left:-2%;right:-2%;top:0;height:26px;border-bottom:2px solid #1f3d2b;border-radius:0 0 50% 50%/0 0 100% 100%}
@@ -971,7 +971,7 @@ fetch("perfumes.json?v=g2").then(r=>r.json()).then(d=>{P=d.map(p=>({...p,brand:b
 <script>
 (function(){
 var d=new Date(),m=d.getMonth(),day=d.getDate();
-if(!((m===11&&day>=1)||(m===0&&day<=6)))return;
+if(!(m===11&&day>=1))return;if(day===31)setTimeout(function(){location.reload()},new Date(d.getFullYear(),m,32)-d+3000);
 document.body.classList.add("xmas");
 var hero=document.querySelector(".hero");
 if(hero){
@@ -1002,7 +1002,7 @@ requestAnimationFrame(t);
 <script>
 (function(){
 var d=new Date(),m=d.getMonth(),day=d.getDate();
-var XMAS=(m===11&&day>=1)||(m===0&&day<=6);
+var XMAS=(m===11&&day>=1);
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var ac=null;
 function ctx(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();}catch(e){ac=null}return ac}
